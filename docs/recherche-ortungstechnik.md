@@ -132,7 +132,7 @@ dann `python3 tools/zonenplan.py` aus dem Repo-Hauptverzeichnis).
 | Koppel C (West, links von B bis zum Feldweg), geteilt in C-Nord / C-Süd | 80–120 m × 320 m | vom Nutzer ergänzt |
 | Wiese B (nördlich, zwischen Feldweg und Wald) | 170 m × 320 m | im Osten Wald → dämpft Funk |
 | Wiese A (östlich, Dreieck bis zur A 94) | 550 m × bis 190 m | größte Fläche, offen |
-| Hof-Nord (nördlich der Hofgebäude) | klein | eigener Bereich, vom Nutzer ergänzt |
+| Hof-Nord (westlich der Halle, nördlich des Stallgebäudes) | klein | eigener Bereich; nördlich der Halle ist nur der Weg, danach B-Süd |
 | Stall (ab Westkante Stallgebäude nach Osten) | – | Strom und WLAN vorhanden |
 | Westlicher Hofteil | – | **kein Koppelbereich**: dort ist ein Pferd nur auf dem Weg zum/vom Ausritt |
 
