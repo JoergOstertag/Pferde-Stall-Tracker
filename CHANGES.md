@@ -1,6 +1,7 @@
 # CHANGES
 
 ## 2026-12-21
+- Kosten: Quellen zu den Preisen als Tabelle (Produkt, Preis, Einheit, Händler, Link) + Konsistenztest tests/test_kosten_quellen.py
 - Phase 1 definiert: 4 grobe Bereiche, 5 Stationen nur an Gebäuden (tools/phase1.py + Tests, Plan phase1-bereiche.png)
 - Recherche nach Themen in Unterverzeichnisse 01–08 aufgeteilt, Index docs/recherche/README.md, Quellen in quellen.md
 

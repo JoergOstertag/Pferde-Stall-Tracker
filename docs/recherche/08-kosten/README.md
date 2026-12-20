@@ -67,31 +67,46 @@ Praxistest mit 1–2 Stationen (ca. 50–150 €) klärt, ob der Intervallbetrie
 
 ### Quellen zu den Preisen
 
-1. Alibaba: Holyiot Location Tracking Waterproof Long Range BLE Beacon – https://www.alibaba.com/product-introduction/Holyiot-Location-Tracking-Waterproof-Long-Range_1600851889229.html
-2. Walmart: 2PCS Minew MBM01 – https://www.walmart.com/c/kp/nrf52840-module
-3. Minew: MBM01 Ultra-Long Range Beacon – https://www.minew.com/product/mbm01-ultra-long-range-beacon/
-4. Newegg: Blue Charm BC04P-MultiBeacon (3 Pack) – https://www.newegg.com/p/0Z2-06S3-00CV1
-5. BeaconZone: AC-BLE-T110G – https://www.beaconzone.co.uk/AC-BLE-T110G
-6. eBay: ESP32-C3 SuperMini (z. B. Brauer-Elektronik) – https://www.ebay.de/itm/305643662394
-7. CNX Software: ESP32-S3 PowerFeather – https://www.cnx-software.com/2024/04/19/esp32-s3-powerfeather-board-supports-up-to-18v-dc-for-solar-panel-input/
-8. aceflex: Solarmodul 12V 30Watt Monokristallin – https://www.aceflex.de/produkt/solarmodul-12v-30watt-monokristallin/
-9. RS Online: Seeit 30 W Solarmodul – https://at.rs-online.com/web/p/solarpanels/2864039
-10. Bauhaus: Sunset Solarmodul-Set PV30 – https://www.bauhaus.info/solarstrom-photovoltaik/sunset-solarmodul-set-pv10/p/21890707
-11. eBay: Q-Batteries 12,8V 12Ah LiFePO4 – https://www.ebay.de/itm/306398716624
-12. eBay: Anvolan 12V LiFePO4 7/10/20 Ah – https://www.ebay.de/str/anvolanbrandstore/Computer-Tablets-Netzwerk/_i.html
-13. heise Preisvergleich: TP-Link Pharos CPE210 – https://preisvergleich.heise.de/tp-link-pharos-cpe210-a1189570.html
-14. bestsuppliers: Waterproof nRF52810 BLE 5.0 Beacon mit Beschleunigungssensor – https://bestsuppliers.com/products/tngquwwfuhbr/waterproof-iot-programmable-bluetooth-beacon-accelerometer-indooroutdoor-nrf52810-ble-50-beacon
-15. SparkFun: Nordic nRF52840 BLE Module (MDBT50Q-1MV2) – https://www.sparkfun.com/products/21605
-16. bestsuppliers: AblueTech nRF52 Silicon BLE Beacon – https://bestsuppliers.com/products/vrwuwsygotog/nrf52-silicon-ble-beacon-waterproof-message-push-bluetooth-beacon-tracker-5
-17. electropi: Holyiot 21011 – https://www.electropi.in/holyiot-21011-nrf52810-portable-iot-device-outdoor-ibeacon-tracking-without-ear
-18. ozrobotics: Waterproof Asset Tracking Beacon M2 – https://ozrobotics.com/shop/waterproof-asset-tracking-beacon/
-19. ozrobotics: H2A Location Navigation Beacon – https://ozrobotics.com/shop/location-navigation-beacon/
-20. BeaconZone: KKM K5 – https://www.beaconzone.co.uk/K5Beacon
-21. BeaconZone: Wellcore W908 – https://www.beaconzone.co.uk/wellcore
-22. shopnfc: Confidex Viking Slim – https://shopnfc.com/en/bluetooth-low-energy/498-confidex-viking-slim-bluetooth-low-energy-beacon-ip67.html
-23. Galaxus: Minew E7 – https://www.galaxus.de/en/s1/product/minew-technologies-e7-no-sensor-location-beacon-ibeacon-and-eddystone-home-automation-22566524
-24. iot-shop.de: Lansitec B005 – https://iot-shop.de/en/shop/la-100-02395-lansitec-100-02395-b005-bluetooth-beacon-7148
-25. Ruuvi: RuuviTag Pro – https://ruuvi.com/ruuvitag-pro/
-26. EXP Tech: TinyS3 / FeatherS3 ESP32-S3 mit u.FL – https://exp-tech.de/en/products/tinys3-esp32-s3-with-u-fl
-27. eBay: 2,4 GHz Yagi Richtantenne 10 Elemente 14,5 dBi – https://www.ebay.de/itm/134424961399
-28. RS Online: LPRS YAGI-14-2.4G – https://de.rs-online.com/web/p/wifi-antennen/7839634
+Preise wie bei der Recherche am 2026-12-20 gefunden, ohne Versand und Zoll.
+„–“ = auf der Seite kein Preis gefunden. Die Nummern [n] verweisen aus den
+Tabellen oben und aus der [Tag-Marktübersicht](../03-tags/README.md) hierher.
+
+| Nr. | Produkt | Preis | Einheit / Bemerkung | Händler | Link |
+|---|---|---|---|---|---|
+| **Tags** | | | | | |
+| 1 | Holyiot BLE-Beacon, wasserdicht, Long Range | 4–8 US$ | je Stück, Alibaba-Staffelpreis | Alibaba (China) | [alibaba.com](https://www.alibaba.com/product-introduction/Holyiot-Location-Tracking-Waterproof-Long-Range_1600851889229.html) |
+| 14 | Wasserdichter nRF52810-Beacon (BLE 5.0) mit Beschleunigungssensor | ab 4,28 US$ | je Stück, ab 2 Stück | bestsuppliers (China) | [bestsuppliers.com](https://bestsuppliers.com/products/tngquwwfuhbr/waterproof-iot-programmable-bluetooth-beacon-accelerometer-indooroutdoor-nrf52810-ble-50-beacon) |
+| 16 | AblueTech nRF52 Silikon-Beacon (CR2477/CR2450, IP67) | 4,69 US$ | je Stück, ab 5 Stück | bestsuppliers (China) | [bestsuppliers.com](https://bestsuppliers.com/products/vrwuwsygotog/nrf52-silicon-ble-beacon-waterproof-message-push-bluetooth-beacon-tracker-5) |
+| 19 | MOKOSmart H2A (CR2477, nur IP65) | ca. 14 US$ | je Stück | ozrobotics | [ozrobotics.com](https://ozrobotics.com/shop/location-navigation-beacon/) |
+| 18 | MOKOSmart M2 Asset Beacon (nRF52811, CR2477, IP67) | ca. 15 US$ | je Stück, Versand aus China | ozrobotics | [ozrobotics.com](https://ozrobotics.com/shop/waterproof-asset-tracking-beacon/) |
+| 17 | Holyiot 21011 (CR2032, nur ca. 180 Tage Laufzeit) | ca. 15–20 € | je Stück, div. Händler | electropi (Indien) | [electropi.in](https://www.electropi.in/holyiot-21011-nrf52810-portable-iot-device-outdoor-ibeacon-tracking-without-ear) |
+| 20 | KKM K5 (CR2477, IP67) | 23,32 £ | je Stück, nur Firmenkunden | BeaconZone (UK) | [beaconzone.co.uk](https://www.beaconzone.co.uk/K5Beacon) |
+| 2 | Minew MBM01 Ultra-Long-Range | 51 US$ | 2 Stück (ca. 25 US$ je Stück) | Walmart (USA) | [walmart.com](https://www.walmart.com/c/kp/nrf52840-module) |
+| 3 | Minew MBM01 (Herstellerseite, Datenblatt) | – | Herstellerangaben: bis 600 m, bis 10 Jahre | Minew | [minew.com](https://www.minew.com/product/mbm01-ultra-long-range-beacon/) |
+| 21 | Wellcore W908 (CR2477, wasserdicht) | 25,18 £ | je Stück, nur Firmenkunden | BeaconZone (UK) | [beaconzone.co.uk](https://www.beaconzone.co.uk/wellcore) |
+| 22 | Confidex Viking Slim (BLE 5.1, NFC, CR2477, IP67) | 25,90 € | je Stück, EU, ca. 3 Wochen Lieferzeit | shopnfc | [shopnfc.com](https://shopnfc.com/en/bluetooth-low-energy/498-confidex-viking-slim-bluetooth-low-energy-beacon-ip67.html) |
+| 4 | Blue Charm BC04P-MultiBeacon (Coded PHY, CR2477) | 114,99 US$ | 3er-Pack (ca. 38 US$ je Stück) | Newegg (USA) | [newegg.com](https://www.newegg.com/p/0Z2-06S3-00CV1) |
+| 25 | RuuviTag Pro (CR2477T, IP67) | 49,90 € | je Stück | Ruuvi, Galaxus | [ruuvi.com](https://ruuvi.com/ruuvitag-pro/) |
+| 5 | Rodsum AC-BLE-T110G (nRF52840, Coded PHY) | 56 £ | je Stück, nur Firmenkunden | BeaconZone (UK) | [beaconzone.co.uk](https://www.beaconzone.co.uk/AC-BLE-T110G) |
+| 23 | Minew E7 (IP67) | – | | Galaxus (DE/CH) | [galaxus.de](https://www.galaxus.de/en/s1/product/minew-technologies-e7-no-sensor-location-beacon-ibeacon-and-eddystone-home-automation-22566524) |
+| 24 | Lansitec B005 (2 × CR2477, IP68) | – | | iot-shop.de | [iot-shop.de](https://iot-shop.de/en/shop/la-100-02395-lansitec-100-02395-b005-bluetooth-beacon-7148) |
+| **Eigenbau-Tag** | | | | | |
+| 15 | Nordic nRF52840 BLE-Modul (MDBT50Q-1MV2) | 8,95 US$ | je Stück | SparkFun (USA) | [sparkfun.com](https://www.sparkfun.com/products/21605) |
+| **Stationen** | | | | | |
+| 6 | ESP32-C3 SuperMini | 2,50–5 € | je Stück | eBay (z. B. Brauer-Elektronik) | [ebay.de](https://www.ebay.de/itm/305643662394) |
+| 26 | TinyS3 / FeatherS3 (ESP32-S3 mit u.FL) | 13–15 € | je Stück, netto | EXP Tech | [exp-tech.de](https://exp-tech.de/en/products/tinys3-esp32-s3-with-u-fl) |
+| 7 | ESP32-S3 PowerFeather | 30 US$ | Board; passendes kleines Solarpanel 22 US$ | CNX Software (Bericht) | [cnx-software.com](https://www.cnx-software.com/2024/04/19/esp32-s3-powerfeather-board-supports-up-to-18v-dc-for-solar-panel-input/) |
+| **Antennen** | | | | | |
+| 27 | Yagi-Richtantenne 2,4 GHz, 10 Elemente, 14,5 dBi | ca. 30–48 € | Spanne zusammen mit [28] | eBay | [ebay.de](https://www.ebay.de/itm/134424961399) |
+| 28 | LPRS YAGI-14-2.4G | ca. 30–48 € | Spanne zusammen mit [27] | RS Online (DE) | [de.rs-online.com](https://de.rs-online.com/web/p/wifi-antennen/7839634) |
+| **Solar und Akku** | | | | | |
+| 8 | Solarmodul 12 V 30 W monokristallin | 23–116 € | Spanne zusammen mit [9], günstiger Einzelhandel | aceflex | [aceflex.de](https://www.aceflex.de/produkt/solarmodul-12v-30watt-monokristallin/) |
+| 9 | Seeit Solarmodul 30 W | 23–116 € | Spanne zusammen mit [8], Markenware | RS Online (AT) | [at.rs-online.com](https://at.rs-online.com/web/p/solarpanels/2864039) |
+| 10 | Sunset Solarmodul-Set PV30 (mit Laderegler) | 245 € | Set | Bauhaus | [bauhaus.info](https://www.bauhaus.info/solarstrom-photovoltaik/sunset-solarmodul-set-pv10/p/21890707) |
+| 11 | Q-Batteries LiFePO4 12,8 V 12 Ah | ca. 35–56 € | Spanne zusammen mit [12] | eBay | [ebay.de](https://www.ebay.de/itm/306398716624) |
+| 12 | Anvolan LiFePO4 12 V 7/10/20 Ah | ca. 35–56 € | Spanne zusammen mit [11] | eBay (Anvolan-Shop) | [ebay.de](https://www.ebay.de/str/anvolanbrandstore/Computer-Tablets-Netzwerk/_i.html) |
+| **Rückkanal** | | | | | |
+| 13 | TP-Link Pharos CPE210 (Outdoor-AP 2,4 GHz, 9 dBi, PoE) | ca. 39–45 € | je Stück, Preisvergleich | heise Preisvergleich | [preisvergleich.heise.de](https://preisvergleich.heise.de/tp-link-pharos-cpe210-a1189570.html) |
+
+Bei [8]/[9] und [11]/[12] wurde nur die gemeinsame Preisspanne notiert, nicht
+der Einzelpreis je Händler.

@@ -9,6 +9,7 @@ Projekt ist in der **Recherchephase**.
 
 ## Später
 
+- [ ] Einzelpreise für Preisquellen [8]/[9] (Solarmodul) und [11]/[12] (LiFePO4) getrennt erfassen; Preise für Minew E7 und Lansitec B005 nachtragen
 - [ ] Zonengrenzen an Luftbild-Streifen/Zäune anpassen (Grenze C/B, Paddock östlich Hof, Gliederung Wiese A)
 - [ ] tools/geodaten_holen.py auf einem Rechner mit Internet ausführen und prüfen
 - [ ] Zonenplan-Entwurf prüfen: Welche Flächen sind wirklich Koppeln? Zäune/Tore?

@@ -33,6 +33,6 @@ Die Recherche ist nach Themen gegliedert, Übersicht: [`docs/recherche/README.md
 - [Ortungstechnik](docs/recherche/02-ortungstechnik/README.md) · [Tags](docs/recherche/03-tags/README.md) · [Stromversorgung](docs/recherche/04-stromversorgung/README.md)
 - [Gelände und Koppeln](docs/recherche/05-gelaende/README.md) · [Stationen](docs/recherche/06-stationen/README.md) · [Datenverbindung](docs/recherche/07-datenverbindung/README.md) · [Kosten](docs/recherche/08-kosten/README.md)
 
-Werkzeuge: `tools/zonenplan.py` (Zonenplan zeichnen), `tools/koppeln.py` (Koppeln aus Zaun-Eckpunkten), `tools/phase1.py` (Phase-1-Bereiche), `tools/geodaten_holen.py` (amtliche Geodaten laden), `tools/tag_laufzeit.py` (Batterielaufzeit Tag schätzen). Tests: `python3 -m unittest discover -s tests`.
+Werkzeuge: `tools/zonenplan.py` (Zonenplan zeichnen), `tools/koppeln.py` (Koppeln aus Zaun-Eckpunkten), `tools/phase1.py` (Phase-1-Bereiche), `tools/geodaten_holen.py` (amtliche Geodaten laden), `tools/tag_laufzeit.py` (Batterielaufzeit Tag schätzen). Tests: `python3 -m unittest discover -s tests` (u. a. Konsistenz der Preisquellen-Tabelle).
 
 Siehe auch [TODO.md](TODO.md) und [CHANGES.md](CHANGES.md).
