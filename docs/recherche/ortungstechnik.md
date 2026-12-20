@@ -20,7 +20,10 @@ Lage des Geländes und Links zu Karten- und Geodiensten: siehe [lage.md](lage.md
   (Ziel: ca. 5–15 € pro Tag)
 - Es dürfen **mehrere Basisstationen** installiert werden
 - Genauigkeit: **„Pferd ist in Zone X“ reicht** – keine Meter-Genauigkeit nötig
-- Stationen sollen möglichst **autark (Akku + Solar)** laufen, bevorzugt mit **ESPHome**
+- **Stationen möglichst an Gebäuden** (Stromversorgung dort einfach, Montage an der Wand)
+- Stationen im Feld nur wenn nötig, **möglichst wenige**, und dann **an einem Koppelzaun**
+  (mitten in der Koppel ist keine Montage machbar); diese laufen mit Solar + Akku
+- Software bevorzugt **ESPHome**
 
 ## 2. Technologie-Vergleich
 
@@ -302,7 +305,7 @@ Solarstation an einen **Zaunpfosten am Rand**.
 | G6 | Halle Ostwand | panel | A-Mitte | Netz | 95° | ca. 174 m |
 | G7 | Stall Ostwand | panel | A-West | Netz | 100° | ca. 174 m |
 | G8 | Stall innen | rund | Stall | Netz | 215° | ca. 110 m |
-| P1 | Zaunpfosten am Feldweg (Ostende A) | rund | A-Ost | Solar | 157° | ca. 110 m |
+| P1 | Pfosten Trennung A-Mitte/A-Ost | rund | A-Ost | Solar | 65° | ca. 110 m |
 
 **Reichweite je Antenne** (Schätzung mit [`tools/funkbudget.py`](../../tools/funkbudget.py):
 Freiraumdämpfung, Pferdekörper 10 dB, Reserve 10 dB, Tag-Antenne −2 dBi):
@@ -335,8 +338,8 @@ einer Station, Tag mit +4 dBm, 1M-PHY; berechnet mit `tools/zonenplan.py`):
 | C-Süd | 97 % |
 | B-Nord | 97 % |
 | B-Süd | 90 % |
-| A-West | 100 % |
-| A-Mitte | 100 % |
+| A-West | 99 % |
+| A-Mitte | 93 % |
 | A-Ost | 85 % |
 | Hof-Nord | 100 % |
 | Stall | 100 % |
@@ -345,8 +348,9 @@ einer Station, Tag mit +4 dBm, 1M-PHY; berechnet mit `tools/zonenplan.py`):
 - Mit Yagi-Antennen an den Gebäuden lassen sich C-Nord, B-Nord und A-Mitte
   **ohne Station in der Fläche** erreichen. Ohne P1 bliebe A-Ost (ca. 350–440 m
   von der Halle) zu etwa zwei Dritteln außerhalb der Reichweite.
-  Dafür sind die Pfostenstationen **P1** (Trennung A-Mitte/A-Ost) und **P2**
-  (Kreuzung der Trennungen in Wiese A) da.
+  Dafür genügt **eine einzige Zaunstation P1** auf der Trennung A-Mitte/A-Ost.
+  Verglichen wurden mehrere Positionen; eine zweite Feldstation (früher P2)
+  bringt nur wenig und entfällt.
   Alternative ohne P1: Coded PHY am Tag (mehr Reichweite, aber ca. 8 × Energie pro Paket,
   mit CR2477 und 10 s Intervall nach Schätzung noch ca. 5–6 Jahre, Abschnitt 3.4).
 - **Nah und fern in derselben Richtung** (z. B. C-Süd/C-Nord von G1/G2 aus) wird
@@ -360,8 +364,7 @@ einer Station, Tag mit +4 dBm, 1M-PHY; berechnet mit `tools/zonenplan.py`):
   Trennungen zu sehen sind, stehen ohnehin Pfosten. Diese lassen sich mit einem
   aufgesetzten Pfosten auf ca. 2,5–3 m erhöhen (Fresnel-Zone, Abschnitt 6.4).
   Die vermuteten Trennungen L1–L5 sind im Plan braun gestrichelt.
-  - P1 und P2 stehen auf solchen Trennungen. Ein Kreuzungspunkt (P2) ist ideal,
-    weil der Pfosten dort ohnehin stabil ist.
+  - P1 steht auf einer solchen Trennung (L5).
   - Eine Station genau auf der Grenze zweier Zonen hört beide gleich gut.
     Die Zonenzuordnung braucht dann die Kalibrierung (Fingerprint) oder eine
     Panel-Antenne, die nur in eine Zone zeigt.
@@ -569,7 +572,7 @@ Wegen 1M-PHY am Tag ggf. 1–3 weitere Solarstationen (je ca. 60–120 €).
 | 3 × Yagi-Station (G1, G3, G5) | ca. 180–240 € |
 | 3 × Panel-Station (G4, G6, G7) | ca. 120–165 € |
 | 2 × Rundstrahl-Station (G2, G8) | ca. 70–90 € |
-| 1 × Solarstation am Zaunpfosten (P1) | ca. 60–120 € |
+| 1 × Solarstation am Koppelzaun (P1) | ca. 60–120 € |
 | **Summe ohne Tags** | **ca. 430–615 €** (keine Outdoor-APs nötig) |
 
 Am meisten sparen lässt sich bei der Stromversorgung der Stationen. Ein

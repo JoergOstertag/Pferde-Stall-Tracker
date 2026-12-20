@@ -17,7 +17,7 @@ Bewegungsstall Brandt, Harrain – Mittelpunkt ca. 48.2220 N / 11.9585 E.
 ## Aktueller Favorit (Konzept)
 
 - **Am Pferd:** billiger BLE-Beacon (CR2477, 1M-PHY, 10 s Intervall) am Halfter-Genickstück; Ziel mehrere Jahre Batterielaufzeit, ca. 5–15 € pro Tag
-- **Stationen:** ESP32 mit ESPHome an den Gebäudewänden (Netzstrom), entfernte Zonen per Richtantenne (Yagi/Panel); nur A-Ost zusätzlich per Solarstation an einem Zaunpfosten am Rand
+- **Stationen:** Planungsregel: möglichst an Gebäuden (Netzstrom), im Feld nur wenn nötig, möglichst wenige und dann an einem Koppelzaun. Ergebnis: 8 ESP32 mit ESPHome an Gebäudewänden, entfernte Zonen per Richtantenne (Yagi/Panel), nur **eine** Solarstation (P1) am Koppelzaun für A-Ost
 - **Auswertung:** Home Assistant (Bermuda BLE Trilateration oder RSSI-Vergleich)
 
 ## Dokumente
