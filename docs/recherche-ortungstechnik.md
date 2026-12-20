@@ -457,6 +457,40 @@ Wegen 1M-PHY am Tag ggf. 1–3 weitere Solarstationen (je ca. 60–120 €).
 Am meisten sparen lässt sich bei der Stromversorgung der Stationen. Ein
 Praxistest mit 1–2 Stationen (ca. 50–150 €) klärt, ob der Intervallbetrieb reicht.
 
+### 8.4 Marktübersicht wasserdichte BLE-Tags mit langer Laufzeit
+
+> ⚠️ **RECHERCHE:** Laufzeiten sind **Herstellerangaben** bei deren Standard-
+> einstellungen, Preise vom 2026-12-20, ohne Versand/Zoll. Ware aus China
+> zzgl. Einfuhrumsatzsteuer. Für das Pferd mindestens **IP67** wählen
+> (Regen, Matsch, Wälzen). Mit 10 s Sendeintervall (Abschnitt 3.4) halten
+> CR2477-Tags meist länger als angegeben.
+
+| Tag | Batterie | Laufzeit (Hersteller) | Schutz | Preis ca. | Bezugsquelle |
+|---|---|---|---|---|---|
+| AblueTech nRF52 Silikon-Beacon | CR2477/CR2450 | – | IP67 | 4,69 US$ (ab 5 Stück) | bestsuppliers.com (China) [16] |
+| Holyiot nRF52810 wasserdicht (mit Beschleunigungssensor) | je nach Modell | je nach Modell | wasserdicht | 4–9 US$ | Alibaba (China) [1][14] |
+| ⚠️ Holyiot 21011 | CR2032 | nur ca. 180 Tage | IP67 | ca. 15–20 € | div. Händler – **zu kurze Laufzeit** [17] |
+| MOKOSmart M2 Asset Beacon (nRF52811, Beschleunigungs- und Hallsensor) | CR2477 | > 3 Jahre | IP67 | ca. 15 US$ | ozrobotics.com (Versand aus China) [18] |
+| MOKOSmart H2A | CR2477 (1100 mAh) | bis 5 Jahre | nur IP65 | ca. 14 US$ | ozrobotics.com [19] |
+| KKM K5 | CR2477 | 4 Jahre | IP67 | 23,32 £ | BeaconZone (nur Firmenkunden) [20] |
+| Wellcore W908 | CR2477 | – | wasserdicht | 25,18 £ | BeaconZone (nur Firmenkunden) [21] |
+| Confidex Viking Slim (BLE 5.1, NFC) | CR2477 (1000 mAh) | – | IP67 | 25,90 € | shopnfc.com (EU, ca. 3 Wochen Lieferzeit) [22] |
+| Minew E7 | – | – | IP67 | – | Galaxus (DE/CH) [23] |
+| Lansitec B005 | 2 × CR2477 (2000 mAh) | 5 Jahre (bei 0 dBm, 0,5 s) | IP68 | – | iot-shop.de [24] |
+| Blue Charm BC04P (Coded PHY, Bewegungssensor) | CR2477 | 4 Jahre | IP67 | 114,99 US$ / 3 Stück | Newegg, Amazon [4] |
+| RuuviTag Pro | CR2477T | 12–24 Monate (sendet jede Sekunde) | IP67 | 49,90 € | ruuvi.com, Galaxus [25] |
+
+**Einordnung für das Projekt:**
+- **Für einen ersten Test:** 2–3 MOKOSmart M2 (ca. 15 US$, CR2477, IP67, Bewegungssensor)
+  und ein paar billige AblueTech/Holyiot-CR2477-Tags aus China (unter 5 US$) bestellen
+  und an Pferd und Halfter vergleichen.
+- **Aus der EU, schnell lieferbar:** Confidex Viking Slim (25,90 €).
+- **Lansitec B005** hat mit 2 × CR2477 die größte Batterie, aber keinen Preis und ist eher groß.
+- **Nicht geeignet:** CR2032-Modelle (Laufzeit zu kurz), IP65 (nicht dauerhaft wasserdicht),
+  RuuviTag (teuer, sendet fest jede Sekunde → kürzere Laufzeit).
+- Bei billigen Tags vor dem Kauf prüfen: Sendeintervall per App einstellbar (Ziel 10 s),
+  Batterie wechselbar, Öse oder Halter für die Befestigung am Halfter.
+
 ### 8.3 Quellen zu den Preisen
 
 1. Alibaba: Holyiot Location Tracking Waterproof Long Range BLE Beacon – https://www.alibaba.com/product-introduction/Holyiot-Location-Tracking-Waterproof-Long-Range_1600851889229.html
@@ -474,6 +508,16 @@ Praxistest mit 1–2 Stationen (ca. 50–150 €) klärt, ob der Intervallbetrie
 13. heise Preisvergleich: TP-Link Pharos CPE210 – https://preisvergleich.heise.de/tp-link-pharos-cpe210-a1189570.html
 14. bestsuppliers: Waterproof nRF52810 BLE 5.0 Beacon mit Beschleunigungssensor – https://bestsuppliers.com/products/tngquwwfuhbr/waterproof-iot-programmable-bluetooth-beacon-accelerometer-indooroutdoor-nrf52810-ble-50-beacon
 15. SparkFun: Nordic nRF52840 BLE Module (MDBT50Q-1MV2) – https://www.sparkfun.com/products/21605
+16. bestsuppliers: AblueTech nRF52 Silicon BLE Beacon – https://bestsuppliers.com/products/vrwuwsygotog/nrf52-silicon-ble-beacon-waterproof-message-push-bluetooth-beacon-tracker-5
+17. electropi: Holyiot 21011 – https://www.electropi.in/holyiot-21011-nrf52810-portable-iot-device-outdoor-ibeacon-tracking-without-ear
+18. ozrobotics: Waterproof Asset Tracking Beacon M2 – https://ozrobotics.com/shop/waterproof-asset-tracking-beacon/
+19. ozrobotics: H2A Location Navigation Beacon – https://ozrobotics.com/shop/location-navigation-beacon/
+20. BeaconZone: KKM K5 – https://www.beaconzone.co.uk/K5Beacon
+21. BeaconZone: Wellcore W908 – https://www.beaconzone.co.uk/wellcore
+22. shopnfc: Confidex Viking Slim – https://shopnfc.com/en/bluetooth-low-energy/498-confidex-viking-slim-bluetooth-low-energy-beacon-ip67.html
+23. Galaxus: Minew E7 – https://www.galaxus.de/en/s1/product/minew-technologies-e7-no-sensor-location-beacon-ibeacon-and-eddystone-home-automation-22566524
+24. iot-shop.de: Lansitec B005 – https://iot-shop.de/en/shop/la-100-02395-lansitec-100-02395-b005-bluetooth-beacon-7148
+25. Ruuvi: RuuviTag Pro – https://ruuvi.com/ruuvitag-pro/
 
 ## 9. Quellen
 

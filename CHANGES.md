@@ -1,6 +1,7 @@
 # CHANGES
 
 ## 2026-12-20
+- Marktübersicht wasserdichte BLE-Tags (Preis, Laufzeit, Bezugsquelle)
 - Abschnitt Datenverbindung: Basis-APs auf dem Hallendach, Abstände/Richtungen, Reichweiten, Fresnel-Zone, ESP-NOW-Alternative; APs im Zonenplan; Tests für Geometrie
 - Stationen an Gebäuden mit Netzstrom (S1, S7, S9), S8 entfällt; Option Richtantennen; Kosten angepasst
 - Links zum Gelände in vielen Karten-/Geodiensten (README und Recherche)
