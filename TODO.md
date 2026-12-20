@@ -15,7 +15,9 @@ Projekt ist in der **Recherchephase**.
 - [ ] Praxistest-Hardware bestellen (2 Tags, 1–2 Stationen)
 - [ ] Stromverbrauch ESP32 (WLAN + BLE-Scan) real messen
 - [ ] Energiebilanz Winter berechnen (Panelgröße, Akkukapazität)
-- [ ] BLE-Beacon auswählen und Reichweite am Pferd testen (Coded PHY?)
+- [ ] Günstigen Beacon (CR2477, Intervall einstellbar) beschaffen und Reichweite mit 1M-PHY am Pferd testen
+- [ ] Stromverbrauch des Tags mit Power Profiler messen, tools/tag_laufzeit.py kalibrieren
+- [ ] Optional: Eigenbau-Tag (nRF52 + CR2477 + 3D-Druck-Gehäuse) prüfen
 - [ ] Prototyp: 1 Beacon + 2 Stationen
 - [ ] ESPHome-Konfiguration für Stationen erstellen
 - [ ] Home-Assistant-Auswertung (Zonen, Hysterese, „kein Signal“-Alarm)
