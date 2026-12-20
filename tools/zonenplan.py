@@ -45,7 +45,46 @@ STATIONS = {
     "S4": (1950, 610, "solar"),  # Feldweg -> A-Ost
     "S5": (1390, 1270, "solar"), # Südrand A
 }
+# Basis-Access-Points auf dem Hallendach: Name -> (x, y, Mittelrichtung in Grad
+# (0 = Nord, im Uhrzeigersinn), Öffnungswinkel in Grad, Reichweite in Metern)
+ACCESS_POINTS = {
+    "AP-Nord": (910, 980, -5, 60, 350),
+    "AP-Ost": (910, 980, 95, 60, 400),
+}
+# Maßstab der OSM-Karte (mit Luftbild abgeglichen), Meter pro Anzeige-Pixel
+M_PER_PX = 0.32
+
 STATION_COLORS = {"netz": (0, 90, 220, 255), "solar": (220, 0, 0, 255)}
+
+def distance_m(a, b):
+    """Abstand zweier Punkte (Anzeige-Pixel) in Metern."""
+    return ((a[0]-b[0])**2 + (a[1]-b[1])**2) ** 0.5 * M_PER_PX
+
+
+def bearing_deg(a, b):
+    """Richtung von a nach b in Grad (0 = Nord, 90 = Ost)."""
+    import math
+    return math.degrees(math.atan2(b[0]-a[0], a[1]-b[1])) % 360
+
+
+def station_links():
+    """Liefert je Station: zuständiger AP, Abstand und Richtung zum AP."""
+    rows = []
+    for n, (x, y, kind) in STATIONS.items():
+        best = None
+        for ap, (ax, ay, centre, width, reach) in ACCESS_POINTS.items():
+            b = bearing_deg((ax, ay), (x, y))
+            diff = (b - centre + 180) % 360 - 180   # Abweichung von der Mittelrichtung
+            dist = distance_m((ax, ay), (x, y))
+            if abs(diff) <= width / 2 and dist <= reach:
+                if best is None or dist < best[1]:
+                    best = (ap, dist, b)
+        if best is None:  # z. B. Stationen direkt am Hof: per Kabel/normalem WLAN
+            ax, ay = ACCESS_POINTS["AP-Nord"][:2]
+            best = ("Hof-WLAN/Kabel", distance_m((ax, ay), (x, y)), bearing_deg((ax, ay), (x, y)))
+        rows.append((n, kind, *best))
+    return rows
+
 
 def main():
     im = Image.open(SRC).convert("RGBA")
@@ -58,6 +97,12 @@ def main():
     cx = sum(q[0] for q in p)/len(p); cy = sum(q[1] for q in p)/len(p)
     d.multiline_text((cx-40,cy), "kein Koppelbereich\n(nur Ausritt)", font=fx, fill=(255,255,255,255),
                      anchor="mm", align="center", stroke_width=3, stroke_fill=(0,0,0,255))
+    # Abdeckungsfächer der Access Points (halbtransparent)
+    for ap, (ax, ay, centre, width, reach) in ACCESS_POINTS.items():
+        r = reach / M_PER_PX * k
+        cx, cy = ax*k, ay*k
+        d.pieslice((cx-r, cy-r, cx+r, cy+r), centre-width/2-90, centre+width/2-90,
+                   fill=(255, 200, 0, 35), outline=(200, 140, 0, 200), width=3)
     # Erst alle Flächen, dann alle Beschriftungen (sonst überdeckt eine
     # später gezeichnete Fläche die Beschriftung einer Nachbarzone)
     for name, (poly, col) in ZONES.items():
@@ -73,7 +118,17 @@ def main():
         col = STATION_COLORS[kind]
         d.ellipse((x-18,y-18,x+18,y+18), fill=col, outline=(255,255,255,255), width=4)
         d.text((x+24,y-30), n, font=fs, fill=col, stroke_width=3, stroke_fill=(255,255,255,255))
+    # Access Points auf dem Hallendach
+    for ap, (ax, ay, *_rest) in ACCESS_POINTS.items():
+        x, y = ax*k, ay*k
+        d.rectangle((x-16, y-16, x+16, y+16), fill=(255, 170, 0, 255), outline=(0, 0, 0, 255), width=3)
+    d.text((910*k+22, 980*k+8), "AP (Hallendach)", font=fx, fill=(150, 90, 0, 255),
+           stroke_width=3, stroke_fill=(255, 255, 255, 255))
     # Legende Stromversorgung
+    y_ap = 1370
+    d.rectangle((40, y_ap, 76, y_ap+36), fill=(255, 170, 0, 255), outline=(0, 0, 0, 255), width=3)
+    d.text((90, y_ap+2), "WLAN-Basis (2 Richtfunk-APs, Fächer = Abdeckung)", font=fs,
+           fill=(0, 0, 0, 255), stroke_width=3, stroke_fill=(255, 255, 255, 255))
     for i, (label, kind) in enumerate((("Station mit Netzstrom (Gebäude)", "netz"),
                                        ("Station Solar/Akku", "solar"))):
         y0 = 1420 + i*50
@@ -86,3 +141,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+    for n, kind, ap, dist, b in station_links():
+        print(f"{n:3} {kind:5} -> {ap:15} {dist:5.0f} m  Richtung {b:5.0f} Grad")
