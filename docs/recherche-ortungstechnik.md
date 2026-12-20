@@ -13,7 +13,9 @@
 ## 1. Anforderungen
 
 - Pferde auf der Koppel lokalisieren
-- Gerät am Pferd soll **möglichst wenig Strom verbrauchen** (selten laden/Batterie wechseln)
+- Tag am Pferd: **Batterielaufzeit möglichst mehrere Jahre** (aktiv oder passiv)
+- Tag am Pferd: **günstig**, weil Pferde es hin und wieder verlieren
+  (Ziel: ca. 5–15 € pro Tag)
 - Es dürfen **mehrere Basisstationen** installiert werden
 - Genauigkeit: **„Pferd ist in Zone X“ reicht** – keine Meter-Genauigkeit nötig
 - Stationen sollen möglichst **autark (Akku + Solar)** laufen, bevorzugt mit **ESPHome**
@@ -38,28 +40,45 @@ Funkimpulse. Die Stationen messen Signalstärke bzw. Laufzeit.
 
 | Technik | Genauigkeit | Laufzeit Tag | Aufwand Stationen |
 |---|---|---|---|
-| **BLE RSSI (Zonen)** | ca. 5–15 m / Zone | 1–3+ Jahre (Knopfzelle) | gering, ESP32 |
+| **BLE RSSI (Zonen)** | ca. 5–15 m / Zone | 5–10 Jahre bei 1M-PHY und 10 s Intervall (Abschnitt 3.4) | gering, ESP32 |
 | BLE Angle-of-Arrival (BT 5.1) | ca. 1 m | wie BLE | teure Antennen-Arrays |
 | UWB TDoA (z. B. Qorvo DW3000) | 10–30 cm | Monate bis >1 Jahr | hoch, genaue Zeitsynchronisation |
 | LoRa TDoA | 20–200 m | gut | GPS-genaue Sync – **nicht empfohlen** |
-
+| Passives RFID (UHF, ohne Batterie) | nur an Lesepunkten (wenige Meter) | unbegrenzt, Tag < 1 € | Lesegeräte teuer, erkennt nur Durchgänge (z. B. Tore), keine Ortung in der Fläche |
+| Vorhandener Pferde-Chip (LF 134,2 kHz) | nur wenige cm | unbegrenzt | nur an Tränke/Futterstelle lesbar – für Zonen ungeeignet |
 **Ergebnis:** Da Zonen-Genauigkeit reicht → **BLE-Beacon am Pferd + ESP32-Stationen**.
 
 ## 3. Favorisiertes Konzept: BLE-Zonen-Erkennung
 
 ### 3.1 Tag am Pferd
 
-- Fertiger BLE-Beacon (nRF52-basiert, z. B. Minew, Holyiot), wasserdicht
-- Knopfzelle CR2477 o. ä., Sendeintervall 2–5 s → geschätzt 2–4 Jahre
+Leitlinie: **Das Tag so billig und sparsam wie möglich bauen, den Aufwand in
+die Stationen stecken.** Tags gibt es pro Pferd und sie gehen verloren,
+Stationen gibt es nur einmal.
+
+- Einfacher BLE-Beacon (nRF52810/52832), wasserdicht, **CR2477** (ca. 1000 mAh)
+- **LE 1M PHY** statt Coded PHY: Coded PHY braucht pro Paket ca. 8 × so viel
+  Energie (Abschnitt 3.4)
+- **Sendeintervall 10 s**: ergibt 6 Pakete pro Minute, das reicht für eine
+  geglättete Zonenzuordnung im Minutenbereich
+- Sendeleistung 0 bis +4 dBm. Höher kostet überproportional Energie.
+- Damit sind geschätzt **5–10 Jahre** mit CR2477 möglich, mit CR2032 ca. 5 Jahre
+  (siehe Tabelle 3.4)
+- Beschleunigungssensor nur optional: Pferde bewegen sich beim Grasen fast immer,
+  der Sensor spart also wenig und braucht selbst ca. 1–2 µA. Nützlich ist er für
+  die Erkennung „Tag verloren“ (lange keine Bewegung).
 - Montage oben am **Genickstück des Halfters** (Pferdekörper dämpft das Signal stark)
-- Optional: BLE Long Range (Coded PHY) mit nRF52840 für mehr Reichweite
+- Tag mit Telefonnummer/Stallname beschriften, damit Finder es zurückgeben
 - **Sicherheit:** nur an Sicherheitshalfter / Halsband mit Sollbruchstelle
 
 ### 3.2 Stationen
 
 - ESP32 pro Zone, ca. 2–3 m hoch (Zaunpfahl, Unterstand), wetterfestes Gehäuse
 - Abstand der Stationen grob 30–80 m, Zonen nicht zu klein planen
-- Coded PHY: ESP32-C3 / ESP32-S3 unterstützen das
+- Weil das Tag mit 1M-PHY sendet (Reichweite kleiner als Coded PHY), lieber
+  **1–3 Stationen mehr** einplanen als die Tag-Laufzeit zu opfern
+- Externe Antenne (z. B. ESP32-S3 mit U.FL) und erhöhte Montage verbessern
+  den Empfang ohne Mehrverbrauch am Tag
 
 ### 3.3 Software
 
@@ -71,6 +90,47 @@ Funkimpulse. Die Stationen messen Signalstärke bzw. Laufzeit.
   `bluetooth_proxy`/Bermuda setzen Dauerbetrieb voraus.
 - RSSI über mehrere Pakete glätten + **Hysterese**, sonst springt die Zone
 - Alarm „kein Signal seit X Minuten“ (Pferd außerhalb / Tag verloren)
+- **Verlorenes Tag wiederfinden:** Die letzte Zone ist bekannt. Mit
+  Bewegungssensor fällt ein Tag auf, das lange still im Gras liegt. Mit einer
+  Handy-App (BLE-Scanner) findet man es dann über die Signalstärke.
+
+### 3.4 Batterielaufzeit des Tags (Schätzung)
+
+> ⚠️ **SCHÄTZUNG:** Berechnet mit [`tools/tag_laufzeit.py`](../tools/tag_laufzeit.py).
+> Annahmen: ca. 15 µC pro Advertising-Event bei 1M-PHY, ca. 8 × so viel bei
+> Coded PHY, 2 µA Ruhestrom, 70 % nutzbare Kapazität (Winterkälte), höchstens
+> 10 Jahre wegen Zellalterung. Die Werte sind abgeleitet aus Messberichten im
+> Nordic-Forum, nicht selbst gemessen. Vor der Serie mit einem Power Profiler nachmessen.
+
+| Batterie | PHY | Intervall | mittlerer Strom | Laufzeit ca. |
+|---|---|---|---|---|
+| CR2032 | 1M | 2 s | 9.5 µA | 1.9 Jahre |
+| CR2032 | 1M | 5 s | 5.0 µA | 3.5 Jahre |
+| CR2032 | 1M | 10 s | 3.5 µA | 5.0 Jahre |
+| CR2032 | 1M | 30 s | 2.5 µA | 7.0 Jahre |
+| CR2032 | coded | 2 s | 62.0 µA | 0.3 Jahre |
+| CR2032 | coded | 5 s | 26.0 µA | 0.7 Jahre |
+| CR2032 | coded | 10 s | 14.0 µA | 1.3 Jahre |
+| CR2032 | coded | 30 s | 6.0 µA | 2.9 Jahre |
+| CR2477 | 1M | 2 s | 9.5 µA | 8.4 Jahre |
+| CR2477 | 1M | 5 s | 5.0 µA | 10.0 Jahre (Grenze Zellalterung) |
+| CR2477 | 1M | 10 s | 3.5 µA | 10.0 Jahre (Grenze Zellalterung) |
+| CR2477 | 1M | 30 s | 2.5 µA | 10.0 Jahre (Grenze Zellalterung) |
+| CR2477 | coded | 2 s | 62.0 µA | 1.3 Jahre |
+| CR2477 | coded | 5 s | 26.0 µA | 3.1 Jahre |
+| CR2477 | coded | 10 s | 14.0 µA | 5.7 Jahre |
+| CR2477 | coded | 30 s | 6.0 µA | 10.0 Jahre (Grenze Zellalterung) |
+
+**Folgerung:** Mehrere Jahre sind realistisch mit **1M-PHY und 10 s Intervall**,
+schon mit CR2032. Mit CR2477 reicht es bis an die Grenze der Zellalterung.
+Coded PHY kommt nur mit CR2477 und ≥ 10 s Intervall auf mehrere Jahre.
+
+**Passive Alternativen (ohne Batterie):** Passives UHF-RFID kostet unter 1 € pro
+Tag und braucht keine Batterie. Gelesen wird aber nur an festen Lesepunkten in
+wenigen Metern Abstand, z. B. an Toren. Das zeigt den Wechsel zwischen Koppeln,
+aber nicht, wo das Pferd in einer großen Koppel steht. Für das Ziel „nicht alles
+ablaufen“ ist das zu wenig. Der Pflicht-Transponder der Pferde (LF, 134,2 kHz)
+lässt sich nur auf wenige Zentimeter lesen.
 
 ## 4. Stromversorgung der Stationen (autark)
 
@@ -168,7 +228,8 @@ Stall gesehen → wahrscheinlich Ausritt).
 - Der **Feldweg zwischen Wiese A und B** ist ein guter Montageort: Er liegt
   zentral, ist erreichbar, und Stationen dort sehen auf beide Wiesen.
 - Bei bis zu 250–400 m Ausdehnung reicht Standard-BLE (30–80 m) pro Station knapp.
-  **BLE Long Range (Coded PHY)** bei Tag und Stationen wird empfohlen.
+  Coded PHY würde helfen, kostet aber Tag-Laufzeit (Abschnitt 3.4). Daher:
+  **1M-PHY am Tag und lieber zusätzliche Stationen** an den großen Flächen (A, C).
 - **WLAN bis ca. 400 m** vom Hof ist ohne Hilfe unwahrscheinlich. Optionen:
   Richtfunk-Outdoor-AP am Hof entlang des Feldwegs, ESP-NOW-Kette zwischen den
   Stationen zur Hof-Station S1, oder LoRa als Rückkanal.
@@ -221,9 +282,11 @@ Ausschnitt: lon 11.9515–11.9660, lat 48.2190–48.2250, 2000 × 1242 px (ca. 0
 | Komponente | Preis ca. | Bemerkung | Quelle |
 |---|---|---|---|
 | **Tag am Pferd** | | | |
-| Holyiot BLE-Beacon, wasserdicht | 4–8 US$ | Alibaba-Preis; Coded PHY und Laufzeit vor Kauf prüfen | [1] |
-| Minew MBM01 Ultra-Long-Range (nRF52833/840, Coded PHY, IP67) | ca. 25 US$ (2 Stück für 51 US$) | Hersteller nennt bis 600 m Reichweite und bis 10 Jahre Laufzeit | [2][3] |
-| Blue Charm BC04P (Coded PHY, Bewegungssensor, CR2477) | ca. 38 US$ (3er-Pack 114,99 US$) | Bewegungssensor spart Strom | [4] |
+| **Empfehlung:** Holyiot BLE-Beacon, wasserdicht | 4–8 US$ | Alibaba-Preis; Batterietyp (CR2477 bevorzugt) und einstellbares Intervall vor Kauf prüfen | [1] |
+| Wasserdichter nRF52810-Beacon mit Beschleunigungssensor | ab 4,28 US$ (ab 2 Stück) | Batterietyp prüfen | [14] |
+| Eigenbau: nRF52-Modul + CR2477-Halter + 3D-gedrucktes Gehäuse | ca. 10–15 € | *Schätzung*; volle Kontrolle über Intervall und PHY; Modul z. B. nRF52840 für 8,95 US$ | [15] |
+| Minew MBM01 Ultra-Long-Range (nRF52833/840, Coded PHY, IP67) | ca. 25 US$ (2 Stück für 51 US$) | Hersteller nennt bis 600 m Reichweite und bis 10 Jahre Laufzeit; für häufigen Verlust eher zu teuer | [2][3] |
+| Blue Charm BC04P (Coded PHY, Bewegungssensor, CR2477) | ca. 38 US$ (3er-Pack 114,99 US$) | Hersteller nennt 4 Jahre Laufzeit; für häufigen Verlust eher zu teuer | [4] |
 | Rodsum AC-BLE-T110G (nRF52840, Coded PHY) | 56 £ | nur für Firmenkunden | [5] |
 | **Stationen** | | | |
 | ESP32-C3 SuperMini | 2,50–5 € | sehr billig, kleine Antenne → besser eine Variante mit externer Antenne | [6] |
@@ -241,6 +304,7 @@ Ausschnitt: lon 11.9515–11.9660, lat 48.2190–48.2250, 2000 × 1242 px (ca. 0
 ### 7.2 Grobe Gesamtkosten (Schätzung)
 
 Annahme: 9 Zonen, 8 Stationen (S1 und S7 mit Netzstrom, 6 mit Solar), 2 × CPE210.
+Wegen 1M-PHY am Tag ggf. 1–3 weitere Solarstationen (je ca. 60–120 €).
 
 | Posten | Variante Dauerbetrieb | Variante Intervallbetrieb |
 |---|---|---|
@@ -249,7 +313,7 @@ Annahme: 9 Zonen, 8 Stationen (S1 und S7 mit Netzstrom, 6 mit Solar), 2 × CPE21
 | 2 Netzstationen (ESP32 + Netzteil + Gehäuse) | ca. 40–60 € | ca. 40–60 € |
 | 2 × Outdoor-AP CPE210 | ca. 80–90 € | ca. 80–90 € |
 | **Summe ohne Tags** | **ca. 720–870 €** | **ca. 480–630 €** |
-| Tag je Pferd | 5–40 € | 5–40 € |
+| Tag je Pferd (Empfehlung: billiger Beacon oder Eigenbau) | ca. 5–15 € | ca. 5–15 € |
 
 Am meisten sparen lässt sich bei der Stromversorgung der Stationen. Ein
 Praxistest mit 1–2 Stationen (ca. 50–150 €) klärt, ob der Intervallbetrieb reicht.
@@ -269,6 +333,8 @@ Praxistest mit 1–2 Stationen (ca. 50–150 €) klärt, ob der Intervallbetrie
 11. eBay: Q-Batteries 12,8V 12Ah LiFePO4 – https://www.ebay.de/itm/306398716624
 12. eBay: Anvolan 12V LiFePO4 7/10/20 Ah – https://www.ebay.de/str/anvolanbrandstore/Computer-Tablets-Netzwerk/_i.html
 13. heise Preisvergleich: TP-Link Pharos CPE210 – https://preisvergleich.heise.de/tp-link-pharos-cpe210-a1189570.html
+14. bestsuppliers: Waterproof nRF52810 BLE 5.0 Beacon mit Beschleunigungssensor – https://bestsuppliers.com/products/tngquwwfuhbr/waterproof-iot-programmable-bluetooth-beacon-accelerometer-indooroutdoor-nrf52810-ble-50-beacon
+15. SparkFun: Nordic nRF52840 BLE Module (MDBT50Q-1MV2) – https://www.sparkfun.com/products/21605
 
 ## 8. Quellen
 
@@ -277,4 +343,5 @@ Praxistest mit 1–2 Stationen (ca. 50–150 €) klärt, ob der Intervallbetrie
 3. Hackster.io: *The Solar Devboard V1 Keeps Remote Sensors Alive* – https://www.hackster.io/news/the-solar-devboard-v1-keeps-remote-sensors-alive-59a4bf33b8d1
 4. ESPHome-Doku: *Bluetooth Proxy* – https://esphome.io/components/bluetooth_proxy/
 5. Hackaday: *Get your ESP32 sunny side up with this solar dev board* – https://hackaday.com/2026/07/13/get-your-esp32-sunny-side-up-with-this-solar-dev-board/
-6. Bayerische Vermessungsverwaltung, OpenData (CC BY 4.0) – https://geodaten.bayern.de/opengeodata/ (WMS: DOP20, ALKIS-Parzellarkarte, DGM-Relief, Höhenlinien)
+6. Nordic DevZone: Current consumption when advertising on CODED (Coded PHY ca. 8 × Energie pro Paket) – https://devzone.nordicsemi.com/f/nordic-q-a/69217/current-consumption-when-advertising-on-coded
+7. Bayerische Vermessungsverwaltung, OpenData (CC BY 4.0) – https://geodaten.bayern.de/opengeodata/ (WMS: DOP20, ALKIS-Parzellarkarte, DGM-Relief, Höhenlinien)

@@ -1,6 +1,8 @@
 # CHANGES
 
 ## 2026-12-20
+- Recherche auf lange Tag-Laufzeit (mehrere Jahre) und günstige Tags ausgerichtet: 1M-PHY, 10 s Intervall, CR2477, passive Alternativen bewertet
+- tools/tag_laufzeit.py (Laufzeitschätzung) + Tests
 - Preisrecherche (Tags, Stationen, Solar, Akku, Outdoor-AP) und grobe Gesamtkosten ergänzt
 - Auswertung amtlicher Geodaten (Luftbild DOP20, Flurstücke, Relief) dokumentiert; Größen korrigiert
 - tools/geodaten_holen.py zum Laden der Geodaten (CC BY 4.0) + Tests
