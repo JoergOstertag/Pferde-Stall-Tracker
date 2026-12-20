@@ -6,6 +6,14 @@ Ziel: Pferde auf der Koppel orten („Pferd ist in Zone X“) mit einem
 möglichst stromsparenden Gerät am Pferd und mehreren autarken
 Basisstationen (Akku + Solar), bevorzugt mit ESPHome und Home Assistant.
 
+## Gelände
+
+Bewegungsstall Brandt, Harrain – Mittelpunkt ca. 48.2220 N / 11.9585 E.
+[OpenStreetMap](https://www.openstreetmap.org/#map=17/48.2220/11.9585) ·
+[BayernAtlas Luftbild](https://geoportal.bayern.de/bayernatlas/?lang=de&topic=ba&bgLayer=luftbild&E=719731&N=5345207&zoom=12) ·
+[Google Satellit](https://www.google.com/maps/@48.2220,11.9585,600m/data=!3m1!1e3) ·
+[weitere Kartendienste](docs/recherche-ortungstechnik.md#lage-des-geländes--links-zu-karten-und-geodiensten)
+
 ## Aktueller Favorit (Konzept)
 
 - **Am Pferd:** billiger BLE-Beacon (CR2477, 1M-PHY, 10 s Intervall) am Halfter-Genickstück; Ziel mehrere Jahre Batterielaufzeit, ca. 5–15 € pro Tag
