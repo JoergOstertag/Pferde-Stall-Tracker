@@ -30,6 +30,12 @@ Hinweis zur Lizenz: Bilder aus Google, Apple, Bing, HERE und Esri dürfen
 **nicht** ins Repo übernommen werden. Sie dienen nur zur Orientierung.
 Lizenzfrei nutzbar sind OSM (ODbL) und die Bayern-OpenData (CC BY 4.0), siehe [ortungstechnik.md, Abschnitt 7](ortungstechnik.md#7-auswertung-amtlicher-geodaten-luftbild-flurstücke-relief).
 
+## Koppeln aus den Zaun-Eckpunkten
+
+Eckpunkte: [zaunpunkte.csv](zaunpunkte.csv) (Angabe des Nutzers). Die Verbindung zu Koppeln K1–K12 ist eine Interpretation:
+
+![Koppeln aus Zaun-Eckpunkten](img/koppeln-zaunpunkte.png)
+
 ## Zonenplan (Entwurf)
 
 ![Zonenplan Entwurf](img/zonenplan-entwurf.png)

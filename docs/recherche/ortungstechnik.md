@@ -378,7 +378,81 @@ einer Station, Tag mit +4 dBm, 1M-PHY; berechnet mit `tools/zonenplan.py`):
 - Die Fächer im Plan sind idealisiert. Echte Antennen haben Nebenkeulen, und
   Zäune, Pferde und Nässe dämpfen zusätzlich.
 
-### 5.5 Folgerungen
+### 5.5 Koppeln aus den Zaun-Eckpunkten (Angabe des Nutzers)
+
+Der Nutzer hat am 2026-12-20 die Eckpunkte der Zäune angegeben, die die einzelnen
+Unterkoppeln trennen ([`zaunpunkte.csv`](zaunpunkte.csv)).
+
+> ⚠️ **INTERPRETATION:** Die Punkte sind gemessen. **Wie sie zu Zäunen verbunden
+> sind und welche Koppeln K1–K12 sich daraus ergeben, ist meine Deutung**
+> (mit OSM-Außengrenzen und dem Luftbild abgeglichen). Bitte bestätigen oder korrigieren.
+> Gezeichnet mit [`tools/koppeln.py`](../../tools/koppeln.py).
+
+![Koppeln aus Zaun-Eckpunkten](img/koppeln-zaunpunkte.png)
+
+**Eckpunkte** (Ost/Nord in Metern relativ zu Punkt 3):
+
+| Nr | Breite | Länge | Ost [m] | Nord [m] |
+|---|---|---|---|---|
+| 1 | 48.224089 | 11.957072 | -23 | 250 |
+| 2 | 48.224037 | 11.957915 | 40 | 245 |
+| 3 | 48.221840 | 11.957382 | 0 | 0 |
+| 4 | 48.221929 | 11.957962 | 43 | 10 |
+| 5 | 48.221980 | 11.958385 | 74 | 16 |
+| 6 | 48.222520 | 11.958413 | 76 | 76 |
+| 7 | 48.222220 | 11.959714 | 173 | 42 |
+| 8 | 48.221646 | 11.959799 | 179 | -22 |
+| 9 | 48.221543 | 11.958343 | 71 | -33 |
+| 10 | 48.221879 | 11.958036 | 48 | 4 |
+| 11 | 48.221373 | 11.959865 | 184 | -52 |
+| 12 | 48.221718 | 11.961532 | 308 | -14 |
+| 13 | 48.221567 | 11.961677 | 319 | -30 |
+| 14 | 48.220795 | 11.959937 | 189 | -116 |
+| 15 | 48.220830 | 11.958487 | 82 | -112 |
+| 16 | 48.220853 | 11.957489 | 8 | -110 |
+| 17 | 48.221012 | 11.957479 | 7 | -92 |
+| 18 | 48.221022 | 11.957660 | 21 | -91 |
+| 19 | 48.221265 | 11.957650 | 20 | -64 |
+| 20 | 48.221329 | 11.958137 | 56 | -57 |
+| 21 | 48.221327 | 11.958295 | 68 | -57 |
+| 22 | 48.221565 | 11.958282 | 67 | -31 |
+| 23 | 48.221626 | 11.958000 | 46 | -24 |
+
+**Vermutete Koppeln und Flächen** (Außengrenzen aus OSM, daher ±10–20 %):
+
+| Koppel | Fläche ca. |
+|---|---|
+| K1 | 2.06 ha |
+| K2 | 1.28 ha |
+| K3 | 1.10 ha |
+| K4 | 0.16 ha |
+| K5 | 0.66 ha |
+| K6 | 2.08 ha |
+| K7 | 0.32 ha |
+| K8 | 0.56 ha |
+| K9 | 0.31 ha |
+| K10 | 0.67 ha |
+| K11 | 0.05 ha |
+| K12 | 0.31 ha |
+
+**Beobachtungen und offene Fragen:**
+- Die Nordwiese besteht aus **drei Längsstreifen** (Zäune 1–3 und 2–4), nicht aus zwei.
+  Dazu kommt die kleine Ecke K4 am Waldknick (Zaun 5–6).
+  → Welche davon sind „C“ und „B“? Gehört K3 zu B?
+- Das eingezäunte Rechteck aus dem Luftbild direkt östlich vom Hof ist **K5**
+  (Punkte 10–7–8–9/22–23). Es passt gut zur Beobachtung in Abschnitt 7.
+- Die Zäune 8–12 und 11–13 laufen fast parallel im Abstand von ca. 30 m.
+  → Ist **K7** eine eigene Koppel oder eine Gasse (Trail)?
+- Die Punkte 9 und 22 liegen nur ca. 4 m auseinander, ebenso 4 und 10 (ca. 8 m,
+  beidseits des Feldwegs). Vermutlich sind das Tor- oder Eckpfosten.
+- K11 und K12 liegen am Stall. Gehören sie zum Bewegungsstall (Auslauf)?
+- Die Abmessungen aus den Punkten bestätigen den Maßstab der Karte
+  (Abgleich am Waldknick, Punkt 6, Abweichung < 25 px ≈ 8 m).
+
+**Folge für die Ortung:** Sobald die Zuordnung bestätigt ist, werden die Zonen
+im Zonenplan auf die echten Koppeln K1–K12 umgestellt und die Abdeckung neu berechnet.
+
+### 5.6 Folgerungen
 
 - Der **Feldweg zwischen Wiese A und B** ist ein guter Montageort: Er liegt
   zentral, ist erreichbar, und Stationen dort sehen auf beide Wiesen.
