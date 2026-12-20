@@ -169,6 +169,36 @@ funktioniert (Quelle 3).
 - Reicht das WLAN bis zur Koppel? Sonst Outdoor-Access-Point (eigener Strombedarf)
 - Laden von Li-Ion unter 0 °C vermeiden (Laderegler mit Temperaturabschaltung / LiFePO4 mit Heizung prüfen)
 
+### 4.4 Panelgröße für Betrieb nur tagsüber
+
+Frage: Wie groß muss das Panel sein, damit ein ESP32 **tagsüber** zuverlässig läuft?
+
+Annahmen (Schätzung):
+- ESP32 mit WLAN/ESP-NOW und Dauer-BLE-Scan: ca. 100–150 mA bei 5 V,
+  inklusive Wandlerverluste ca. **0,7 W**
+- Ein Panel liefert bei dichter Bewölkung im Winter nur ca. **5–10 %** seiner
+  Nennleistung (Einstrahlung 50–100 W/m² statt 1000 W/m²). Morgens und
+  abends ist es noch weniger.
+- Einfache Laderegler (PWM, ohne MPPT) verschenken zusätzlich ca. 20–30 %.
+
+| Ziel | nötige Panelleistung ca. |
+|---|---|
+| sonniger Tag, mittags | 2–3 W |
+| bedeckter Sommertag | 5–10 W |
+| **dunkler, bedeckter Wintertag, ganzer Tag zuverlässig** | **15–20 W** |
+| Dauerbetrieb 24 h (mit Akku über Nacht, Winter) | 30 W + LiFePO4 10–20 Ah (Abschnitt 4.3) |
+
+**Empfehlung für den Tagbetrieb:**
+- **ca. 20 W Panel** (Größe etwa 45 × 35 cm). Das ist der Bereich, in dem auch
+  dunkle Wintertage noch meist reichen.
+- **Trotzdem einen kleinen Puffer einbauen** (z. B. LiFePO4 12 V 6–7 Ah oder
+  2 × 18650). Ohne Puffer startet der ESP bei jeder Wolke neu, und WLAN-Neuanmeldungen
+  kosten zusätzlich Strom. Der Puffer ist billig (ca. 20–35 €) und überbrückt auch Gewitter- und Nebeltage.
+- Ausrichtung nach Süden, steil (ca. **60°** Neigung): Das passt zur tiefen Wintersonne,
+  und Schnee rutscht ab.
+- Mit **Intervallbetrieb** (alle 2–5 min scannen, sonst Deep-Sleep) sinkt der
+  Bedarf auf ca. 1/10. Dann reicht ein **5-W-Panel** mit 2 × 18650 sogar rund um die Uhr.
+
 ## 5. Gelände und Zonenplan (Entwurf)
 
 > ⚠️ **ENTWURF:** Die Zonen und Stationsstandorte sind grob aus der OSM-Karte
@@ -233,7 +263,7 @@ Solarstationen oder Richtantennen (siehe unten).
 
 Die frühere Solarstation S8 (C-Süd) entfällt, weil S9 am Gebäude C-Süd abdeckt.
 Solarstationen stehen nur an **Zaunpfosten am Rand**, weil eine Montage mitten in der
-Koppel praktisch nicht machbar ist. Bevorzugt wird inzwischen die Variante 5.5.
+Koppel praktisch nicht machbar ist. Bevorzugt wird inzwischen die Variante 5.4.
 
 **Option: Richtantennen an den Gebäuden statt Solarstationen.** An einem
 Gebäude mit Netzstrom (z. B. auf der Halle) sitzen mehrere ESP32 mit externer
@@ -247,7 +277,7 @@ Antenne mit dem stärksten Signal die Richtung des Pferdes.
 - Vorschlag: Im Praxistest eine Richtantenne von der Halle nach Osten
   (A-Mitte/A-Ost) gegen eine Solarstation S4 vergleichen.
 
-### 5.5 Variante „Gebäude + Zaunpfosten“ (bevorzugt)
+### 5.4 Variante „Gebäude + Zaunpfosten“ (bevorzugt)
 
 Vorgaben des Nutzers:
 - **An allen Gebäuden gibt es leicht Netzstrom**, und die ESPs lassen sich dort
@@ -305,9 +335,9 @@ einer Station, Tag mit +4 dBm, 1M-PHY; berechnet mit `tools/zonenplan.py`):
 | C-Süd | 97 % |
 | B-Nord | 97 % |
 | B-Süd | 90 % |
-| A-West | 99 % |
-| A-Mitte | 86 % |
-| A-Ost | 100 % |
+| A-West | 100 % |
+| A-Mitte | 100 % |
+| A-Ost | 85 % |
 | Hof-Nord | 100 % |
 | Stall | 100 % |
 
@@ -315,7 +345,8 @@ einer Station, Tag mit +4 dBm, 1M-PHY; berechnet mit `tools/zonenplan.py`):
 - Mit Yagi-Antennen an den Gebäuden lassen sich C-Nord, B-Nord und A-Mitte
   **ohne Station in der Fläche** erreichen. Ohne P1 bliebe A-Ost (ca. 350–440 m
   von der Halle) zu etwa zwei Dritteln außerhalb der Reichweite.
-  Dafür ist die Pfostenstation **P1** am Feldweg da.
+  Dafür sind die Pfostenstationen **P1** (Trennung A-Mitte/A-Ost) und **P2**
+  (Kreuzung der Trennungen in Wiese A) da.
   Alternative ohne P1: Coded PHY am Tag (mehr Reichweite, aber ca. 8 × Energie pro Paket,
   mit CR2477 und 10 s Intervall nach Schätzung noch ca. 5–6 Jahre, Abschnitt 3.4).
 - **Nah und fern in derselben Richtung** (z. B. C-Süd/C-Nord von G1/G2 aus) wird
@@ -325,10 +356,26 @@ einer Station, Tag mit +4 dBm, 1M-PHY; berechnet mit `tools/zonenplan.py`):
   Signalstärken aller Stationen aufzeichnen (Fingerprint) und die Zuordnung daran ausrichten.
 - Vorteile: fast alles am Netz, kein Solar und keine Akkus in der Fläche, keine
   Outdoor-APs nötig (Gebäude haben LAN/WLAN), Wartung am Gebäude.
+- **Pfosten an den Koppeltrennungen** (Hinweis des Nutzers): Wo im Luftbild
+  Trennungen zu sehen sind, stehen ohnehin Pfosten. Diese lassen sich mit einem
+  aufgesetzten Pfosten auf ca. 2,5–3 m erhöhen (Fresnel-Zone, Abschnitt 6.4).
+  Die vermuteten Trennungen L1–L5 sind im Plan braun gestrichelt.
+  - P1 und P2 stehen auf solchen Trennungen. Ein Kreuzungspunkt (P2) ist ideal,
+    weil der Pfosten dort ohnehin stabil ist.
+  - Eine Station genau auf der Grenze zweier Zonen hört beide gleich gut.
+    Die Zonenzuordnung braucht dann die Kalibrierung (Fingerprint) oder eine
+    Panel-Antenne, die nur in eine Zone zeigt.
+  - **Elektrozaun beachten:** Station, Solarpanel und Kabel mit Abstand zum Draht
+    und isoliert montieren. Pferde dürfen nichts anknabbern können (Kabel
+    hoch und in Schutzrohr).
+- ⚠️ **Widerspruch zu klären:** Die Längsteilung der Nordwiese im Luftbild (L1)
+  liegt deutlich weiter östlich als die Grenze C/B im Zonenplan. Laut Luftbild
+  wäre C ca. 127 m und B ca. 70 m breit. Laut Nutzer liegt aber B-Süd nördlich
+  der Halle. Vor Ort klären, wo der Zaun wirklich steht.
 - Die Fächer im Plan sind idealisiert. Echte Antennen haben Nebenkeulen, und
   Zäune, Pferde und Nässe dämpfen zusätzlich.
 
-### 5.4 Folgerungen
+### 5.5 Folgerungen
 
 - Der **Feldweg zwischen Wiese A und B** ist ein guter Montageort: Er liegt
   zentral, ist erreichbar, und Stationen dort sehen auf beide Wiesen.
@@ -511,7 +558,7 @@ Wegen 1M-PHY am Tag ggf. 1–3 weitere Solarstationen (je ca. 60–120 €).
 | **Summe ohne Tags** | **ca. 640–780 €** | **ca. 440–580 €** |
 | Tag je Pferd (Empfehlung: billiger Beacon oder Eigenbau) | ca. 5–15 € | ca. 5–15 € |
 
-**Variante „Gebäude + Zaunpfosten“ (5.5), Schätzung:**
+**Variante „Gebäude + Zaunpfosten“ (5.4), Schätzung:**
 
 | Posten | Preis ca. |
 |---|---|

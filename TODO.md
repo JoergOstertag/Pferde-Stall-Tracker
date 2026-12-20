@@ -10,7 +10,8 @@ Projekt ist in der **Recherchephase**.
 - [ ] Trennung Hof-Nord / Stall per RSSI im Test prüfen
 - [ ] Praxistest: Yagi an der Halle Richtung A-Ost/B-Nord/C-Nord – reicht 1M-PHY?
 - [ ] Fingerprint-Kalibrierung: mit Tag alle Zonen ablaufen, RSSI aller Stationen aufzeichnen
-- [ ] Zaunpfosten für P1 am Ostende Feldweg auswählen
+- [ ] Pfosten an Koppeltrennungen für P1/P2 auswählen und erhöhen (ca. 3 m), Abstand zum Elektrozaun
+- [ ] Vor Ort klären: Wo verläuft der Zaun zwischen C und B (Luftbild vs. Zonenplan)?
 - [ ] Funktest Halle → S4 (ca. 350 m): ESP-NOW LR vs. WLAN über Outdoor-AP
 - [ ] Prüfen, ob ESPHome den ESP-NOW-Long-Range-Modus unterstützt
 - [ ] WLAN-Abdeckung an der Koppel prüfen
