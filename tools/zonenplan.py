@@ -23,11 +23,11 @@ ZONES = {
     "A-Mitte":([(1400,788),(1850,640),(1850,1000),(1820,1030),(1590,1243),(1522,1287),
                 (1400,1282)], (239,68,68,80)),
     "A-Ost":  ([(1850,640),(2210,523),(2283,528),(2025,825),(1850,1000)], (168,85,247,90)),
-    # Hof: Bereich nördlich des "f" (zwischen Hofweg und Gebäuden)
-    "Hof-Nord": ([(705,975),(833,935),(975,910),(985,960),(840,955),(845,1020),
-                  (738,1022)], (236,72,153,90)),
+    # Hof: Bereich westlich der Halle, nördlich des Stallgebäudes
+    # Nur westlich der Halle; nördlich der Halle ist lediglich der Weg
+    "Hof-Nord": ([(705,975),(800,946),(838,940),(845,1020),(738,1022)], (236,72,153,90)),
     # Bewegungsstall: ab Westkante des Stallgebäudes nach Osten
-    "Stall": ([(738,1022),(845,1020),(840,955),(985,960),(1012,1017),(1048,1027),
+    "Stall": ([(738,1022),(845,1020),(840,935),(972,933),(1012,1017),(1048,1027),
                (1050,1117),(858,1135),(875,1245),(790,1370),(765,1300),(762,1187)], (120,120,120,80)),
 }
 # Kein Koppelbereich: westlicher Hofteil (nur bei Ausritt dort/außerhalb)
