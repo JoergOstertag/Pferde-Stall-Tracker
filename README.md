@@ -12,7 +12,7 @@ Bewegungsstall Brandt, Harrain – Mittelpunkt ca. 48.2220 N / 11.9585 E.
 [OpenStreetMap](https://www.openstreetmap.org/#map=17/48.2220/11.9585) ·
 [BayernAtlas Luftbild](https://geoportal.bayern.de/bayernatlas/?lang=de&topic=ba&bgLayer=luftbild&E=719731&N=5345207&zoom=12) ·
 [Google Satellit](https://www.google.com/maps/@48.2220,11.9585,600m/data=!3m1!1e3) ·
-[weitere Kartendienste](docs/recherche-ortungstechnik.md#lage-des-geländes--links-zu-karten-und-geodiensten)
+[weitere Kartendienste](docs/recherche/lage.md)
 
 ## Aktueller Favorit (Konzept)
 
@@ -22,7 +22,10 @@ Bewegungsstall Brandt, Harrain – Mittelpunkt ca. 48.2220 N / 11.9585 E.
 
 ## Dokumente
 
-- [Recherche: Ortungstechnik, Hardware, Stromversorgung, Zonenplan-Entwurf](docs/recherche-ortungstechnik.md)
+Alle Recherche-Dokumente liegen in [`docs/recherche/`](docs/recherche/):
+
+- [Ortungstechnik, Hardware, Stromversorgung, Zonenplan, Preise](docs/recherche/ortungstechnik.md)
+- [Lage des Geländes und Links zu Kartendiensten](docs/recherche/lage.md)
 
 Werkzeuge: `tools/zonenplan.py` (Zonenplan zeichnen), `tools/geodaten_holen.py` (amtliche Geodaten laden), `tools/tag_laufzeit.py` (Batterielaufzeit Tag schätzen). Tests: `python3 -m unittest discover -s tests`.
 

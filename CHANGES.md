@@ -1,6 +1,7 @@
 # CHANGES
 
 ## 2026-12-20
+- Recherche nach docs/recherche/ verschoben; Lage/Kartenlinks in eigene Datei lage.md ausgelagert
 - Marktübersicht wasserdichte BLE-Tags (Preis, Laufzeit, Bezugsquelle)
 - Abschnitt Datenverbindung: Basis-APs auf dem Hallendach, Abstände/Richtungen, Reichweiten, Fresnel-Zone, ESP-NOW-Alternative; APs im Zonenplan; Tests für Geometrie
 - Stationen an Gebäuden mit Netzstrom (S1, S7, S9), S8 entfällt; Option Richtantennen; Kosten angepasst

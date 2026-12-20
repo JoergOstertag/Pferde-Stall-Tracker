@@ -10,33 +10,7 @@
 
 ---
 
-## Lage des Geländes – Links zu Karten und Geodiensten
-
-Mittelpunkt ca. **48.2220 N / 11.9585 E** (Bewegungsstall Brandt, Harrain,
-UTM 32N: E 719731 / N 5345207). Ausdehnung ca. 1 km × 0,6 km.
-
-> Hinweis: Die Links öffnen jeweils den Mittelpunkt des Geländes. Nicht jeder
-> Link wurde einzeln geprüft. Zoomstufen und Parameter können sich bei den
-> Diensten ändern.
-
-| Dienst | Ansicht | Link |
-|---|---|---|
-| OpenStreetMap | Karte | https://www.openstreetmap.org/#map=17/48.2220/11.9585 |
-| OpenTopoMap | Topografische Karte | https://opentopomap.org/#map=16/48.2220/11.9585 |
-| BayernAtlas (amtlich) | Luftbild, Flurkarte zuschaltbar | https://geoportal.bayern.de/bayernatlas/?lang=de&topic=ba&bgLayer=luftbild&E=719731&N=5345207&zoom=12 |
-| Google Maps | Satellit | https://www.google.com/maps/@48.2220,11.9585,600m/data=!3m1!1e3 |
-| Google Earth (Web) | 3D / Satellit | https://earth.google.com/web/@48.2220,11.9585,510a,800d,35y,0h,0t,0r |
-| Apple Maps | Satellit | https://maps.apple.com/?ll=48.2220,11.9585&z=17&t=k |
-| Bing Maps | Luftbild | https://www.bing.com/maps?cp=48.2220~11.9585&lvl=17&style=a |
-| HERE WeGo | Satellit | https://wego.here.com/?map=48.2220,11.9585,17,satellite |
-| Esri Wayback | historische Luftbilder (Zeitvergleich) | https://livingatlas.arcgis.com/wayback/#mapCenter=11.9585%2C48.2220%2C17 |
-| Sentinel Hub EO Browser | Satellitenbilder (Copernicus, 10 m) im Zeitverlauf | https://apps.sentinel-hub.com/eo-browser/?lat=48.2220&lng=11.9585&zoom=15 |
-| Mapillary | Straßenfotos aus der Community (falls vorhanden) | https://www.mapillary.com/app/?lat=48.2220&lng=11.9585&z=16 |
-| GeoHack (Wikimedia) | Sammlung vieler weiterer Kartendienste | https://geohack.toolforge.org/geohack.php?params=48.2220_N_11.9585_E |
-
-Hinweis zur Lizenz: Bilder aus Google, Apple, Bing, HERE und Esri dürfen
-**nicht** ins Repo übernommen werden. Sie dienen nur zur Orientierung.
-Lizenzfrei nutzbar sind OSM (ODbL) und die Bayern-OpenData (CC BY 4.0), siehe Abschnitt 7.
+Lage des Geländes und Links zu Karten- und Geodiensten: siehe [lage.md](lage.md).
 
 ## 1. Anforderungen
 
@@ -124,7 +98,7 @@ Stationen gibt es nur einmal.
 
 ### 3.4 Batterielaufzeit des Tags (Schätzung)
 
-> ⚠️ **SCHÄTZUNG:** Berechnet mit [`tools/tag_laufzeit.py`](../tools/tag_laufzeit.py).
+> ⚠️ **SCHÄTZUNG:** Berechnet mit [`tools/tag_laufzeit.py`](../../tools/tag_laufzeit.py).
 > Annahmen: ca. 15 µC pro Advertising-Event bei 1M-PHY, ca. 8 × so viel bei
 > Coded PHY, 2 µA Ruhestrom, 70 % nutzbare Kapazität (Winterkälte), höchstens
 > 10 Jahre wegen Zellalterung. Die Werte sind abgeleitet aus Messberichten im
@@ -211,7 +185,7 @@ Gebiet: Bewegungsstall Brandt, Harrain, ca. 48.2223 N / 11.9590 E
 ![Zonenplan Entwurf](img/zonenplan-entwurf.png)
 
 Originalkarte: [img/koppel-karte-osm.png](img/koppel-karte-osm.png) (© OpenStreetMap-Mitwirkende, ODbL).
-Der Plan wird mit [`tools/zonenplan.py`](../tools/zonenplan.py) erzeugt (Polygone dort anpassen,
+Der Plan wird mit [`tools/zonenplan.py`](../../tools/zonenplan.py) erzeugt (Polygone dort anpassen,
 dann `python3 tools/zonenplan.py` aus dem Repo-Hauptverzeichnis).
 
 ### 5.1 Grobe Abmessungen (geschätzt)
@@ -381,7 +355,7 @@ einen ESP32 auf der Halle (Gateway), der sie ins Netz weitergibt.
 > Linien im Gras können Zäune sein, aber auch Mäh- oder Weidegrenzen. Vor Ort bestätigen.
 
 Daten: Bayerische Vermessungsverwaltung – www.geodaten.bayern.de (CC BY 4.0).
-Die Bilder liegen nicht im Repo. Mit [`tools/geodaten_holen.py`](../tools/geodaten_holen.py)
+Die Bilder liegen nicht im Repo. Mit [`tools/geodaten_holen.py`](../../tools/geodaten_holen.py)
 lassen sie sich lokal laden: DOP20, ALKIS-Parzellarkarte, Relief, Höhenlinien und eine Überlagerung.
 Ausschnitt: lon 11.9515–11.9660, lat 48.2190–48.2250, 2000 × 1242 px (ca. 0,54 m/px).
 
