@@ -1,5 +1,9 @@
 # CHANGES
 
+## 2026-12-21
+- Phase 1 definiert: 4 grobe Bereiche, 5 Stationen nur an Gebäuden (tools/phase1.py + Tests, Plan phase1-bereiche.png)
+- Recherche nach Themen in Unterverzeichnisse 01–08 aufgeteilt, Index docs/recherche/README.md, Quellen in quellen.md
+
 ## 2026-12-20
 - Zaun-Eckpunkte des Nutzers (zaunpunkte.csv) eingetragen, Koppeln K1–K12 abgeleitet (tools/koppeln.py, Plan koppeln-zaunpunkte.png) + Tests
 - Planungsregel festgehalten: Stationen an Gebäuden, im Feld möglichst wenige und nur an Koppelzäunen; P2 entfällt, nur noch eine Feldstation (P1)
