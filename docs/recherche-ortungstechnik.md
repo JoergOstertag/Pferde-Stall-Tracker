@@ -240,16 +240,36 @@ Stall gesehen → wahrscheinlich Ausritt).
 
 ### 5.3 Vorgeschlagene Stationen
 
+An **allen Gebäuden lässt sich leicht Netzstrom anschließen** (Angabe des Nutzers).
+Dort sind die Stationen am günstigsten und laufen dauerhaft. Damit ist auch
+ESPHome `bluetooth_proxy` + Bermuda ohne Einschränkung möglich. Alle Gebäude
+liegen aber im Südwesten am Hof. Für die entfernten Zonen braucht es weiterhin
+Solarstationen oder Richtantennen (siehe unten).
+
 | Station | Standort | Deckt ab | Strom |
 |---|---|---|---|
-| S1 | Ecke Hof/Wiese A | A-West, Hof-Nord, B-Süd | Netz + WLAN |
+| S1 | Ostseite der Halle | A-West, B-Süd, Hof-Nord | **Netz** |
+| S7 | Stallgebäude | Stall, Hof-Nord | **Netz** |
+| S9 | Gebäude im westlichen Hofteil | C-Süd | **Netz** |
 | S2 | Mitte Wiese B-Nord | B-Nord | Solar |
+| S6 | Nordteil Koppel C | C-Nord | Solar |
 | S3 | Feldweg zwischen A und B | A-Mitte, Rand B-Süd | Solar |
 | S4 | Feldweg, Ostteil | A-Ost | Solar |
 | S5 | Südrand Wiese A | Süden A-West/A-Mitte | Solar |
-| S6 | Koppel C-Nord | C-Nord | Solar |
-| S8 | Koppel C-Süd | C-Süd | Solar |
-| S7 | Stall | Stall, Hof-Nord | Netz + WLAN |
+
+Die frühere Solarstation S8 (C-Süd) entfällt, weil S9 am Gebäude C-Süd abdeckt.
+
+**Option: Richtantennen an den Gebäuden statt Solarstationen.** An einem
+Gebäude mit Netzstrom (z. B. auf der Halle) sitzen mehrere ESP32 mit externer
+Antenne (z. B. ESP32-S3 mit U.FL-Anschluss). Jedes hat eine 2,4-GHz-Richtantenne,
+die auf eine entfernte Zone zeigt (C/B-Nord, A-Mitte, A-Ost). Dann zeigt die
+Antenne mit dem stärksten Signal die Richtung des Pferdes.
+- Vorteil: kein Solar, keine Akkus in der Fläche, alles wartbar am Gebäude.
+- Nachteil: Richtantennen unterscheiden die **Richtung**, nicht die **Entfernung**.
+  Zonen, die in derselben Richtung hintereinander liegen (z. B. C-Süd/C-Nord
+  von S9 aus gesehen), lassen sich damit schlecht trennen.
+- Vorschlag: Im Praxistest eine Richtantenne von der Halle nach Osten
+  (A-Mitte/A-Ost) gegen eine Solarstation S4 vergleichen.
 
 ### 5.4 Folgerungen
 
@@ -331,16 +351,18 @@ Ausschnitt: lon 11.9515–11.9660, lat 48.2190–48.2250, 2000 × 1242 px (ca. 0
 
 ### 7.2 Grobe Gesamtkosten (Schätzung)
 
-Annahme: 9 Zonen, 8 Stationen (S1 und S7 mit Netzstrom, 6 mit Solar), 2 × CPE210.
+Annahme: 9 Zonen, 8 Stationen (S1, S7, S9 mit Netzstrom an Gebäuden, 5 mit Solar), 2 × CPE210.
+Mit Richtantennen an den Gebäuden statt Solarstationen wird es deutlich günstiger
+(je Richtung ca. 25–45 €: ESP32 mit Antennenanschluss + 2,4-GHz-Richtantenne, *Schätzung*).
 Wegen 1M-PHY am Tag ggf. 1–3 weitere Solarstationen (je ca. 60–120 €).
 
 | Posten | Variante Dauerbetrieb | Variante Intervallbetrieb |
 |---|---|---|
 | Solarstation je Stück | ca. 100–120 € (ESP32 + 30-W-Modul + Regler + LiFePO4 + Gehäuse) | ca. 60–80 € (PowerFeather + kleines Panel + 18650 + Gehäuse) |
-| 6 Solarstationen | ca. 600–720 € | ca. 360–480 € |
-| 2 Netzstationen (ESP32 + Netzteil + Gehäuse) | ca. 40–60 € | ca. 40–60 € |
+| 5 Solarstationen (S2–S6) | ca. 500–600 € | ca. 300–400 € |
+| 3 Netzstationen an Gebäuden (S1, S7, S9; ESP32 + Netzteil + Gehäuse) | ca. 60–90 € | ca. 60–90 € |
 | 2 × Outdoor-AP CPE210 | ca. 80–90 € | ca. 80–90 € |
-| **Summe ohne Tags** | **ca. 720–870 €** | **ca. 480–630 €** |
+| **Summe ohne Tags** | **ca. 640–780 €** | **ca. 440–580 €** |
 | Tag je Pferd (Empfehlung: billiger Beacon oder Eigenbau) | ca. 5–15 € | ca. 5–15 € |
 
 Am meisten sparen lässt sich bei der Stromversorgung der Stationen. Ein

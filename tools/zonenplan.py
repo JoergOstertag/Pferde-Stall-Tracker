@@ -33,8 +33,19 @@ ZONES = {
 # Kein Koppelbereich: westlicher Hofteil (nur bei Ausritt dort/außerhalb)
 EXCLUDED = [(395,855),(567,820),(617,877),(680,907),(705,975),(738,1022),(762,1187),
             (765,1300),(790,1370),(495,1305)]
-STATIONS = {"S1":(1000,960),"S2":(1000,280),"S3":(1470,770),"S4":(1950,610),
-            "S5":(1390,1270),"S6":(660,300),"S8":(660,720),"S7":(930,1080)}
+# Stationen: Name -> (x, y, Stromversorgung). "netz" = an einem Gebäude mit
+# Netzstrom (Dauerbetrieb möglich), "solar" = autark in der Fläche.
+STATIONS = {
+    "S1": (1000, 960, "netz"),   # Ostseite Halle -> A-West, B-Süd, Hof-Nord
+    "S7": (930, 1080, "netz"),   # Stallgebäude -> Stall, Hof-Nord
+    "S9": (650, 975, "netz"),    # Gebäude im westlichen Hofteil -> C-Süd
+    "S2": (1000, 280, "solar"),  # B-Nord
+    "S6": (660, 190, "solar"),   # C-Nord
+    "S3": (1470, 770, "solar"),  # Feldweg -> A-Mitte
+    "S4": (1950, 610, "solar"),  # Feldweg -> A-Ost
+    "S5": (1390, 1270, "solar"), # Südrand A
+}
+STATION_COLORS = {"netz": (0, 90, 220, 255), "solar": (220, 0, 0, 255)}
 
 def main():
     im = Image.open(SRC).convert("RGBA")
@@ -57,10 +68,17 @@ def main():
         font = fx if name in ("Hof-Nord",) else f
         d.text((cx,cy), name, font=font, fill=(0,0,0,255), anchor="mm",
                stroke_width=3, stroke_fill=(255,255,255,255))
-    for n, (x, y) in STATIONS.items():
+    for n, (x, y, kind) in STATIONS.items():
         x, y = x*k, y*k
-        d.ellipse((x-18,y-18,x+18,y+18), fill=(220,0,0,255), outline=(255,255,255,255), width=4)
-        d.text((x+24,y-30), n, font=fs, fill=(220,0,0,255), stroke_width=3, stroke_fill=(255,255,255,255))
+        col = STATION_COLORS[kind]
+        d.ellipse((x-18,y-18,x+18,y+18), fill=col, outline=(255,255,255,255), width=4)
+        d.text((x+24,y-30), n, font=fs, fill=col, stroke_width=3, stroke_fill=(255,255,255,255))
+    # Legende Stromversorgung
+    for i, (label, kind) in enumerate((("Station mit Netzstrom (Gebäude)", "netz"),
+                                       ("Station Solar/Akku", "solar"))):
+        y0 = 1420 + i*50
+        d.ellipse((40,y0,76,y0+36), fill=STATION_COLORS[kind], outline=(255,255,255,255), width=4)
+        d.text((90,y0+2), label, font=fs, fill=(0,0,0,255), stroke_width=3, stroke_fill=(255,255,255,255))
     d.rectangle((1150,20,2300,155), fill=(255,255,255,225))
     d.text((1170,40), "ENTWURF / RECHERCHE – Zonen & Stationen grob geschätzt", font=fs, fill=(180,0,0,255))
     d.text((1170,90), "Maßstab ca. 0,32 m/px (mit Luftbild abgeglichen) – vor Ort prüfen", font=fs, fill=(0,0,0,255))

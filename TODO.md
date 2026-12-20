@@ -8,6 +8,7 @@ Projekt ist in der **Recherchephase**.
 - [ ] Stationsstandorte vor Ort festlegen (Feldweg A/B, Hof, Südrand A)
 - [ ] Logik für Status „Ausritt / nicht auf der Anlage“ vs. „Tag defekt“
 - [ ] Trennung Hof-Nord / Stall per RSSI im Test prüfen
+- [ ] Praxistest: Richtantenne an der Halle vs. Solarstation für A-Ost
 - [ ] Rückkanal zu entfernten Stationen klären (Richtfunk-AP / ESP-NOW / LoRa)
 - [ ] WLAN-Abdeckung an der Koppel prüfen
 - [ ] Entscheidung: Stationen im Intervallbetrieb oder Dauerbetrieb
