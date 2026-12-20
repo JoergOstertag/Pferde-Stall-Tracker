@@ -20,7 +20,7 @@
 **Ziel:** Nur wissen, **in welchen Bereich man laufen muss**, um sein Pferd zu holen.
 Keine feine Zonenauflösung.
 
-- 4 grobe Bereiche: **Nord** (Nordwiesen K1–K4), **Ost nah** (K5, K9, K10),
+- 4 grobe Bereiche: **Nord** (3 Nordkoppeln K1–K3 und Ecke K4, bestätigt), **Ost nah** (K5, K9, K10),
   **Ost fern** (K6–K8), **Stall** (K11, K12). Die Koppeln K1–K12 sind unter
   [Gelände](../05-gelaende/README.md) beschrieben.
 - **Nur Stationen an Gebäuden** (Netzstrom), keine Feldstation: N1, N2, OF, ON, ST,

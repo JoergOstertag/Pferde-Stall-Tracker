@@ -70,11 +70,13 @@ dann `python3 tools/zonenplan.py` aus dem Repo-Hauptverzeichnis).
 
 | Fläche | Größe ca. (aus Luftbild) | Bemerkung |
 |---|---|---|
-| Nordwiese gesamt (C + B, Feldweg bis Waldrand) | 200 m × 250 m | im Luftbild zwei Streifen: West ca. 127 m, Ost ca. 70 m breit |
-| Koppel C (West, am Feldweg), geteilt in C-Nord / C-Süd | ca. 127 m × 250 m | vom Nutzer ergänzt |
-| Wiese B (am Waldrand), geteilt in B-Nord / B-Süd | ca. 70 m × 250 m | Wald im Osten dämpft Funk |
+| Nordwiese gesamt (Feldweg bis Waldrand) | 200 m × 250 m | **in 3 Nordkoppeln geteilt (K1–K3, vom Nutzer bestätigt)**, Längsstreifen in Nord-Süd-Richtung |
+| Nordkoppel K1 (West, am Feldweg) | ca. 2,1 ha | bis Zaun 1–3 |
+| Nordkoppel K2 (Mitte) | ca. 1,3 ha | zwischen Zaun 1–3 und 2–4 |
+| Nordkoppel K3 (Ost, am Waldrand) | ca. 1,1 ha | Wald im Osten dämpft Funk |
+| Ecke K4 (östlich Zaun 5–6, am Waldknick) | ca. 0,16 ha | vom Nutzer bestätigt, keine Nordkoppel |
 | Wiese A (östlich, bis zur A 94) | ca. 395 m × 90–160 m | größte Fläche, offen |
-| Hof-Nord (westlich der Halle, nördlich des Stallgebäudes) | klein | nördlich der Halle ist nur der Weg, danach B-Süd |
+| Hof-Nord (westlich der Halle, nördlich des Stallgebäudes) | klein | nördlich der Halle ist nur der Weg, danach die Nordkoppeln |
 | Stall (ab Westkante Stallgebäude nach Osten, inkl. Halle) | – | Strom und WLAN vorhanden |
 | Westlicher Hofteil | – | **kein Koppelbereich**: dort ist ein Pferd nur auf dem Weg zum/vom Ausritt |
 
@@ -83,6 +85,11 @@ Entfernung Hof → Ostende der Wiese A: ca. 350–400 m.
 ### Vorgeschlagene Zonen
 
 C-Nord, C-Süd, B-Nord, B-Süd, A-West, A-Mitte, A-Ost, Hof-Nord, Stall (9 Zonen).
+
+> ⚠️ **Veraltet für den Norden:** Die Teilung C/B in Nord/Süd stammt aus dem
+> OSM-Entwurf. Tatsächlich ist die Nordwiese in **3 Längsstreifen K1–K3** geteilt
+> (vom Nutzer bestätigt). Zonenplan und Stationsvarianten müssen noch darauf
+> umgestellt werden (siehe TODO). Phase 1 nutzt bereits K1–K4.
 
 Zusätzlicher Status **„nicht auf der Anlage / Ausritt“**: Der Tag wird von
 keiner Station mehr gehört (oder nur schwach von S1/S7 aus Richtung
@@ -96,7 +103,8 @@ Der Nutzer hat am 2026-12-20 die Eckpunkte der Zäune angegeben, die die einzeln
 Unterkoppeln trennen ([`zaunpunkte.csv`](zaunpunkte.csv)).
 
 > ⚠️ **INTERPRETATION:** Die Punkte sind gemessen. **Wie sie zu Zäunen verbunden
-> sind und welche Koppeln K1–K12 sich daraus ergeben, ist meine Deutung**
+> sind und welche Koppeln K1–K12 sich daraus ergeben, ist meine Deutung**.
+> **Bestätigt** (Nutzer, 2026-12-21): K1, K2, K3 (die 3 Nordkoppeln) und K4
 > (mit OSM-Außengrenzen und dem Luftbild abgeglichen). Bitte bestätigen oder korrigieren.
 > Gezeichnet mit [`tools/koppeln.py`](../../../tools/koppeln.py).
 
@@ -148,9 +156,10 @@ Unterkoppeln trennen ([`zaunpunkte.csv`](zaunpunkte.csv)).
 | K12 | 0.31 ha |
 
 **Beobachtungen und offene Fragen:**
-- Die Nordwiese besteht aus **drei Längsstreifen** (Zäune 1–3 und 2–4), nicht aus zwei.
-  Dazu kommt die kleine Ecke K4 am Waldknick (Zaun 5–6).
-  → Welche davon sind „C“ und „B“? Gehört K3 zu B?
+- ✅ **Bestätigt:** Die Nordwiese ist in **3 Nordkoppeln** geteilt, die drei
+  Längsstreifen K1 (West), K2 (Mitte) und K3 (Ost), getrennt durch die Zäune 1–3 und 2–4.
+  Dazu kommt die kleine Ecke K4 am Waldknick (Zaun 5–6), ebenfalls bestätigt.
+  Die alten Namen C/B (mit Nord/Süd-Teilung) passen damit nicht mehr.
 - Das eingezäunte Rechteck aus dem Luftbild direkt östlich vom Hof ist **K5**
   (Punkte 10–7–8–9/22–23). Es passt gut zur Beobachtung in [Geodaten](geodaten.md).
 - Die Zäune 8–12 und 11–13 laufen fast parallel im Abstand von ca. 30 m.

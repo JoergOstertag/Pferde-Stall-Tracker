@@ -19,7 +19,8 @@ DST = ROOT / "docs/recherche/img/phase1-bereiche.png"
 
 # Grobe Bereiche = Gruppen von Koppeln
 AREAS = {
-    "Nord": ["K1", "K2", "K3", "K4"],
+    # 3 Nordkoppeln (bestätigt) plus die kleine Ecke K4 am Waldknick
+    "Nord": kp.NORD_KOPPELN + ["K4"],
     "Ost nah": ["K5", "K9", "K10"],
     "Ost fern": ["K6", "K7", "K8"],
     "Stall": ["K11", "K12"],
