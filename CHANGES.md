@@ -1,6 +1,7 @@
 # CHANGES
 
 ## 2026-12-20
+- Links zum Gelände in vielen Karten-/Geodiensten (README und Recherche)
 - Recherche auf lange Tag-Laufzeit (mehrere Jahre) und günstige Tags ausgerichtet: 1M-PHY, 10 s Intervall, CR2477, passive Alternativen bewertet
 - tools/tag_laufzeit.py (Laufzeitschätzung) + Tests
 - Preisrecherche (Tags, Stationen, Solar, Akku, Outdoor-AP) und grobe Gesamtkosten ergänzt
