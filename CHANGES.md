@@ -1,6 +1,7 @@
 # CHANGES
 
 ## 2026-12-20
+- Planungsregel festgehalten: Stationen an Gebäuden, im Feld möglichst wenige und nur an Koppelzäunen; P2 entfällt, nur noch eine Feldstation (P1)
 - Pfostenstationen P1/P2 an Koppeltrennungen lt. Luftbild (L1–L5 im Plan); Widerspruch Grenze C/B dokumentiert
 - Abschnitt 4.4 Panelgröße für Tagbetrieb
 - Variante „Gebäude + Zaunpfosten“: Stationen an Gebäudewänden mit Richtantennen, Pfostenstation P1 für A-Ost; Abdeckungsberechnung, Funkbudget (tools/funkbudget.py), Plan zonenplan-gebaeude.png

@@ -76,8 +76,10 @@ ANTENNAS = {
 TAG_TX_DBM = 4      # Sendeleistung Tag (Annahme, siehe Recherche Abschnitt 3.4)
 TAG_PHY = "1M"
 # Name -> (x, y, Antennentyp, Zielzone für die Ausrichtung, Montageort, Strom)
-# G* = an Gebäudewänden (Netzstrom). P* = Zaunpfosten am Koppelrand (Solar),
-# nur dort, wo die Gebäude nicht hinreichen (mitten in der Koppel geht nicht).
+# Planungsregel (Vorgabe Nutzer): Stationen möglichst an Gebäuden (einfache
+# Stromversorgung). Stationen im Feld nur wenn nötig, möglichst wenige, und
+# dann an einem Koppelzaun. G* = Gebäudewand (Netzstrom), P* = Koppelzaun (Solar).
+# Ergebnis der Abdeckungsrechnung: eine einzige Zaunstation (P1) genügt.
 BUILDING_STATIONS = {
     "G1": (650, 975, "yagi", "C-Nord", "Gebäude West", "netz"),
     "G2": (650, 975, "rund", "C-Süd", "Gebäude West", "netz"),
@@ -89,7 +91,6 @@ BUILDING_STATIONS = {
     "G8": (900, 1080, "rund", "Stall", "Stall innen", "netz"),
     # Pfosten an Koppeltrennungen, die im Luftbild sichtbar sind (erhöht auf ca. 3 m)
     "P1": (1834, 800, "rund", "A-Ost", "Pfosten Trennung A-Mitte/A-Ost", "solar"),
-    "P2": (1413, 1002, "rund", "A-Mitte", "Pfosten Kreuzung Trennungen in A", "solar"),
 }
 
 # Vermutete Koppeltrennungen aus dem Luftbild (DOP20), in OSM-Anzeige-Pixel
