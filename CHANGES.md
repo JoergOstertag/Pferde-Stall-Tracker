@@ -1,6 +1,7 @@
 # CHANGES
 
 ## 2026-12-20
+- Preisrecherche (Tags, Stationen, Solar, Akku, Outdoor-AP) und grobe Gesamtkosten ergänzt
 - Auswertung amtlicher Geodaten (Luftbild DOP20, Flurstücke, Relief) dokumentiert; Größen korrigiert
 - tools/geodaten_holen.py zum Laden der Geodaten (CC BY 4.0) + Tests
 - Hof-Nord korrigiert: nur westlich der Halle, Streifen nördlich der Halle ist Weg
