@@ -27,6 +27,6 @@ Alle Recherche-Dokumente liegen in [`docs/recherche/`](docs/recherche/):
 - [Ortungstechnik, Hardware, Stromversorgung, Zonenplan, Preise](docs/recherche/ortungstechnik.md)
 - [Lage des Geländes und Links zu Kartendiensten](docs/recherche/lage.md)
 
-Werkzeuge: `tools/zonenplan.py` (Zonenplan zeichnen), `tools/geodaten_holen.py` (amtliche Geodaten laden), `tools/tag_laufzeit.py` (Batterielaufzeit Tag schätzen). Tests: `python3 -m unittest discover -s tests`.
+Werkzeuge: `tools/zonenplan.py` (Zonenplan zeichnen), `tools/koppeln.py` (Koppeln aus Zaun-Eckpunkten), `tools/geodaten_holen.py` (amtliche Geodaten laden), `tools/tag_laufzeit.py` (Batterielaufzeit Tag schätzen). Tests: `python3 -m unittest discover -s tests`.
 
 Siehe auch [TODO.md](TODO.md) und [CHANGES.md](CHANGES.md).
