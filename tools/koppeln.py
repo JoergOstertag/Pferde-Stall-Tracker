@@ -52,6 +52,15 @@ FENCES = [
     (19, 18), (18, 17), (17, 16), (16, 15), (15, 14),  # Hof-Süd und Südzaun
 ]
 
+# Vom Nutzer bestätigt (2026-12-21): Die Nordwiese ist in 3 Koppeln geteilt,
+# und zwar in die drei Längsstreifen K1 (West, am Feldweg), K2 (Mitte) und
+# K3 (Ost, am Wald), getrennt durch die Zäune 1–3 und 2–4.
+NORD_KOPPELN = ["K1", "K2", "K3"]
+# K4 = kleine Ecke östlich von Zaun 5–6 am Waldknick (nördlich der Halle).
+# Vom Nutzer ebenfalls bestätigt, zählt aber nicht zu den 3 Nordkoppeln.
+# Bestätigte Koppeln (alle anderen sind weiterhin Interpretation)
+CONFIRMED = set(NORD_KOPPELN) | {"K4"}
+
 # Außengrenzen aus der OSM-Karte (Anzeige-Pixel) und Eckpunkte (int = Punktnummer)
 ENCLOSURES = {
     "K1": [(583, 118), 1, 3, (715, 948), (680, 907), (617, 877), (567, 820), (545, 790),
@@ -102,7 +111,9 @@ def main():
     for name in ENCLOSURES:
         poly = enclosure_px(name, pts)
         cx = sum(p[0] for p in poly) / len(poly) * k; cy = sum(p[1] for p in poly) / len(poly) * k
-        d.text((cx, cy), name, font=f, fill=(0, 0, 0, 255), anchor="mm", stroke_width=4, stroke_fill=(255, 255, 255, 255))
+        # Noch nicht bestätigte Koppeln mit "?" kennzeichnen
+        label = name + ("" if name in CONFIRMED else "?")
+        d.text((cx, cy), label, font=f, fill=(0, 0, 0, 255), anchor="mm", stroke_width=4, stroke_fill=(255, 255, 255, 255))
     for n, (la, lo) in pts.items():
         x, y = to_px(la, lo); x, y = x*k, y*k
         d.ellipse((x-9, y-9, x+9, y+9), fill=(220, 0, 0, 255), outline=(255, 255, 255, 255), width=3)
@@ -110,7 +121,7 @@ def main():
     d.rectangle((1150, 20, 2420, 200), fill=(255, 255, 255, 225))
     d.text((1170, 35), "RECHERCHE – Zaun-Eckpunkte (Nutzer) und vermutete Koppeln K1–K12", font=fs, fill=(180, 0, 0, 255))
     d.text((1170, 80), "rote Punkte = gemessene Eckpunkte, braune Linien = vermutete Zäune", font=fs, fill=(0, 0, 0, 255))
-    d.text((1170, 125), "Außengrenzen aus OSM; Verbindung der Punkte bitte bestätigen", font=fs, fill=(0, 0, 0, 255))
+    d.text((1170, 125), "bestätigt: K1–K3 (3 Nordkoppeln) und K4; mit ? = bitte bestätigen", font=fs, fill=(0, 0, 0, 255))
     Image.alpha_composite(im, ov).convert("RGB").save(DST)
 
 

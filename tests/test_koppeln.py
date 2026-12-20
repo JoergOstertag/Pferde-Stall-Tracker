@@ -26,6 +26,29 @@ class TestKoppeln(unittest.TestCase):
         e, n = k.to_m(48.0001, 11.0, 48.0, 11.0)
         self.assertAlmostEqual(n, 11.132, places=2); self.assertAlmostEqual(e, 0)
 
+    def test_drei_nordkoppeln(self):
+        # Vom Nutzer bestätigt: Nordwiese in 3 Koppeln geteilt
+        self.assertEqual(k.NORD_KOPPELN, ["K1", "K2", "K3"])
+
+    def test_nordkoppeln_nebeneinander(self):
+        # Nachbarstreifen teilen sich einen gemessenen Zaun: K1|K2 = 1–3, K2|K3 = 2–4
+        def ints(n):
+            return {p for p in k.ENCLOSURES[n] if isinstance(p, int)}
+        self.assertEqual(ints("K1") & ints("K2"), {1, 3})
+        self.assertEqual(ints("K2") & ints("K3"), {2, 4})
+        self.assertFalse(ints("K1") & ints("K3"))
+
+    def test_nordkoppeln_west_nach_ost(self):
+        pts = k.load_points()
+        cx = [sum(x for x, _ in k.enclosure_px(n, pts)) / len(k.enclosure_px(n, pts))
+              for n in k.NORD_KOPPELN]
+        self.assertEqual(cx, sorted(cx))
+
+    def test_bestaetigt(self):
+        self.assertEqual(k.CONFIRMED, {"K1", "K2", "K3", "K4"})
+        self.assertNotIn("K4", k.NORD_KOPPELN)
+        self.assertLessEqual(k.CONFIRMED, set(k.ENCLOSURES))
+
 
 if __name__ == "__main__":
     unittest.main()

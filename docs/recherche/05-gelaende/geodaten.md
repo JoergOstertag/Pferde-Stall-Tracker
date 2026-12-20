@@ -15,7 +15,7 @@ Ausschnitt: lon 11.9515–11.9660, lat 48.2190–48.2250, 2000 × 1242 px (ca. 0
 
 | # | Beobachtung | Lage (ca.) | Bedeutung für Zonen |
 |---|---|---|---|
-| 1 | Nordwiese in zwei Längsstreifen geteilt (Grenze N–S) | lon ≈ 11.9579; Weg 11.9562, Waldrand 11.9588 | wahrscheinlich Grenze C/B, **C ist breiter als im OSM-Entwurf** |
+| 1 | Nordwiese in zwei Längsstreifen geteilt (Grenze N–S) | lon ≈ 11.9579; Weg 11.9562, Waldrand 11.9588 | wahrscheinlich Grenze C/B, **C ist breiter als im OSM-Entwurf**. Nachtrag: laut Nutzer sind es **3** Nordkoppeln (K1–K3), siehe [Gelände](README.md) |
 | 2 | In der Nordwiese keine Flurstücksgrenze | – | die Teilung C/B ist nur Bewirtschaftung oder Zaun |
 | 3 | Eingezäuntes Rechteck mit Gegenständen direkt östlich vom Hof | lon 11.9581–11.9598, lat 48.2216–48.2222, ca. 125 × 70 m | eigener Paddock / eigene Zone in A-West? |
 | 4 | Gerade N–S-Linie in Wiese A | lon ≈ 11.9598 | mögliche Zaun- oder Zonengrenze |
