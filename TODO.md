@@ -2,7 +2,9 @@
 
 Projekt ist in der **Recherchephase**.
 
-- [ ] Koppelgröße und gewünschte Zonen festlegen
+- [ ] Zonenplan-Entwurf prüfen: Welche Flächen sind wirklich Koppeln? Zäune/Tore?
+- [ ] Stationsstandorte vor Ort festlegen (Feldweg A/B, Hof, Südrand A)
+- [ ] Rückkanal zu entfernten Stationen klären (Richtfunk-AP / ESP-NOW / LoRa)
 - [ ] WLAN-Abdeckung an der Koppel prüfen
 - [ ] Entscheidung: Stationen im Intervallbetrieb oder Dauerbetrieb
 - [ ] Stromverbrauch ESP32 (WLAN + BLE-Scan) real messen

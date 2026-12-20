@@ -14,6 +14,6 @@ Basisstationen (Akku + Solar), bevorzugt mit ESPHome und Home Assistant.
 
 ## Dokumente
 
-- [Recherche: Ortungstechnik, Hardware, Stromversorgung](docs/recherche-ortungstechnik.md)
+- [Recherche: Ortungstechnik, Hardware, Stromversorgung, Zonenplan-Entwurf](docs/recherche-ortungstechnik.md)
 
 Siehe auch [TODO.md](TODO.md) und [CHANGES.md](CHANGES.md).

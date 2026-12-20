@@ -107,7 +107,59 @@ funktioniert (Quelle 3).
 - Reicht das WLAN bis zur Koppel? Sonst Outdoor-Access-Point (eigener Strombedarf)
 - Laden von Li-Ion unter 0 °C vermeiden (Laderegler mit Temperaturabschaltung / LiFePO4 mit Heizung prüfen)
 
-## 5. Quellen
+## 5. Gelände und Zonenplan (Entwurf)
+
+> ⚠️ **ENTWURF:** Die Zonen und Stationsstandorte sind grob aus der OSM-Karte
+> geschätzt. Welche Flächen tatsächlich Koppeln sind, ist **nicht bestätigt**.
+> Für den Maßstab wurden ca. 0,4 m/px angenommen (OSM Zoom 18). Alles vor Ort prüfen.
+
+Ziel: Man soll wissen, in **welchem Teil der Koppel** das Pferd steht, damit
+man nicht alle Bereiche ablaufen muss. Minutengenaue Aktualität ist nicht nötig.
+
+Gebiet: Bewegungsstall Brandt, Harrain, ca. 48.2223 N / 11.9590 E
+([OSM](https://www.openstreetmap.org/#map=18/48.222337/11.959037))
+
+![Zonenplan Entwurf](img/zonenplan-entwurf.png)
+
+Originalkarte: [img/koppel-karte-osm.png](img/koppel-karte-osm.png) (© OpenStreetMap-Mitwirkende, ODbL)
+
+### 5.1 Grobe Abmessungen (geschätzt)
+
+| Fläche | Größe ca. | Bemerkung |
+|---|---|---|
+| Wiese B (nördlich, zwischen Feldweg und Wald) | 170 m × 320 m | im Osten Wald → dämpft Funk |
+| Wiese A (östlich, Dreieck bis zur A 94) | 550 m × bis 190 m | größte Fläche, offen |
+| Hof / Bewegungsstall | – | Strom und WLAN vorhanden |
+
+Entfernung Hof → Ostende der Wiese A: ca. 400 m.
+
+### 5.2 Vorgeschlagene Zonen
+
+B-Nord, B-Süd, A-West, A-Mitte, A-Ost, Hof/Stall (6 Zonen).
+
+### 5.3 Vorgeschlagene Stationen
+
+| Station | Standort | Deckt ab | Strom |
+|---|---|---|---|
+| S1 Hof | Ecke Hof/Wiese A | Hof, A-West, B-Süd | Netz + WLAN |
+| S2 | Westrand Wiese B | B-Nord | Solar |
+| S3 | Feldweg zwischen A und B | A-Mitte, Rand B-Süd | Solar |
+| S4 | Feldweg, Ostteil | A-Ost | Solar |
+| S5 | Südrand Wiese A | Süden A-West/A-Mitte | Solar |
+
+### 5.4 Folgerungen
+
+- Der **Feldweg zwischen Wiese A und B** ist ein guter Montageort: Er liegt
+  zentral, ist erreichbar, und Stationen dort sehen auf beide Wiesen.
+- Bei 190–320 m Ausdehnung reicht Standard-BLE (30–80 m) pro Station knapp.
+  **BLE Long Range (Coded PHY)** bei Tag und Stationen wird empfohlen.
+- **WLAN bis ca. 400 m** vom Hof ist ohne Hilfe unwahrscheinlich. Optionen:
+  Richtfunk-Outdoor-AP am Hof entlang des Feldwegs, ESP-NOW-Kette zwischen den
+  Stationen zur Hof-Station S1, oder LoRa als Rückkanal.
+- Mit dem Intervallbetrieb (alle 2–5 min) passt das Ziel „nicht alles ablaufen
+  müssen“ gut.
+
+## 6. Quellen
 
 1. CNX Software: *SN1 Solar Node – An ESP32-C3-based board with IP67 enclosure, solar charging, ESPHome firmware* – https://www.cnx-software.com/2026/04/07/sn1-solar-node-an-esp32-c3-based-board-with-ip67-enclosure-solar-charging-esphome-firmware/
 2. Home Assistant Community: *Battery + Solar Powered ESPHome Device with ESP32-S3 PowerFeather* – https://community.home-assistant.io/t/battery-solar-powered-esphome-device-with-esp32-s3-powerfeather/838765
