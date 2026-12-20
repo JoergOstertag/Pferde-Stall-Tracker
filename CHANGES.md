@@ -1,6 +1,8 @@
 # CHANGES
 
 ## 2026-12-20
+- Auswertung amtlicher Geodaten (Luftbild DOP20, Flurstücke, Relief) dokumentiert; Größen korrigiert
+- tools/geodaten_holen.py zum Laden der Geodaten (CC BY 4.0) + Tests
 - Hof-Nord korrigiert: nur westlich der Halle, Streifen nördlich der Halle ist Weg
 - Koppel C in C-Nord und C-Süd geteilt, Station S8 ergänzt
 - Repository angelegt

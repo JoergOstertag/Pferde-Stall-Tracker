@@ -16,4 +16,6 @@ Basisstationen (Akku + Solar), bevorzugt mit ESPHome und Home Assistant.
 
 - [Recherche: Ortungstechnik, Hardware, Stromversorgung, Zonenplan-Entwurf](docs/recherche-ortungstechnik.md)
 
+Werkzeuge: `tools/zonenplan.py` (Zonenplan zeichnen), `tools/geodaten_holen.py` (amtliche Geodaten laden). Tests: `python3 -m unittest discover -s tests`.
+
 Siehe auch [TODO.md](TODO.md) und [CHANGES.md](CHANGES.md).

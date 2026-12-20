@@ -63,7 +63,7 @@ def main():
         d.text((x+24,y-30), n, font=fs, fill=(220,0,0,255), stroke_width=3, stroke_fill=(255,255,255,255))
     d.rectangle((1150,20,2300,155), fill=(255,255,255,225))
     d.text((1170,40), "ENTWURF / RECHERCHE – Zonen & Stationen grob geschätzt", font=fs, fill=(180,0,0,255))
-    d.text((1170,90), "Maßstab angenommen ca. 0,4 m/px (OSM Zoom 18) – vor Ort prüfen", font=fs, fill=(0,0,0,255))
+    d.text((1170,90), "Maßstab ca. 0,32 m/px (mit Luftbild abgeglichen) – vor Ort prüfen", font=fs, fill=(0,0,0,255))
     Image.alpha_composite(im, ov).convert("RGB").save(DST)
 
 if __name__ == "__main__":

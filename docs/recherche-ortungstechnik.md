@@ -111,7 +111,8 @@ funktioniert (Quelle 3).
 
 > ⚠️ **ENTWURF:** Die Zonen und Stationsstandorte sind grob aus der OSM-Karte
 > geschätzt. Welche Flächen tatsächlich Koppeln sind, ist **nicht bestätigt**.
-> Für den Maßstab wurden ca. 0,4 m/px angenommen (OSM Zoom 18). Alles vor Ort prüfen.
+> Maßstab der OSM-Karte: ca. 0,32 m/px (mit dem Luftbild abgeglichen, siehe Abschnitt 6).
+> Die Größenangaben unten stammen aus dem Luftbild. Alles vor Ort prüfen.
 
 Ziel: Man soll wissen, in **welchem Teil der Koppel** das Pferd steht, damit
 man nicht alle Bereiche ablaufen muss. Minutengenaue Aktualität ist nicht nötig.
@@ -127,16 +128,17 @@ dann `python3 tools/zonenplan.py` aus dem Repo-Hauptverzeichnis).
 
 ### 5.1 Grobe Abmessungen (geschätzt)
 
-| Fläche | Größe ca. | Bemerkung |
+| Fläche | Größe ca. (aus Luftbild) | Bemerkung |
 |---|---|---|
-| Koppel C (West, links von B bis zum Feldweg), geteilt in C-Nord / C-Süd | 80–120 m × 320 m | vom Nutzer ergänzt |
-| Wiese B (nördlich, zwischen Feldweg und Wald) | 170 m × 320 m | im Osten Wald → dämpft Funk |
-| Wiese A (östlich, Dreieck bis zur A 94) | 550 m × bis 190 m | größte Fläche, offen |
-| Hof-Nord (westlich der Halle, nördlich des Stallgebäudes) | klein | eigener Bereich; nördlich der Halle ist nur der Weg, danach B-Süd |
-| Stall (ab Westkante Stallgebäude nach Osten) | – | Strom und WLAN vorhanden |
+| Nordwiese gesamt (C + B, Feldweg bis Waldrand) | 200 m × 250 m | im Luftbild zwei Streifen: West ca. 127 m, Ost ca. 70 m breit |
+| Koppel C (West, am Feldweg), geteilt in C-Nord / C-Süd | ca. 127 m × 250 m | vom Nutzer ergänzt |
+| Wiese B (am Waldrand), geteilt in B-Nord / B-Süd | ca. 70 m × 250 m | Wald im Osten dämpft Funk |
+| Wiese A (östlich, bis zur A 94) | ca. 395 m × 90–160 m | größte Fläche, offen |
+| Hof-Nord (westlich der Halle, nördlich des Stallgebäudes) | klein | nördlich der Halle ist nur der Weg, danach B-Süd |
+| Stall (ab Westkante Stallgebäude nach Osten, inkl. Halle) | – | Strom und WLAN vorhanden |
 | Westlicher Hofteil | – | **kein Koppelbereich**: dort ist ein Pferd nur auf dem Weg zum/vom Ausritt |
 
-Entfernung Hof → Ostende der Wiese A: ca. 400 m.
+Entfernung Hof → Ostende der Wiese A: ca. 350–400 m.
 
 ### 5.2 Vorgeschlagene Zonen
 
@@ -165,7 +167,7 @@ Stall gesehen → wahrscheinlich Ausritt).
 
 - Der **Feldweg zwischen Wiese A und B** ist ein guter Montageort: Er liegt
   zentral, ist erreichbar, und Stationen dort sehen auf beide Wiesen.
-- Bei 190–320 m Ausdehnung reicht Standard-BLE (30–80 m) pro Station knapp.
+- Bei bis zu 250–400 m Ausdehnung reicht Standard-BLE (30–80 m) pro Station knapp.
   **BLE Long Range (Coded PHY)** bei Tag und Stationen wird empfohlen.
 - **WLAN bis ca. 400 m** vom Hof ist ohne Hilfe unwahrscheinlich. Optionen:
   Richtfunk-Outdoor-AP am Hof entlang des Feldwegs, ESP-NOW-Kette zwischen den
@@ -175,10 +177,43 @@ Stall gesehen → wahrscheinlich Ausritt).
 - Mit dem Intervallbetrieb (alle 2–5 min) passt das Ziel „nicht alles ablaufen
   müssen“ gut.
 
-## 6. Quellen
+## 6. Auswertung amtlicher Geodaten (Luftbild, Flurstücke, Relief)
+
+> ⚠️ **RECHERCHE:** Interpretation eines Luftbilds mit unbekanntem Aufnahmedatum.
+> Linien im Gras können Zäune sein, aber auch Mäh- oder Weidegrenzen. Vor Ort bestätigen.
+
+Daten: Bayerische Vermessungsverwaltung – www.geodaten.bayern.de (CC BY 4.0).
+Die Bilder liegen nicht im Repo. Mit [`tools/geodaten_holen.py`](../tools/geodaten_holen.py)
+lassen sie sich lokal laden: DOP20, ALKIS-Parzellarkarte, Relief, Höhenlinien und eine Überlagerung.
+Ausschnitt: lon 11.9515–11.9660, lat 48.2190–48.2250, 2000 × 1242 px (ca. 0,54 m/px).
+
+### 6.1 Beobachtungen
+
+| # | Beobachtung | Lage (ca.) | Bedeutung für Zonen |
+|---|---|---|---|
+| 1 | Nordwiese in zwei Längsstreifen geteilt (Grenze N–S) | lon ≈ 11.9579; Weg 11.9562, Waldrand 11.9588 | wahrscheinlich Grenze C/B, **C ist breiter als im OSM-Entwurf** |
+| 2 | In der Nordwiese keine Flurstücksgrenze | – | die Teilung C/B ist nur Bewirtschaftung oder Zaun |
+| 3 | Eingezäuntes Rechteck mit Gegenständen direkt östlich vom Hof | lon 11.9581–11.9598, lat 48.2216–48.2222, ca. 125 × 70 m | eigener Paddock / eigene Zone in A-West? |
+| 4 | Gerade N–S-Linie in Wiese A | lon ≈ 11.9598 | mögliche Zaun- oder Zonengrenze |
+| 5 | Südstreifen von A (ca. 90 m tief) farblich abgesetzt, mit N–S-Linie | Linie bei lon ≈ 11.9585 | mögliche eigene Koppel(n) im Süden |
+| 6 | Flurstücksgrenze quer durch A (N–S, leicht schräg) | lon ≈ 11.9602 | Eigentums-/Pachtgrenze, evtl. auch Koppelgrenze |
+| 7 | Gelände praktisch eben (alles um die Höhenlinie 510 m) | – | gut für Funk: keine Kuppen, die Stationen abschatten |
+| 8 | Relief zeigt rechteckige Kanten zwischen Hof und Wiese A | – | vermutlich Platz/Auslauf-Befestigung |
+
+### 6.2 Folgerungen
+
+- Der OSM-Zonenplan muss an die Streifen aus dem Luftbild angepasst werden
+  (Grenze C/B weiter östlich, ca. 127 m vom Feldweg).
+- Wiese A ist im Luftbild feiner gegliedert als im Entwurf. Die Zonen sollten
+  den echten Zäunen folgen, damit „Zone X“ auch „Koppel X“ heißt.
+- Das ebene Gelände ist gut für die Funkreichweite. Begrenzend sind nur Wald,
+  Gebäude und der Pferdekörper selbst.
+
+## 7. Quellen
 
 1. CNX Software: *SN1 Solar Node – An ESP32-C3-based board with IP67 enclosure, solar charging, ESPHome firmware* – https://www.cnx-software.com/2026/04/07/sn1-solar-node-an-esp32-c3-based-board-with-ip67-enclosure-solar-charging-esphome-firmware/
 2. Home Assistant Community: *Battery + Solar Powered ESPHome Device with ESP32-S3 PowerFeather* – https://community.home-assistant.io/t/battery-solar-powered-esphome-device-with-esp32-s3-powerfeather/838765
 3. Hackster.io: *The Solar Devboard V1 Keeps Remote Sensors Alive* – https://www.hackster.io/news/the-solar-devboard-v1-keeps-remote-sensors-alive-59a4bf33b8d1
 4. ESPHome-Doku: *Bluetooth Proxy* – https://esphome.io/components/bluetooth_proxy/
 5. Hackaday: *Get your ESP32 sunny side up with this solar dev board* – https://hackaday.com/2026/07/13/get-your-esp32-sunny-side-up-with-this-solar-dev-board/
+6. Bayerische Vermessungsverwaltung, OpenData (CC BY 4.0) – https://geodaten.bayern.de/opengeodata/ (WMS: DOP20, ALKIS-Parzellarkarte, DGM-Relief, Höhenlinien)

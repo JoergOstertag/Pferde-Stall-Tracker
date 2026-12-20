@@ -2,6 +2,8 @@
 
 Projekt ist in der **Recherchephase**.
 
+- [ ] Zonengrenzen an Luftbild-Streifen/Zäune anpassen (Grenze C/B, Paddock östlich Hof, Gliederung Wiese A)
+- [ ] tools/geodaten_holen.py auf einem Rechner mit Internet ausführen und prüfen
 - [ ] Zonenplan-Entwurf prüfen: Welche Flächen sind wirklich Koppeln? Zäune/Tore?
 - [ ] Stationsstandorte vor Ort festlegen (Feldweg A/B, Hof, Südrand A)
 - [ ] Logik für Status „Ausritt / nicht auf der Anlage“ vs. „Tag defekt“
