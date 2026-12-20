@@ -225,13 +225,15 @@ Solarstationen oder Richtantennen (siehe unten).
 | S1 | Ostseite der Halle | A-West, B-Süd, Hof-Nord | **Netz** |
 | S7 | Stallgebäude | Stall, Hof-Nord | **Netz** |
 | S9 | Gebäude im westlichen Hofteil | C-Süd | **Netz** |
-| S2 | Mitte Wiese B-Nord | B-Nord | Solar |
-| S6 | Nordteil Koppel C | C-Nord | Solar |
-| S3 | Feldweg zwischen A und B | A-Mitte, Rand B-Süd | Solar |
-| S4 | Feldweg, Ostteil | A-Ost | Solar |
-| S5 | Südrand Wiese A | Süden A-West/A-Mitte | Solar |
+| S2 | Zaunpfosten Nordrand B-Nord | B-Nord | Solar |
+| S6 | Zaunpfosten Nordrand C-Nord | C-Nord | Solar |
+| S3 | Zaunpfosten am Feldweg zwischen A und B | A-Mitte, Rand B-Süd | Solar |
+| S4 | Zaunpfosten am Feldweg, Ostteil | A-Ost | Solar |
+| S5 | Zaunpfosten Südrand Wiese A | Süden A-West/A-Mitte | Solar |
 
 Die frühere Solarstation S8 (C-Süd) entfällt, weil S9 am Gebäude C-Süd abdeckt.
+Solarstationen stehen nur an **Zaunpfosten am Rand**, weil eine Montage mitten in der
+Koppel praktisch nicht machbar ist. Bevorzugt wird inzwischen die Variante 5.5.
 
 **Option: Richtantennen an den Gebäuden statt Solarstationen.** An einem
 Gebäude mit Netzstrom (z. B. auf der Halle) sitzen mehrere ESP32 mit externer
@@ -244,6 +246,87 @@ Antenne mit dem stärksten Signal die Richtung des Pferdes.
   von S9 aus gesehen), lassen sich damit schlecht trennen.
 - Vorschlag: Im Praxistest eine Richtantenne von der Halle nach Osten
   (A-Mitte/A-Ost) gegen eine Solarstation S4 vergleichen.
+
+### 5.5 Variante „Gebäude + Zaunpfosten“ (bevorzugt)
+
+Vorgaben des Nutzers:
+- **An allen Gebäuden gibt es leicht Netzstrom**, und die ESPs lassen sich dort
+  am einfachsten an der Wand befestigen.
+- **Mitten in der Koppel ist keine Montage machbar.** Am Rand stehen Zaunpfosten,
+  dort geht es eher.
+
+Idee: Die Stationen hängen an den Gebäudewänden. Weil die Gebäude alle am Hof
+liegen, bekommen die entfernten Zonen **Richtantennen** (Yagi/Panel), die auf
+die jeweilige Zone zeigen. Nur wo das nicht reicht (A-Ost), kommt eine
+Solarstation an einen **Zaunpfosten am Rand**.
+
+![Zonenplan Variante Gebäude](img/zonenplan-gebaeude.png)
+
+| Station | Montageort | Antenne | zielt auf | Strom | Richtung | Reichweite (Schätzung) |
+|---|---|---|---|---|---|---|
+| G1 | Gebäude West | yagi | C-Nord | Netz | 359° | ca. 309 m |
+| G2 | Gebäude West | rund | C-Süd | Netz | 359° | ca. 110 m |
+| G3 | Halle Nordwand | yagi | B-Nord | Netz | 9° | ca. 309 m |
+| G4 | Halle Nordwand | panel | B-Süd | Netz | 35° | ca. 174 m |
+| G5 | Halle Ostwand | yagi | A-Ost | Netz | 75° | ca. 309 m |
+| G6 | Halle Ostwand | panel | A-Mitte | Netz | 95° | ca. 174 m |
+| G7 | Stall Ostwand | panel | A-West | Netz | 100° | ca. 174 m |
+| G8 | Stall innen | rund | Stall | Netz | 215° | ca. 110 m |
+| P1 | Zaunpfosten am Feldweg (Ostende A) | rund | A-Ost | Solar | 157° | ca. 110 m |
+
+**Reichweite je Antenne** (Schätzung mit [`tools/funkbudget.py`](../../tools/funkbudget.py):
+Freiraumdämpfung, Pferdekörper 10 dB, Reserve 10 dB, Tag-Antenne −2 dBi):
+
+| Station-Antenne | Tag-Sendeleistung | PHY | Reichweite ca. |
+|---|---|---|---|
+| Platine (2 dBi) | +0 dBm | 1M | 49 m |
+| Platine (2 dBi) | +0 dBm | coded | 138 m |
+| Platine (2 dBi) | +4 dBm | 1M | 78 m |
+| Platine (2 dBi) | +4 dBm | coded | 219 m |
+| Rundstrahler (5 dBi) | +0 dBm | 1M | 69 m |
+| Rundstrahler (5 dBi) | +0 dBm | coded | 195 m |
+| Rundstrahler (5 dBi) | +4 dBm | 1M | 110 m |
+| Rundstrahler (5 dBi) | +4 dBm | coded | 309 m |
+| Patch/Panel (9 dBi) | +0 dBm | 1M | 110 m |
+| Patch/Panel (9 dBi) | +0 dBm | coded | 309 m |
+| Patch/Panel (9 dBi) | +4 dBm | 1M | 174 m |
+| Patch/Panel (9 dBi) | +4 dBm | coded | 490 m |
+| Yagi (14 dBi) | +0 dBm | 1M | 195 m |
+| Yagi (14 dBi) | +0 dBm | coded | 550 m |
+| Yagi (14 dBi) | +4 dBm | 1M | 309 m |
+| Yagi (14 dBi) | +4 dBm | coded | 871 m |
+
+**Abdeckung der Zonen** (Anteil der Zonenfläche in Richtung und Reichweite mindestens
+einer Station, Tag mit +4 dBm, 1M-PHY; berechnet mit `tools/zonenplan.py`):
+
+| Zone | Abdeckung |
+|---|---|
+| C-Nord | 100 % |
+| C-Süd | 97 % |
+| B-Nord | 97 % |
+| B-Süd | 90 % |
+| A-West | 99 % |
+| A-Mitte | 86 % |
+| A-Ost | 100 % |
+| Hof-Nord | 100 % |
+| Stall | 100 % |
+
+**Bewertung:**
+- Mit Yagi-Antennen an den Gebäuden lassen sich C-Nord, B-Nord und A-Mitte
+  **ohne Station in der Fläche** erreichen. Ohne P1 bliebe A-Ost (ca. 350–440 m
+  von der Halle) zu etwa zwei Dritteln außerhalb der Reichweite.
+  Dafür ist die Pfostenstation **P1** am Feldweg da.
+  Alternative ohne P1: Coded PHY am Tag (mehr Reichweite, aber ca. 8 × Energie pro Paket,
+  mit CR2477 und 10 s Intervall nach Schätzung noch ca. 5–6 Jahre, Abschnitt 3.4).
+- **Nah und fern in derselben Richtung** (z. B. C-Süd/C-Nord von G1/G2 aus) wird
+  über das Verhältnis der Signalstärken unterschieden: Die Rundstrahlantenne G2
+  hört nahe Tags stark und ferne kaum, die Yagi G1 hört beide.
+  Das muss vor Ort **kalibriert** werden: Mit einem Tag jede Zone ablaufen, die
+  Signalstärken aller Stationen aufzeichnen (Fingerprint) und die Zuordnung daran ausrichten.
+- Vorteile: fast alles am Netz, kein Solar und keine Akkus in der Fläche, keine
+  Outdoor-APs nötig (Gebäude haben LAN/WLAN), Wartung am Gebäude.
+- Die Fächer im Plan sind idealisiert. Echte Antennen haben Nebenkeulen, und
+  Zäune, Pferde und Nässe dämpfen zusätzlich.
 
 ### 5.4 Folgerungen
 
@@ -428,6 +511,20 @@ Wegen 1M-PHY am Tag ggf. 1–3 weitere Solarstationen (je ca. 60–120 €).
 | **Summe ohne Tags** | **ca. 640–780 €** | **ca. 440–580 €** |
 | Tag je Pferd (Empfehlung: billiger Beacon oder Eigenbau) | ca. 5–15 € | ca. 5–15 € |
 
+**Variante „Gebäude + Zaunpfosten“ (5.5), Schätzung:**
+
+| Posten | Preis ca. |
+|---|---|
+| ESP32-S3 mit u.FL-Anschluss (z. B. TinyS3/FeatherS3) | 13–15 € netto [26] |
+| Yagi 2,4 GHz, ca. 14 dBi | ca. 30–48 € [27][28] |
+| Panel-Antenne 9 dBi / Rundstrahler 5 dBi + Adapterkabel | ca. 10–25 € (*Schätzung*) |
+| Netzteil, Gehäuse, Halterung je Station | ca. 15 € (*Schätzung*) |
+| 3 × Yagi-Station (G1, G3, G5) | ca. 180–240 € |
+| 3 × Panel-Station (G4, G6, G7) | ca. 120–165 € |
+| 2 × Rundstrahl-Station (G2, G8) | ca. 70–90 € |
+| 1 × Solarstation am Zaunpfosten (P1) | ca. 60–120 € |
+| **Summe ohne Tags** | **ca. 430–615 €** (keine Outdoor-APs nötig) |
+
 Am meisten sparen lässt sich bei der Stromversorgung der Stationen. Ein
 Praxistest mit 1–2 Stationen (ca. 50–150 €) klärt, ob der Intervallbetrieb reicht.
 
@@ -492,6 +589,9 @@ Praxistest mit 1–2 Stationen (ca. 50–150 €) klärt, ob der Intervallbetrie
 23. Galaxus: Minew E7 – https://www.galaxus.de/en/s1/product/minew-technologies-e7-no-sensor-location-beacon-ibeacon-and-eddystone-home-automation-22566524
 24. iot-shop.de: Lansitec B005 – https://iot-shop.de/en/shop/la-100-02395-lansitec-100-02395-b005-bluetooth-beacon-7148
 25. Ruuvi: RuuviTag Pro – https://ruuvi.com/ruuvitag-pro/
+26. EXP Tech: TinyS3 / FeatherS3 ESP32-S3 mit u.FL – https://exp-tech.de/en/products/tinys3-esp32-s3-with-u-fl
+27. eBay: 2,4 GHz Yagi Richtantenne 10 Elemente 14,5 dBi – https://www.ebay.de/itm/134424961399
+28. RS Online: LPRS YAGI-14-2.4G – https://de.rs-online.com/web/p/wifi-antennen/7839634
 
 ## 9. Quellen
 

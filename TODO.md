@@ -8,7 +8,9 @@ Projekt ist in der **Recherchephase**.
 - [ ] Stationsstandorte vor Ort festlegen (Feldweg A/B, Hof, Südrand A)
 - [ ] Logik für Status „Ausritt / nicht auf der Anlage“ vs. „Tag defekt“
 - [ ] Trennung Hof-Nord / Stall per RSSI im Test prüfen
-- [ ] Praxistest: Richtantenne an der Halle vs. Solarstation für A-Ost
+- [ ] Praxistest: Yagi an der Halle Richtung A-Ost/B-Nord/C-Nord – reicht 1M-PHY?
+- [ ] Fingerprint-Kalibrierung: mit Tag alle Zonen ablaufen, RSSI aller Stationen aufzeichnen
+- [ ] Zaunpfosten für P1 am Ostende Feldweg auswählen
 - [ ] Funktest Halle → S4 (ca. 350 m): ESP-NOW LR vs. WLAN über Outdoor-AP
 - [ ] Prüfen, ob ESPHome den ESP-NOW-Long-Range-Modus unterstützt
 - [ ] WLAN-Abdeckung an der Koppel prüfen

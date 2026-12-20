@@ -34,4 +34,8 @@ Lizenzfrei nutzbar sind OSM (ODbL) und die Bayern-OpenData (CC BY 4.0), siehe [o
 
 ![Zonenplan Entwurf](img/zonenplan-entwurf.png)
 
+Variante „Gebäude + Zaunpfosten“ (bevorzugt):
+
+![Zonenplan Variante Gebäude](img/zonenplan-gebaeude.png)
+
 Details zu Zonen, Stationen und Geodaten: [ortungstechnik.md](ortungstechnik.md), Abschnitte 5–7.
