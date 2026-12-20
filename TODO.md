@@ -11,6 +11,8 @@ Projekt ist in der **Recherchephase**.
 - [ ] Rückkanal zu entfernten Stationen klären (Richtfunk-AP / ESP-NOW / LoRa)
 - [ ] WLAN-Abdeckung an der Koppel prüfen
 - [ ] Entscheidung: Stationen im Intervallbetrieb oder Dauerbetrieb
+- [ ] Anzahl Pferde klären (Anzahl Tags)
+- [ ] Praxistest-Hardware bestellen (2 Tags, 1–2 Stationen)
 - [ ] Stromverbrauch ESP32 (WLAN + BLE-Scan) real messen
 - [ ] Energiebilanz Winter berechnen (Panelgröße, Akkukapazität)
 - [ ] BLE-Beacon auswählen und Reichweite am Pferd testen (Coded PHY?)

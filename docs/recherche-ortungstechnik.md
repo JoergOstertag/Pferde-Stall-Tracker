@@ -209,7 +209,68 @@ Ausschnitt: lon 11.9515–11.9660, lat 48.2190–48.2250, 2000 × 1242 px (ca. 0
 - Das ebene Gelände ist gut für die Funkreichweite. Begrenzend sind nur Wald,
   Gebäude und der Pferdekörper selbst.
 
-## 7. Quellen
+## 7. Preise (Recherche)
+
+> ⚠️ **RECHERCHE / RICHTWERTE:** Die Preise stammen von Shop- und Newsseiten, die
+> bei der Recherche am 2026-12-20 gefunden wurden. Manche Angebote sind älter.
+> Preise schwanken, Versand und Zoll sind meist nicht enthalten. Mit *Schätzung*
+> markierte Werte habe ich ohne konkrete Fundstelle angesetzt.
+
+### 7.1 Komponenten
+
+| Komponente | Preis ca. | Bemerkung | Quelle |
+|---|---|---|---|
+| **Tag am Pferd** | | | |
+| Holyiot BLE-Beacon, wasserdicht | 4–8 US$ | Alibaba-Preis; Coded PHY und Laufzeit vor Kauf prüfen | [1] |
+| Minew MBM01 Ultra-Long-Range (nRF52833/840, Coded PHY, IP67) | ca. 25 US$ (2 Stück für 51 US$) | Hersteller nennt bis 600 m Reichweite und bis 10 Jahre Laufzeit | [2][3] |
+| Blue Charm BC04P (Coded PHY, Bewegungssensor, CR2477) | ca. 38 US$ (3er-Pack 114,99 US$) | Bewegungssensor spart Strom | [4] |
+| Rodsum AC-BLE-T110G (nRF52840, Coded PHY) | 56 £ | nur für Firmenkunden | [5] |
+| **Stationen** | | | |
+| ESP32-C3 SuperMini | 2,50–5 € | sehr billig, kleine Antenne → besser eine Variante mit externer Antenne | [6] |
+| ESP32-S3 PowerFeather (Solar-/Akku-Management) | 30 US$ (+ kleines Solarpanel 22 US$) | für den Intervallbetrieb | [7] |
+| SN1 Solar Node (IP67, Panel im Deckel) | Preis nicht gefunden | | – |
+| Solarmodul 30 W, 12 V | 23–116 € | günstiger Einzelhandel bis Markenware | [8][9] |
+| Solarset 30 W mit Laderegler | 245 € (Baumarkt) | auch deutlich günstigere Sets erhältlich | [10] |
+| LiFePO4 12 V 12 Ah | ca. 35–56 € | | [11][12] |
+| Gehäuse IP65, 12→5-V-Wandler, Kabel, Halterung | 20–30 € | *Schätzung* | – |
+| **Rückkanal** | | | |
+| TP-Link CPE210 (Outdoor-AP 2,4 GHz, 9 dBi, PoE) | ca. 39–45 € | für Richtfunk vom Hof entlang des Feldwegs | [13] |
+| **Geodaten** | | | |
+| Luftbild, Flurstücke, Relief (Bayern OpenData) | 0 € | CC BY 4.0 | Abschnitt 6 |
+
+### 7.2 Grobe Gesamtkosten (Schätzung)
+
+Annahme: 9 Zonen, 8 Stationen (S1 und S7 mit Netzstrom, 6 mit Solar), 2 × CPE210.
+
+| Posten | Variante Dauerbetrieb | Variante Intervallbetrieb |
+|---|---|---|
+| Solarstation je Stück | ca. 100–120 € (ESP32 + 30-W-Modul + Regler + LiFePO4 + Gehäuse) | ca. 60–80 € (PowerFeather + kleines Panel + 18650 + Gehäuse) |
+| 6 Solarstationen | ca. 600–720 € | ca. 360–480 € |
+| 2 Netzstationen (ESP32 + Netzteil + Gehäuse) | ca. 40–60 € | ca. 40–60 € |
+| 2 × Outdoor-AP CPE210 | ca. 80–90 € | ca. 80–90 € |
+| **Summe ohne Tags** | **ca. 720–870 €** | **ca. 480–630 €** |
+| Tag je Pferd | 5–40 € | 5–40 € |
+
+Am meisten sparen lässt sich bei der Stromversorgung der Stationen. Ein
+Praxistest mit 1–2 Stationen (ca. 50–150 €) klärt, ob der Intervallbetrieb reicht.
+
+### 7.3 Quellen zu den Preisen
+
+1. Alibaba: Holyiot Location Tracking Waterproof Long Range BLE Beacon – https://www.alibaba.com/product-introduction/Holyiot-Location-Tracking-Waterproof-Long-Range_1600851889229.html
+2. Walmart: 2PCS Minew MBM01 – https://www.walmart.com/c/kp/nrf52840-module
+3. Minew: MBM01 Ultra-Long Range Beacon – https://www.minew.com/product/mbm01-ultra-long-range-beacon/
+4. Newegg: Blue Charm BC04P-MultiBeacon (3 Pack) – https://www.newegg.com/p/0Z2-06S3-00CV1
+5. BeaconZone: AC-BLE-T110G – https://www.beaconzone.co.uk/AC-BLE-T110G
+6. eBay: ESP32-C3 SuperMini (z. B. Brauer-Elektronik) – https://www.ebay.de/itm/305643662394
+7. CNX Software: ESP32-S3 PowerFeather – https://www.cnx-software.com/2024/04/19/esp32-s3-powerfeather-board-supports-up-to-18v-dc-for-solar-panel-input/
+8. aceflex: Solarmodul 12V 30Watt Monokristallin – https://www.aceflex.de/produkt/solarmodul-12v-30watt-monokristallin/
+9. RS Online: Seeit 30 W Solarmodul – https://at.rs-online.com/web/p/solarpanels/2864039
+10. Bauhaus: Sunset Solarmodul-Set PV30 – https://www.bauhaus.info/solarstrom-photovoltaik/sunset-solarmodul-set-pv10/p/21890707
+11. eBay: Q-Batteries 12,8V 12Ah LiFePO4 – https://www.ebay.de/itm/306398716624
+12. eBay: Anvolan 12V LiFePO4 7/10/20 Ah – https://www.ebay.de/str/anvolanbrandstore/Computer-Tablets-Netzwerk/_i.html
+13. heise Preisvergleich: TP-Link Pharos CPE210 – https://preisvergleich.heise.de/tp-link-pharos-cpe210-a1189570.html
+
+## 8. Quellen
 
 1. CNX Software: *SN1 Solar Node – An ESP32-C3-based board with IP67 enclosure, solar charging, ESPHome firmware* – https://www.cnx-software.com/2026/04/07/sn1-solar-node-an-esp32-c3-based-board-with-ip67-enclosure-solar-charging-esphome-firmware/
 2. Home Assistant Community: *Battery + Solar Powered ESPHome Device with ESP32-S3 PowerFeather* – https://community.home-assistant.io/t/battery-solar-powered-esphome-device-with-esp32-s3-powerfeather/838765
