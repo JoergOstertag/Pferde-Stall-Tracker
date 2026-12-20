@@ -87,7 +87,20 @@ BUILDING_STATIONS = {
     "G6": (985, 980, "panel", "A-Mitte", "Halle Ostwand", "netz"),
     "G7": (1045, 1070, "panel", "A-West", "Stall Ostwand", "netz"),
     "G8": (900, 1080, "rund", "Stall", "Stall innen", "netz"),
-    "P1": (2000, 600, "rund", "A-Ost", "Zaunpfosten am Feldweg (Ostende A)", "solar"),
+    # Pfosten an Koppeltrennungen, die im Luftbild sichtbar sind (erhöht auf ca. 3 m)
+    "P1": (1834, 800, "rund", "A-Ost", "Pfosten Trennung A-Mitte/A-Ost", "solar"),
+    "P2": (1413, 1002, "rund", "A-Mitte", "Pfosten Kreuzung Trennungen in A", "solar"),
+}
+
+# Vermutete Koppeltrennungen aus dem Luftbild (DOP20), in OSM-Anzeige-Pixel
+# umgerechnet (lon -> x: 575 + (lon - 11.95618) / 4.32e-6; lat -> y:
+# 933 - (lat - 48.22182) / 2.88e-6). Interpretation, vor Ort prüfen!
+FENCE_LINES = {
+    "L1 Nordwiese Längsteilung": [(960, 155), (968, 905)],
+    "L2 Wiese A Nord-Süd": [(1413, 790), (1413, 1282)],
+    "L3 Südstreifen A": [(1112, 1002), (1112, 1230)],
+    "L4 Wiese A Ost-West": [(1080, 1002), (1834, 1002)],
+    "L5 A-Mitte/A-Ost": [(1834, 645), (1834, 1002)],
 }
 
 def distance_m(a, b):
@@ -208,7 +221,7 @@ def main_gebaeude():
     ov = Image.new("RGBA", im.size, (0,0,0,0)); d = ImageDraw.Draw(ov)
     f, fs, fx = (ImageFont.truetype(FONT, s) for s in (36, 28, 24))
     _draw_zones(d, sc, f, fx, labels=False)   # Beschriftung erst nach den Fächern
-    beam_cols = [(0,90,220), (220,0,120), (0,150,80), (200,110,0), (120,0,200), (0,140,170), (170,60,0), (90,90,90), (220,0,0)]
+    beam_cols = [(0,90,220), (220,0,120), (0,150,80), (200,110,0), (120,0,200), (0,140,170), (170,60,0), (90,90,90), (220,0,0), (200,0,60)]
     for (n, *_), col in zip(BUILDING_STATIONS.items(), beam_cols):
         x, y, centre, width, reach = antenna_beam(n)
         r = reach / M_PER_PX * k; cx, cy = x*k, y*k
@@ -217,6 +230,14 @@ def main_gebaeude():
         else:
             d.pieslice((cx-r, cy-r, cx+r, cy+r), centre-width/2-90, centre+width/2-90,
                        fill=col+(18,), outline=col+(220,), width=4)
+    # vermutete Koppeltrennungen aus dem Luftbild gestrichelt
+    for name, pts in FENCE_LINES.items():
+        (x1, y1), (x2, y2) = sc(pts)
+        n = 30
+        for i in range(0, n, 2):
+            a, b = i / n, (i + 1) / n
+            d.line((x1 + (x2-x1)*a, y1 + (y2-y1)*a, x1 + (x2-x1)*b, y1 + (y2-y1)*b),
+                   fill=(110, 60, 0, 255), width=7)
     _draw_zone_labels(d, sc, f, fx)
     labels = {}
     for (n, (x, y, typ, target, ort, strom)), col in zip(BUILDING_STATIONS.items(), beam_cols):
@@ -227,11 +248,12 @@ def main_gebaeude():
         for i, (n, typ, col) in enumerate(items):
             d.text((x*k+22, y*k-40+i*30), f"{n} ({typ})", font=fx, fill=col+(255,),
                    stroke_width=3, stroke_fill=(255,255,255,255))
-    d.rectangle((30,1330,1250,1530), fill=(255,255,255,215))
+    d.rectangle((30,1330,1250,1560), fill=(255,255,255,215))
     d.text((45,1340), "Variante: Stationen an Gebäudewänden (blau) + Zaunpfosten (rot)", font=fs, fill=(0,0,0,255))
     d.text((45,1385), f"Fächer/Kreis = Richtung + Reichweite (Tag {TAG_TX_DBM:+d} dBm, {TAG_PHY}-PHY,", font=fx, fill=(0,0,0,255))
     d.text((45,1420), "Pferdekörper 10 dB + Reserve 10 dB, Freiraum) – Schätzung", font=fx, fill=(0,0,0,255))
     d.text((45,1460), "yagi ≈ 14 dBi / 35°, panel ≈ 9 dBi / 65°, rund ≈ 5 dBi", font=fx, fill=(0,0,0,255))
+    d.text((45,1495), "braun gestrichelt = Koppeltrennung lt. Luftbild (vermutet)", font=fx, fill=(110,60,0,255))
     _draw_header(d, fs, " – Variante Gebäude")
     Image.alpha_composite(im, ov).convert("RGB").save(DST_GEBAEUDE)
 
