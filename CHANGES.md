@@ -1,6 +1,8 @@
 # CHANGES
 
 ## 2026-12-20
+- Variante „Gebäude + Zaunpfosten“: Stationen an Gebäudewänden mit Richtantennen, Pfostenstation P1 für A-Ost; Abdeckungsberechnung, Funkbudget (tools/funkbudget.py), Plan zonenplan-gebaeude.png
+- Solarstationen nur noch an Zaunpfosten am Koppelrand
 - Recherche nach docs/recherche/ verschoben; Lage/Kartenlinks in eigene Datei lage.md ausgelagert
 - Marktübersicht wasserdichte BLE-Tags (Preis, Laufzeit, Bezugsquelle)
 - Abschnitt Datenverbindung: Basis-APs auf dem Hallendach, Abstände/Richtungen, Reichweiten, Fresnel-Zone, ESP-NOW-Alternative; APs im Zonenplan; Tests für Geometrie

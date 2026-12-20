@@ -4,10 +4,18 @@ Koordinaten wurden in der skalierten Anzeige (2444 px breit) abgelesen und
 werden mit Faktor k auf die Originalgröße (2533 px) umgerechnet.
 Alle Polygone sind GROBE SCHÄTZUNGEN (Recherche-/Entwurfsstand).
 """
+import math
+import sys
+from pathlib import Path
+
 from PIL import Image, ImageDraw, ImageFont
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import funkbudget  # noqa: E402  (Reichweite je Antennentyp)
 
 SRC = "docs/recherche/img/koppel-karte-osm.png"
 DST = "docs/recherche/img/zonenplan-entwurf.png"
+DST_GEBAEUDE = "docs/recherche/img/zonenplan-gebaeude.png"
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 
 # Zonen: Name -> (Polygon in Anzeige-Pixeln, RGBA-Farbe)
@@ -34,16 +42,17 @@ ZONES = {
 EXCLUDED = [(395,855),(567,820),(617,877),(680,907),(705,975),(738,1022),(762,1187),
             (765,1300),(790,1370),(495,1305)]
 # Stationen: Name -> (x, y, Stromversorgung). "netz" = an einem Gebäude mit
-# Netzstrom (Dauerbetrieb möglich), "solar" = autark in der Fläche.
+# Netzstrom (Dauerbetrieb möglich), "solar" = autark an einem Zaunpfosten am
+# Koppelrand (mitten in der Koppel ist eine Montage praktisch nicht machbar).
 STATIONS = {
     "S1": (1000, 960, "netz"),   # Ostseite Halle -> A-West, B-Süd, Hof-Nord
     "S7": (930, 1080, "netz"),   # Stallgebäude -> Stall, Hof-Nord
     "S9": (650, 975, "netz"),    # Gebäude im westlichen Hofteil -> C-Süd
-    "S2": (1000, 280, "solar"),  # B-Nord
-    "S6": (660, 190, "solar"),   # C-Nord
-    "S3": (1470, 770, "solar"),  # Feldweg -> A-Mitte
-    "S4": (1950, 610, "solar"),  # Feldweg -> A-Ost
-    "S5": (1390, 1270, "solar"), # Südrand A
+    "S2": (975, 160, "solar"),   # Zaunpfosten Nordrand B-Nord
+    "S6": (670, 128, "solar"),   # Zaunpfosten Nordrand C-Nord
+    "S3": (1470, 770, "solar"),  # Zaunpfosten am Feldweg -> A-Mitte
+    "S4": (1950, 610, "solar"),  # Zaunpfosten am Feldweg -> A-Ost
+    "S5": (1390, 1270, "solar"), # Zaunpfosten Südrand A
 }
 # Basis-Access-Points auf dem Hallendach: Name -> (x, y, Mittelrichtung in Grad
 # (0 = Nord, im Uhrzeigersinn), Öffnungswinkel in Grad, Reichweite in Metern)
@@ -55,6 +64,31 @@ ACCESS_POINTS = {
 M_PER_PX = 0.32
 
 STATION_COLORS = {"netz": (0, 90, 220, 255), "solar": (220, 0, 0, 255)}
+
+# ---------------------------------------------------------------------------
+# Variante "alle Stationen an Gebäudewänden" (Netzstrom, keine Solarstationen)
+# Antennentypen: Gewinn in dBi und horizontaler Öffnungswinkel in Grad (Richtwerte)
+ANTENNAS = {
+    "yagi": (14, 35),
+    "panel": (9, 65),
+    "rund": (5, 360),
+}
+TAG_TX_DBM = 4      # Sendeleistung Tag (Annahme, siehe Recherche Abschnitt 3.4)
+TAG_PHY = "1M"
+# Name -> (x, y, Antennentyp, Zielzone für die Ausrichtung, Montageort, Strom)
+# G* = an Gebäudewänden (Netzstrom). P* = Zaunpfosten am Koppelrand (Solar),
+# nur dort, wo die Gebäude nicht hinreichen (mitten in der Koppel geht nicht).
+BUILDING_STATIONS = {
+    "G1": (650, 975, "yagi", "C-Nord", "Gebäude West", "netz"),
+    "G2": (650, 975, "rund", "C-Süd", "Gebäude West", "netz"),
+    "G3": (910, 935, "yagi", "B-Nord", "Halle Nordwand", "netz"),
+    "G4": (910, 935, "panel", "B-Süd", "Halle Nordwand", "netz"),
+    "G5": (985, 980, "yagi", "A-Ost", "Halle Ostwand", "netz"),
+    "G6": (985, 980, "panel", "A-Mitte", "Halle Ostwand", "netz"),
+    "G7": (1045, 1070, "panel", "A-West", "Stall Ostwand", "netz"),
+    "G8": (900, 1080, "rund", "Stall", "Stall innen", "netz"),
+    "P1": (2000, 600, "rund", "A-Ost", "Zaunpfosten am Feldweg (Ostende A)", "solar"),
+}
 
 def distance_m(a, b):
     """Abstand zweier Punkte (Anzeige-Pixel) in Metern."""
@@ -86,33 +120,135 @@ def station_links():
     return rows
 
 
+def centroid(poly):
+    return (sum(p[0] for p in poly) / len(poly), sum(p[1] for p in poly) / len(poly))
+
+
+def point_in_polygon(pt, poly):
+    """Ray-Casting: liegt pt im Polygon?"""
+    x, y = pt
+    inside = False
+    for i in range(len(poly)):
+        x1, y1 = poly[i]
+        x2, y2 = poly[(i + 1) % len(poly)]
+        if (y1 > y) != (y2 > y):
+            if x < x1 + (y - y1) * (x2 - x1) / (y2 - y1):
+                inside = not inside
+    return inside
+
+
+def antenna_beam(name):
+    """Liefert (x, y, Mittelrichtung, Öffnungswinkel, Reichweite_m) einer Gebäudestation."""
+    x, y, typ, target, _ort, _strom = BUILDING_STATIONS[name]
+    gain, width = ANTENNAS[typ]
+    centre = bearing_deg((x, y), centroid(ZONES[target][0]))
+    reach = funkbudget.max_distance_m(TAG_TX_DBM, -2, gain, TAG_PHY)
+    return x, y, centre, width, reach
+
+
+def covers(name, pt):
+    """Empfängt die Gebäudestation einen Tag am Punkt pt (Richtung + Reichweite)?"""
+    x, y, centre, width, reach = antenna_beam(name)
+    if distance_m((x, y), pt) > reach:
+        return False
+    diff = (bearing_deg((x, y), pt) - centre + 180) % 360 - 180
+    return abs(diff) <= width / 2
+
+
+def zone_coverage(step=15):
+    """Anteil jeder Zone (Rasterpunkte), der von mind. einer Gebäudestation erreicht wird."""
+    result = {}
+    for zone, (poly, _) in ZONES.items():
+        xs = [p[0] for p in poly]; ys = [p[1] for p in poly]
+        pts = [(x, y) for x in range(int(min(xs)), int(max(xs)) + 1, step)
+               for y in range(int(min(ys)), int(max(ys)) + 1, step)
+               if point_in_polygon((x, y), poly)]
+        hit = sum(1 for pt in pts if any(covers(n, pt) for n in BUILDING_STATIONS))
+        result[zone] = hit / len(pts) if pts else 0.0
+    return result
+
+
+def _draw_zones(d, sc, f, fx, areas=True, labels=True):
+    """Ausschlussbereich und Zonen (Flächen und/oder Beschriftungen) zeichnen."""
+    if areas:
+        _draw_zone_areas(d, sc, fx)
+    if labels:
+        _draw_zone_labels(d, sc, f, fx)
+
+
+def _draw_zone_areas(d, sc, fx):
+    p = sc(EXCLUDED); d.polygon(p, fill=(60,60,60,110), outline=(0,0,0,255), width=3)
+    cx = sum(q[0] for q in p)/len(p); cy = sum(q[1] for q in p)/len(p)
+    d.multiline_text((cx-40,cy), "kein Koppelbereich\n(nur Ausritt)", font=fx, fill=(255,255,255,255),
+                     anchor="mm", align="center", stroke_width=3, stroke_fill=(0,0,0,255))
+    for name, (poly, col) in ZONES.items():
+        d.polygon(sc(poly), fill=col, outline=col[:3]+(255,), width=4)
+
+
+def _draw_zone_labels(d, sc, f, fx):
+    for name, (poly, col) in ZONES.items():
+        q = sc(poly)
+        cx = sum(t[0] for t in q)/len(q); cy = sum(t[1] for t in q)/len(q)
+        font = fx if name in ("Hof-Nord",) else f
+        d.text((cx,cy), name, font=font, fill=(0,0,0,255), anchor="mm",
+               stroke_width=3, stroke_fill=(255,255,255,255))
+
+
+def _draw_header(d, fs, extra=""):
+    d.rectangle((1150,20,2300,155), fill=(255,255,255,225))
+    d.text((1170,40), "ENTWURF / RECHERCHE – Zonen & Stationen grob geschätzt" + extra, font=fs, fill=(180,0,0,255))
+    d.text((1170,90), "Maßstab ca. 0,32 m/px (mit Luftbild abgeglichen) – vor Ort prüfen", font=fs, fill=(0,0,0,255))
+
+
+def main_gebaeude():
+    """Variante: alle Stationen an Gebäudewänden mit Richtantennen."""
+    im = Image.open(SRC).convert("RGBA")
+    k = im.size[0] / 2444
+    sc = lambda pts: [(x*k, y*k) for x, y in pts]
+    ov = Image.new("RGBA", im.size, (0,0,0,0)); d = ImageDraw.Draw(ov)
+    f, fs, fx = (ImageFont.truetype(FONT, s) for s in (36, 28, 24))
+    _draw_zones(d, sc, f, fx, labels=False)   # Beschriftung erst nach den Fächern
+    beam_cols = [(0,90,220), (220,0,120), (0,150,80), (200,110,0), (120,0,200), (0,140,170), (170,60,0), (90,90,90), (220,0,0)]
+    for (n, *_), col in zip(BUILDING_STATIONS.items(), beam_cols):
+        x, y, centre, width, reach = antenna_beam(n)
+        r = reach / M_PER_PX * k; cx, cy = x*k, y*k
+        if width >= 360:
+            d.ellipse((cx-r, cy-r, cx+r, cy+r), outline=col+(220,), width=4)
+        else:
+            d.pieslice((cx-r, cy-r, cx+r, cy+r), centre-width/2-90, centre+width/2-90,
+                       fill=col+(18,), outline=col+(220,), width=4)
+    _draw_zone_labels(d, sc, f, fx)
+    labels = {}
+    for (n, (x, y, typ, target, ort, strom)), col in zip(BUILDING_STATIONS.items(), beam_cols):
+        cx, cy = x*k, y*k
+        d.ellipse((cx-16,cy-16,cx+16,cy+16), fill=STATION_COLORS[strom], outline=(255,255,255,255), width=4)
+        labels.setdefault((x, y), []).append((n, typ, col))
+    for (x, y), items in labels.items():
+        for i, (n, typ, col) in enumerate(items):
+            d.text((x*k+22, y*k-40+i*30), f"{n} ({typ})", font=fx, fill=col+(255,),
+                   stroke_width=3, stroke_fill=(255,255,255,255))
+    d.rectangle((30,1330,1250,1530), fill=(255,255,255,215))
+    d.text((45,1340), "Variante: Stationen an Gebäudewänden (blau) + Zaunpfosten (rot)", font=fs, fill=(0,0,0,255))
+    d.text((45,1385), f"Fächer/Kreis = Richtung + Reichweite (Tag {TAG_TX_DBM:+d} dBm, {TAG_PHY}-PHY,", font=fx, fill=(0,0,0,255))
+    d.text((45,1420), "Pferdekörper 10 dB + Reserve 10 dB, Freiraum) – Schätzung", font=fx, fill=(0,0,0,255))
+    d.text((45,1460), "yagi ≈ 14 dBi / 35°, panel ≈ 9 dBi / 65°, rund ≈ 5 dBi", font=fx, fill=(0,0,0,255))
+    _draw_header(d, fs, " – Variante Gebäude")
+    Image.alpha_composite(im, ov).convert("RGB").save(DST_GEBAEUDE)
+
+
 def main():
     im = Image.open(SRC).convert("RGBA")
     k = im.size[0] / 2444
     sc = lambda pts: [(x*k, y*k) for x, y in pts]
     ov = Image.new("RGBA", im.size, (0,0,0,0)); d = ImageDraw.Draw(ov)
     f, fs, fx = (ImageFont.truetype(FONT, s) for s in (36, 28, 24))
-    # Ausschlussbereich schraffiert darstellen
-    p = sc(EXCLUDED); d.polygon(p, fill=(60,60,60,110), outline=(0,0,0,255), width=3)
-    cx = sum(q[0] for q in p)/len(p); cy = sum(q[1] for q in p)/len(p)
-    d.multiline_text((cx-40,cy), "kein Koppelbereich\n(nur Ausritt)", font=fx, fill=(255,255,255,255),
-                     anchor="mm", align="center", stroke_width=3, stroke_fill=(0,0,0,255))
     # Abdeckungsfächer der Access Points (halbtransparent)
     for ap, (ax, ay, centre, width, reach) in ACCESS_POINTS.items():
         r = reach / M_PER_PX * k
         cx, cy = ax*k, ay*k
         d.pieslice((cx-r, cy-r, cx+r, cy+r), centre-width/2-90, centre+width/2-90,
                    fill=(255, 200, 0, 35), outline=(200, 140, 0, 200), width=3)
-    # Erst alle Flächen, dann alle Beschriftungen (sonst überdeckt eine
-    # später gezeichnete Fläche die Beschriftung einer Nachbarzone)
-    for name, (poly, col) in ZONES.items():
-        d.polygon(sc(poly), fill=col, outline=col[:3]+(255,), width=4)
-    for name, (poly, col) in ZONES.items():
-        p = sc(poly)
-        cx = sum(q[0] for q in p)/len(p); cy = sum(q[1] for q in p)/len(p)
-        font = fx if name in ("Hof-Nord",) else f
-        d.text((cx,cy), name, font=font, fill=(0,0,0,255), anchor="mm",
-               stroke_width=3, stroke_fill=(255,255,255,255))
+    _draw_zones(d, sc, f, fx)
     for n, (x, y, kind) in STATIONS.items():
         x, y = x*k, y*k
         col = STATION_COLORS[kind]
@@ -134,12 +270,17 @@ def main():
         y0 = 1420 + i*50
         d.ellipse((40,y0,76,y0+36), fill=STATION_COLORS[kind], outline=(255,255,255,255), width=4)
         d.text((90,y0+2), label, font=fs, fill=(0,0,0,255), stroke_width=3, stroke_fill=(255,255,255,255))
-    d.rectangle((1150,20,2300,155), fill=(255,255,255,225))
-    d.text((1170,40), "ENTWURF / RECHERCHE – Zonen & Stationen grob geschätzt", font=fs, fill=(180,0,0,255))
-    d.text((1170,90), "Maßstab ca. 0,32 m/px (mit Luftbild abgeglichen) – vor Ort prüfen", font=fs, fill=(0,0,0,255))
+    _draw_header(d, fs)
     Image.alpha_composite(im, ov).convert("RGB").save(DST)
 
 if __name__ == "__main__":
     main()
+    main_gebaeude()
     for n, kind, ap, dist, b in station_links():
         print(f"{n:3} {kind:5} -> {ap:15} {dist:5.0f} m  Richtung {b:5.0f} Grad")
+    print("\nVariante Gebäude – Abdeckung der Zonen:")
+    for z, frac in zone_coverage().items():
+        print(f"  {z:9} {frac*100:5.0f} %")
+    for n in BUILDING_STATIONS:
+        x, y, c, w, r = antenna_beam(n)
+        print(f"  {n}: Richtung {c:5.0f} Grad, Öffnung {w:3.0f} Grad, Reichweite ca. {r:4.0f} m")
