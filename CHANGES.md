@@ -1,6 +1,7 @@
 # CHANGES
 
 ## 2026-12-20
+- Stationen an Gebäuden mit Netzstrom (S1, S7, S9), S8 entfällt; Option Richtantennen; Kosten angepasst
 - Links zum Gelände in vielen Karten-/Geodiensten (README und Recherche)
 - Recherche auf lange Tag-Laufzeit (mehrere Jahre) und günstige Tags ausgerichtet: 1M-PHY, 10 s Intervall, CR2477, passive Alternativen bewertet
 - tools/tag_laufzeit.py (Laufzeitschätzung) + Tests
