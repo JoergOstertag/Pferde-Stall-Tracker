@@ -129,7 +129,7 @@ dann `python3 tools/zonenplan.py` aus dem Repo-Hauptverzeichnis).
 
 | Fläche | Größe ca. | Bemerkung |
 |---|---|---|
-| Koppel C (West, links von B bis zum Feldweg) | 80–120 m × 320 m | vom Nutzer ergänzt |
+| Koppel C (West, links von B bis zum Feldweg), geteilt in C-Nord / C-Süd | 80–120 m × 320 m | vom Nutzer ergänzt |
 | Wiese B (nördlich, zwischen Feldweg und Wald) | 170 m × 320 m | im Osten Wald → dämpft Funk |
 | Wiese A (östlich, Dreieck bis zur A 94) | 550 m × bis 190 m | größte Fläche, offen |
 | Hof-Nord (nördlich der Hofgebäude) | klein | eigener Bereich, vom Nutzer ergänzt |
@@ -140,7 +140,7 @@ Entfernung Hof → Ostende der Wiese A: ca. 400 m.
 
 ### 5.2 Vorgeschlagene Zonen
 
-C (West), B-Nord, B-Süd, A-West, A-Mitte, A-Ost, Hof-Nord, Stall (8 Zonen).
+C-Nord, C-Süd, B-Nord, B-Süd, A-West, A-Mitte, A-Ost, Hof-Nord, Stall (9 Zonen).
 
 Zusätzlicher Status **„nicht auf der Anlage / Ausritt“**: Der Tag wird von
 keiner Station mehr gehört (oder nur schwach von S1/S7 aus Richtung
@@ -157,7 +157,8 @@ Stall gesehen → wahrscheinlich Ausritt).
 | S3 | Feldweg zwischen A und B | A-Mitte, Rand B-Süd | Solar |
 | S4 | Feldweg, Ostteil | A-Ost | Solar |
 | S5 | Südrand Wiese A | Süden A-West/A-Mitte | Solar |
-| S6 | Koppel C | C (West) | Solar |
+| S6 | Koppel C-Nord | C-Nord | Solar |
+| S8 | Koppel C-Süd | C-Süd | Solar |
 | S7 | Stall | Stall, Hof-Nord | Netz + WLAN |
 
 ### 5.4 Folgerungen
