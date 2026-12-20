@@ -164,11 +164,6 @@ funktioniert (Quelle 3).
    ca. 20–30 W Panel + 10–20 Ah LiFePO4, 12→5-V-Wandler, beliebiger ESP32 in
    IP65-Dose. Robust und ganzjährig.
 
-### 4.4 Offene Punkte
-
-- Reicht das WLAN bis zur Koppel? Sonst Outdoor-Access-Point (eigener Strombedarf)
-- Laden von Li-Ion unter 0 °C vermeiden (Laderegler mit Temperaturabschaltung / LiFePO4 mit Heizung prüfen)
-
 ### 4.4 Panelgröße für Betrieb nur tagsüber
 
 Frage: Wie groß muss das Panel sein, damit ein ESP32 **tagsüber** zuverlässig läuft?
@@ -198,6 +193,11 @@ Annahmen (Schätzung):
   und Schnee rutscht ab.
 - Mit **Intervallbetrieb** (alle 2–5 min scannen, sonst Deep-Sleep) sinkt der
   Bedarf auf ca. 1/10. Dann reicht ein **5-W-Panel** mit 2 × 18650 sogar rund um die Uhr.
+
+### 4.5 Offene Punkte
+
+- Reicht das WLAN bis zur Koppel? Sonst Outdoor-Access-Point (eigener Strombedarf)
+- Laden von Li-Ion unter 0 °C vermeiden (Laderegler mit Temperaturabschaltung / LiFePO4 mit Heizung prüfen)
 
 ## 5. Gelände und Zonenplan (Entwurf)
 
