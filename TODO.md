@@ -4,6 +4,8 @@ Projekt ist in der **Recherchephase**.
 
 - [ ] Zonenplan-Entwurf prüfen: Welche Flächen sind wirklich Koppeln? Zäune/Tore?
 - [ ] Stationsstandorte vor Ort festlegen (Feldweg A/B, Hof, Südrand A)
+- [ ] Logik für Status „Ausritt / nicht auf der Anlage“ vs. „Tag defekt“
+- [ ] Trennung Hof-Nord / Stall per RSSI im Test prüfen
 - [ ] Rückkanal zu entfernten Stationen klären (Richtfunk-AP / ESP-NOW / LoRa)
 - [ ] WLAN-Abdeckung an der Koppel prüfen
 - [ ] Entscheidung: Stationen im Intervallbetrieb oder Dauerbetrieb
