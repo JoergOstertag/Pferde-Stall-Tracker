@@ -1,6 +1,6 @@
 """Koppeln aus den vom Nutzer gemessenen Zaun-Eckpunkten ableiten und zeichnen.
 
-Eingabe: docs/recherche/zaunpunkte.csv (Nr, lat, lon; Angabe des Nutzers).
+Eingabe: docs/recherche/05-gelaende/zaunpunkte.csv (Nr, lat, lon; Angabe des Nutzers).
 Die VERBINDUNG der Punkte zu Zäunen und die Koppeln K1..K12 sind eine
 INTERPRETATION (Recherchestand) und müssen vom Nutzer bestätigt werden.
 
@@ -15,7 +15,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
-CSV = ROOT / "docs/recherche/zaunpunkte.csv"
+CSV = ROOT / "docs/recherche/05-gelaende/zaunpunkte.csv"
 SRC = ROOT / "docs/recherche/img/koppel-karte-osm.png"
 DST = ROOT / "docs/recherche/img/koppeln-zaunpunkte.png"
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"

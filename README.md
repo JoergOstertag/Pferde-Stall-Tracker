@@ -12,7 +12,12 @@ Bewegungsstall Brandt, Harrain – Mittelpunkt ca. 48.2220 N / 11.9585 E.
 [OpenStreetMap](https://www.openstreetmap.org/#map=17/48.2220/11.9585) ·
 [BayernAtlas Luftbild](https://geoportal.bayern.de/bayernatlas/?lang=de&topic=ba&bgLayer=luftbild&E=719731&N=5345207&zoom=12) ·
 [Google Satellit](https://www.google.com/maps/@48.2220,11.9585,600m/data=!3m1!1e3) ·
-[weitere Kartendienste](docs/recherche/lage.md)
+[weitere Kartendienste](docs/recherche/05-gelaende/README.md)
+
+## Phase 1 (erster Versuch)
+
+Nur wissen, **in welchen Bereich man laufen muss**: 4 Bereiche (Nord, Ost nah, Ost fern, Stall),
+5 Stationen nur an Gebäuden, keine Feldstation. Details: [Phase 1](docs/recherche/01-anforderungen/README.md#phase-1--erster-versuch)
 
 ## Aktueller Favorit (Konzept)
 
@@ -22,11 +27,12 @@ Bewegungsstall Brandt, Harrain – Mittelpunkt ca. 48.2220 N / 11.9585 E.
 
 ## Dokumente
 
-Alle Recherche-Dokumente liegen in [`docs/recherche/`](docs/recherche/):
+Die Recherche ist nach Themen gegliedert, Übersicht: [`docs/recherche/README.md`](docs/recherche/README.md)
 
-- [Ortungstechnik, Hardware, Stromversorgung, Zonenplan, Preise](docs/recherche/ortungstechnik.md)
-- [Lage des Geländes und Links zu Kartendiensten](docs/recherche/lage.md)
+- [Anforderungen und Phase 1 (erster Versuch)](docs/recherche/01-anforderungen/README.md)
+- [Ortungstechnik](docs/recherche/02-ortungstechnik/README.md) · [Tags](docs/recherche/03-tags/README.md) · [Stromversorgung](docs/recherche/04-stromversorgung/README.md)
+- [Gelände und Koppeln](docs/recherche/05-gelaende/README.md) · [Stationen](docs/recherche/06-stationen/README.md) · [Datenverbindung](docs/recherche/07-datenverbindung/README.md) · [Kosten](docs/recherche/08-kosten/README.md)
 
-Werkzeuge: `tools/zonenplan.py` (Zonenplan zeichnen), `tools/koppeln.py` (Koppeln aus Zaun-Eckpunkten), `tools/geodaten_holen.py` (amtliche Geodaten laden), `tools/tag_laufzeit.py` (Batterielaufzeit Tag schätzen). Tests: `python3 -m unittest discover -s tests`.
+Werkzeuge: `tools/zonenplan.py` (Zonenplan zeichnen), `tools/koppeln.py` (Koppeln aus Zaun-Eckpunkten), `tools/phase1.py` (Phase-1-Bereiche), `tools/geodaten_holen.py` (amtliche Geodaten laden), `tools/tag_laufzeit.py` (Batterielaufzeit Tag schätzen). Tests: `python3 -m unittest discover -s tests`.
 
 Siehe auch [TODO.md](TODO.md) und [CHANGES.md](CHANGES.md).

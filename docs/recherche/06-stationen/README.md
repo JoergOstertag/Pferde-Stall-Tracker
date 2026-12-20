@@ -1,0 +1,166 @@
+# Stationen: Standorte und Varianten
+
+> ⚠️ **STATUS: RECHERCHE / KONZEPTPHASE** – nichts gebaut oder getestet, Zahlen sind Richtwerte. Stand: 2026-12-21.
+
+## Phase 1 (nur Gebäude)
+
+Für den ersten Versuch (siehe [Anforderungen → Phase 1](../01-anforderungen/README.md#phase-1--erster-versuch))
+genügen 5 Stationen an Gebäuden, alle mit Netzstrom:
+
+| Station | Montageort | Antenne |
+|---|---|---|
+| N1 | Gebäude West | Yagi Richtung Nordwiese West |
+| N2 | Halle Nordwand | Yagi Richtung Nordwiese Ost |
+| OF | Halle Ostwand | Yagi Richtung Wiese A fern |
+| ON | Stall Ostwand | Panel, Wiese A nah |
+| ST | Stall innen | Rundstrahler |
+
+![Phase 1 Bereiche](../img/phase1-bereiche.png)
+
+### Vorgeschlagene Stationen
+
+An **allen Gebäuden lässt sich leicht Netzstrom anschließen** (Angabe des Nutzers).
+Dort sind die Stationen am günstigsten und laufen dauerhaft. Damit ist auch
+ESPHome `bluetooth_proxy` + Bermuda ohne Einschränkung möglich. Alle Gebäude
+liegen aber im Südwesten am Hof. Für die entfernten Zonen braucht es weiterhin
+Solarstationen oder Richtantennen (siehe unten).
+
+| Station | Standort | Deckt ab | Strom |
+|---|---|---|---|
+| S1 | Ostseite der Halle | A-West, B-Süd, Hof-Nord | **Netz** |
+| S7 | Stallgebäude | Stall, Hof-Nord | **Netz** |
+| S9 | Gebäude im westlichen Hofteil | C-Süd | **Netz** |
+| S2 | Zaunpfosten Nordrand B-Nord | B-Nord | Solar |
+| S6 | Zaunpfosten Nordrand C-Nord | C-Nord | Solar |
+| S3 | Zaunpfosten am Feldweg zwischen A und B | A-Mitte, Rand B-Süd | Solar |
+| S4 | Zaunpfosten am Feldweg, Ostteil | A-Ost | Solar |
+| S5 | Zaunpfosten Südrand Wiese A | Süden A-West/A-Mitte | Solar |
+
+Die frühere Solarstation S8 (C-Süd) entfällt, weil S9 am Gebäude C-Süd abdeckt.
+Solarstationen stehen nur an **Zaunpfosten am Rand**, weil eine Montage mitten in der
+Koppel praktisch nicht machbar ist. Bevorzugt wird inzwischen die Variante „Gebäude + Zaunpfosten“ (siehe unten).
+
+**Option: Richtantennen an den Gebäuden statt Solarstationen.** An einem
+Gebäude mit Netzstrom (z. B. auf der Halle) sitzen mehrere ESP32 mit externer
+Antenne (z. B. ESP32-S3 mit U.FL-Anschluss). Jedes hat eine 2,4-GHz-Richtantenne,
+die auf eine entfernte Zone zeigt (C/B-Nord, A-Mitte, A-Ost). Dann zeigt die
+Antenne mit dem stärksten Signal die Richtung des Pferdes.
+- Vorteil: kein Solar, keine Akkus in der Fläche, alles wartbar am Gebäude.
+- Nachteil: Richtantennen unterscheiden die **Richtung**, nicht die **Entfernung**.
+  Zonen, die in derselben Richtung hintereinander liegen (z. B. C-Süd/C-Nord
+  von S9 aus gesehen), lassen sich damit schlecht trennen.
+- Vorschlag: Im Praxistest eine Richtantenne von der Halle nach Osten
+  (A-Mitte/A-Ost) gegen eine Solarstation S4 vergleichen.
+
+### Variante „Gebäude + Zaunpfosten“ (bevorzugt)
+
+Vorgaben des Nutzers:
+- **An allen Gebäuden gibt es leicht Netzstrom**, und die ESPs lassen sich dort
+  am einfachsten an der Wand befestigen.
+- **Mitten in der Koppel ist keine Montage machbar.** Am Rand stehen Zaunpfosten,
+  dort geht es eher.
+
+Idee: Die Stationen hängen an den Gebäudewänden. Weil die Gebäude alle am Hof
+liegen, bekommen die entfernten Zonen **Richtantennen** (Yagi/Panel), die auf
+die jeweilige Zone zeigen. Nur wo das nicht reicht (A-Ost), kommt eine
+Solarstation an einen **Zaunpfosten am Rand**.
+
+![Zonenplan Variante Gebäude](../img/zonenplan-gebaeude.png)
+
+| Station | Montageort | Antenne | zielt auf | Strom | Richtung | Reichweite (Schätzung) |
+|---|---|---|---|---|---|---|
+| G1 | Gebäude West | yagi | C-Nord | Netz | 359° | ca. 309 m |
+| G2 | Gebäude West | rund | C-Süd | Netz | 359° | ca. 110 m |
+| G3 | Halle Nordwand | yagi | B-Nord | Netz | 9° | ca. 309 m |
+| G4 | Halle Nordwand | panel | B-Süd | Netz | 35° | ca. 174 m |
+| G5 | Halle Ostwand | yagi | A-Ost | Netz | 75° | ca. 309 m |
+| G6 | Halle Ostwand | panel | A-Mitte | Netz | 95° | ca. 174 m |
+| G7 | Stall Ostwand | panel | A-West | Netz | 100° | ca. 174 m |
+| G8 | Stall innen | rund | Stall | Netz | 215° | ca. 110 m |
+| P1 | Pfosten Trennung A-Mitte/A-Ost | rund | A-Ost | Solar | 65° | ca. 110 m |
+
+**Reichweite je Antenne** (Schätzung mit [`tools/funkbudget.py`](../../../tools/funkbudget.py):
+Freiraumdämpfung, Pferdekörper 10 dB, Reserve 10 dB, Tag-Antenne −2 dBi):
+
+| Station-Antenne | Tag-Sendeleistung | PHY | Reichweite ca. |
+|---|---|---|---|
+| Platine (2 dBi) | +0 dBm | 1M | 49 m |
+| Platine (2 dBi) | +0 dBm | coded | 138 m |
+| Platine (2 dBi) | +4 dBm | 1M | 78 m |
+| Platine (2 dBi) | +4 dBm | coded | 219 m |
+| Rundstrahler (5 dBi) | +0 dBm | 1M | 69 m |
+| Rundstrahler (5 dBi) | +0 dBm | coded | 195 m |
+| Rundstrahler (5 dBi) | +4 dBm | 1M | 110 m |
+| Rundstrahler (5 dBi) | +4 dBm | coded | 309 m |
+| Patch/Panel (9 dBi) | +0 dBm | 1M | 110 m |
+| Patch/Panel (9 dBi) | +0 dBm | coded | 309 m |
+| Patch/Panel (9 dBi) | +4 dBm | 1M | 174 m |
+| Patch/Panel (9 dBi) | +4 dBm | coded | 490 m |
+| Yagi (14 dBi) | +0 dBm | 1M | 195 m |
+| Yagi (14 dBi) | +0 dBm | coded | 550 m |
+| Yagi (14 dBi) | +4 dBm | 1M | 309 m |
+| Yagi (14 dBi) | +4 dBm | coded | 871 m |
+
+**Abdeckung der Zonen** (Anteil der Zonenfläche in Richtung und Reichweite mindestens
+einer Station, Tag mit +4 dBm, 1M-PHY; berechnet mit `tools/zonenplan.py`):
+
+| Zone | Abdeckung |
+|---|---|
+| C-Nord | 100 % |
+| C-Süd | 97 % |
+| B-Nord | 97 % |
+| B-Süd | 90 % |
+| A-West | 99 % |
+| A-Mitte | 93 % |
+| A-Ost | 85 % |
+| Hof-Nord | 100 % |
+| Stall | 100 % |
+
+**Bewertung:**
+- Mit Yagi-Antennen an den Gebäuden lassen sich C-Nord, B-Nord und A-Mitte
+  **ohne Station in der Fläche** erreichen. Ohne P1 bliebe A-Ost (ca. 350–440 m
+  von der Halle) zu etwa zwei Dritteln außerhalb der Reichweite.
+  Dafür genügt **eine einzige Zaunstation P1** auf der Trennung A-Mitte/A-Ost.
+  Verglichen wurden mehrere Positionen; eine zweite Feldstation (früher P2)
+  bringt nur wenig und entfällt.
+  Alternative ohne P1: Coded PHY am Tag (mehr Reichweite, aber ca. 8 × Energie pro Paket,
+  mit CR2477 und 10 s Intervall nach Schätzung noch ca. 5–6 Jahre, [Tags → Batterielaufzeit](../03-tags/README.md)).
+- **Nah und fern in derselben Richtung** (z. B. C-Süd/C-Nord von G1/G2 aus) wird
+  über das Verhältnis der Signalstärken unterschieden: Die Rundstrahlantenne G2
+  hört nahe Tags stark und ferne kaum, die Yagi G1 hört beide.
+  Das muss vor Ort **kalibriert** werden: Mit einem Tag jede Zone ablaufen, die
+  Signalstärken aller Stationen aufzeichnen (Fingerprint) und die Zuordnung daran ausrichten.
+- Vorteile: fast alles am Netz, kein Solar und keine Akkus in der Fläche, keine
+  Outdoor-APs nötig (Gebäude haben LAN/WLAN), Wartung am Gebäude.
+- **Pfosten an den Koppeltrennungen** (Hinweis des Nutzers): Wo im Luftbild
+  Trennungen zu sehen sind, stehen ohnehin Pfosten. Diese lassen sich mit einem
+  aufgesetzten Pfosten auf ca. 2,5–3 m erhöhen (Fresnel-Zone, [Datenverbindung → Montagehöhe](../07-datenverbindung/README.md)).
+  Die vermuteten Trennungen L1–L5 sind im Plan braun gestrichelt.
+  - P1 steht auf einer solchen Trennung (L5).
+  - Eine Station genau auf der Grenze zweier Zonen hört beide gleich gut.
+    Die Zonenzuordnung braucht dann die Kalibrierung (Fingerprint) oder eine
+    Panel-Antenne, die nur in eine Zone zeigt.
+  - **Elektrozaun beachten:** Station, Solarpanel und Kabel mit Abstand zum Draht
+    und isoliert montieren. Pferde dürfen nichts anknabbern können (Kabel
+    hoch und in Schutzrohr).
+- ⚠️ **Widerspruch zu klären:** Die Längsteilung der Nordwiese im Luftbild (L1)
+  liegt deutlich weiter östlich als die Grenze C/B im Zonenplan. Laut Luftbild
+  wäre C ca. 127 m und B ca. 70 m breit. Laut Nutzer liegt aber B-Süd nördlich
+  der Halle. Vor Ort klären, wo der Zaun wirklich steht.
+- Die Fächer im Plan sind idealisiert. Echte Antennen haben Nebenkeulen, und
+  Zäune, Pferde und Nässe dämpfen zusätzlich.
+
+### Folgerungen
+
+- Der **Feldweg zwischen Wiese A und B** ist ein guter Montageort: Er liegt
+  zentral, ist erreichbar, und Stationen dort sehen auf beide Wiesen.
+- Bei bis zu 250–400 m Ausdehnung reicht Standard-BLE (30–80 m) pro Station knapp.
+  Coded PHY würde helfen, kostet aber Tag-Laufzeit ([Tags → Batterielaufzeit](../03-tags/README.md)). Daher:
+  **1M-PHY am Tag und lieber zusätzliche Stationen** an den großen Flächen (A, C).
+- **WLAN bis ca. 400 m** vom Hof ist ohne Hilfe unwahrscheinlich. Optionen:
+  Richtfunk-Outdoor-AP am Hof entlang des Feldwegs, ESP-NOW-Kette zwischen den
+  Stationen zur Hof-Station S1, oder LoRa als Rückkanal.
+- Hof-Nord und Stall liegen dicht beieinander. Die Trennung per Signalstärke
+  wird dort am unsichersten sein; ggf. eine eigene Station direkt in Hof-Nord.
+- Mit dem Intervallbetrieb (alle 2–5 min) passt das Ziel „nicht alles ablaufen
+  müssen“ gut.

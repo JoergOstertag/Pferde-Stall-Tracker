@@ -2,6 +2,13 @@
 
 Projekt ist in der **Recherchephase**.
 
+## Phase 1 (erster Versuch)
+- [ ] 5 Gebäudestationen (N1, N2, OF, ON, ST) aufbauen und mit 1–2 Tags testen
+- [ ] Prüfen, ob die Bereiche Nord / Ost nah / Ost fern / Stall zuverlässig erkannt werden
+- [ ] Nur falls nötig: Feldstation P1 am Koppelzaun ergänzen
+
+## Später
+
 - [ ] Zonengrenzen an Luftbild-Streifen/Zäune anpassen (Grenze C/B, Paddock östlich Hof, Gliederung Wiese A)
 - [ ] tools/geodaten_holen.py auf einem Rechner mit Internet ausführen und prüfen
 - [ ] Zonenplan-Entwurf prüfen: Welche Flächen sind wirklich Koppeln? Zäune/Tore?
