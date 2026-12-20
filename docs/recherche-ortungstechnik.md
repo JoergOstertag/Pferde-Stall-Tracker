@@ -36,7 +36,7 @@ UTM 32N: E 719731 / N 5345207). Ausdehnung ca. 1 km × 0,6 km.
 
 Hinweis zur Lizenz: Bilder aus Google, Apple, Bing, HERE und Esri dürfen
 **nicht** ins Repo übernommen werden. Sie dienen nur zur Orientierung.
-Lizenzfrei nutzbar sind OSM (ODbL) und die Bayern-OpenData (CC BY 4.0), siehe Abschnitt 6.
+Lizenzfrei nutzbar sind OSM (ODbL) und die Bayern-OpenData (CC BY 4.0), siehe Abschnitt 7.
 
 ## 1. Anforderungen
 
@@ -199,7 +199,7 @@ funktioniert (Quelle 3).
 
 > ⚠️ **ENTWURF:** Die Zonen und Stationsstandorte sind grob aus der OSM-Karte
 > geschätzt. Welche Flächen tatsächlich Koppeln sind, ist **nicht bestätigt**.
-> Maßstab der OSM-Karte: ca. 0,32 m/px (mit dem Luftbild abgeglichen, siehe Abschnitt 6).
+> Maßstab der OSM-Karte: ca. 0,32 m/px (mit dem Luftbild abgeglichen, siehe Abschnitt 7).
 > Die Größenangaben unten stammen aus dem Luftbild. Alles vor Ort prüfen.
 
 Ziel: Man soll wissen, in **welchem Teil der Koppel** das Pferd steht, damit
@@ -286,7 +286,96 @@ Antenne mit dem stärksten Signal die Richtung des Pferdes.
 - Mit dem Intervallbetrieb (alle 2–5 min) passt das Ziel „nicht alles ablaufen
   müssen“ gut.
 
-## 6. Auswertung amtlicher Geodaten (Luftbild, Flurstücke, Relief)
+## 6. Datenverbindung der Stationen zur Basis
+
+> ⚠️ **RECHERCHE / RICHTWERTE:** Die Reichweiten gelten bei freier Sicht und
+> hängen stark von Antenne, Montagehöhe und Gelände ab. Vor dem Kauf an der
+> weitesten Strecke (Halle → S4, ca. 350 m) testen.
+
+### 6.1 Wo die Basis hin sollte: aufs Hallendach
+
+- Höchster Punkt, Netzstrom und LAN vorhanden
+- Liegt am Knick zwischen den Nordwiesen (C, B) und Wiese A, damit sind die Wege zu allen Stationen kurz
+- Von der Halle aus liegen die Stationen in einem Fächer von etwa 340° (NNW)
+  bis 120° (OSO), also rund 140°. Ein Richtfunk-AP wie der CPE210 deckt etwa 60° ab.
+  Daher **zwei Outdoor-APs**:
+  - **AP-Nord**, Mittelrichtung ca. 355° → Koppeln C und B
+  - **AP-Ost**, Mittelrichtung ca. 95° → Wiese A
+- Die Stationen am Hof (S7, S9) hängen am normalen Hof-WLAN oder per Kabel.
+
+Im Zonenplan sind die APs und ihre Abdeckungsfächer eingezeichnet.
+
+### 6.2 Abstände und Richtungen (aus dem Zonenplan berechnet)
+
+Berechnet mit `tools/zonenplan.py` (Maßstab ca. 0,32 m/px, Schätzung):
+
+| Station | Strom | verbunden mit | Abstand zur Halle | Richtung von der Halle |
+|---|---|---|---|---|
+| S1 | Netz | AP-Ost | ca. 30 m | 77° |
+| S7 | Netz | Hof-WLAN/Kabel | ca. 33 m | 169° |
+| S9 | Netz | Hof-WLAN/Kabel | ca. 83 m | 271° |
+| S2 | Solar | AP-Nord | ca. 226 m | 7° |
+| S6 | Solar | AP-Nord | ca. 265 m | 342° |
+| S3 | Solar | AP-Ost | ca. 191 m | 69° |
+| S4 | Solar | AP-Ost | ca. 353 m | 70° |
+| S5 | Solar | AP-Ost | ca. 179 m | 121° |
+
+### 6.3 Reichweite ESP32 ↔ Access Point (Richtwerte, freie Sicht)
+
+| Kombination | Reichweite ca. |
+|---|---|
+| ESP32 mit Platinenantenne ↔ normaler AP | 50–100 m |
+| ESP32 mit Platinenantenne ↔ Outdoor-AP mit Richtantenne (z. B. CPE210, 9 dBi) | 150–300 m |
+| ESP32 mit externer Antenne (U.FL, 3–5 dBi) ↔ Outdoor-AP mit Richtantenne | 300–500 m |
+
+**Folgerung:** Für die Solarstationen ESP32 mit Anschluss für eine externe Antenne
+nehmen, mindestens für S4 (ca. 350 m) und S6 (ca. 265 m).
+
+### 6.4 Montagehöhe (Fresnel-Zone)
+
+Funk braucht mehr als die reine Sichtlinie: Der Raum um die Verbindungslinie
+(1. Fresnel-Zone) sollte zu mindestens 60 % frei sein. Der Radius in der Mitte
+ist r = √(λ · d₁ · d₂ / d) mit λ = 0,125 m bei 2,4 GHz.
+
+| Strecke | Radius Mitte | 60 % davon |
+|---|---|---|
+| 200 m | ca. 2,5 m | ca. 1,5 m |
+| 350 m | ca. 3,3 m | ca. 2,0 m |
+
+→ **AP auf dem Dach, Stationen mindestens 2,5–3 m hoch.** Pferde, hohes Gras
+und kleine Senken stören sonst die Verbindung. Nicht durch den Wald nördlich
+des Feldwegs funken: Die Strecke zu S3/S4 verläuft entlang des Wegs.
+
+### 6.5 Alternative: ESP-NOW statt WLAN
+
+ESP-NOW ist ein Funkprotokoll von Espressif direkt zwischen ESP32, ohne
+Anmeldung an einem Access Point. Die Solarstationen senden ihre Messwerte an
+einen ESP32 auf der Halle (Gateway), der sie ins Netz weitergibt.
+
+- ESPHome unterstützt das inzwischen: Die ESPNow-Komponente erlaubt die
+  Kommunikation zwischen ESP32-Geräten und kann zusammen mit dem
+  Packet-Transport-Baustein Sensordaten übertragen (Quelle 8).
+- Im **Long-Range-Modus** nennt Espressif Reichweiten bis etwa 1 km (Quelle 9).
+  In Foren berichten Nutzer aber auch von nur etwa 200 m (Quelle 10).
+  Ob der LR-Modus in ESPHome einstellbar ist, ist **noch zu prüfen**.
+- Vorteil: kein Einwählen ins WLAN → kürzere Wachzeit → **weniger Strom im
+  Intervallbetrieb**. Außerdem braucht es keine Outdoor-APs.
+- Nachteil: Bermuda/`bluetooth_proxy` braucht die direkte API-Verbindung zu
+  Home Assistant. Über ESP-NOW gehen nur fertige Werte (z. B. RSSI je Tag) zum
+  Gateway, die Zonenlogik muss dann in Home Assistant oder im Gateway laufen.
+- BLE-Scan und ESP-NOW/WLAN teilen sich auf dem ESP32 dasselbe 2,4-GHz-Funkteil.
+  Während gesendet wird, wird nicht gescannt. Bei kurzen Sendezeiten ist das
+  unkritisch.
+
+### 6.6 Empfehlung
+
+1. Stationen an Gebäuden: Netzstrom + Hof-WLAN/LAN, Bermuda im Dauerbetrieb.
+2. Solarstationen: zuerst **ESP-NOW (LR) zu einem Gateway auf der Halle** testen.
+   Das ist am stromsparendsten und braucht keine APs.
+3. Rückfallebene: zwei Outdoor-APs (AP-Nord, AP-Ost) auf dem Hallendach, ESP32
+   mit externer Antenne.
+
+## 7. Auswertung amtlicher Geodaten (Luftbild, Flurstücke, Relief)
 
 > ⚠️ **RECHERCHE:** Interpretation eines Luftbilds mit unbekanntem Aufnahmedatum.
 > Linien im Gras können Zäune sein, aber auch Mäh- oder Weidegrenzen. Vor Ort bestätigen.
@@ -296,7 +385,7 @@ Die Bilder liegen nicht im Repo. Mit [`tools/geodaten_holen.py`](../tools/geodat
 lassen sie sich lokal laden: DOP20, ALKIS-Parzellarkarte, Relief, Höhenlinien und eine Überlagerung.
 Ausschnitt: lon 11.9515–11.9660, lat 48.2190–48.2250, 2000 × 1242 px (ca. 0,54 m/px).
 
-### 6.1 Beobachtungen
+### 7.1 Beobachtungen
 
 | # | Beobachtung | Lage (ca.) | Bedeutung für Zonen |
 |---|---|---|---|
@@ -309,7 +398,7 @@ Ausschnitt: lon 11.9515–11.9660, lat 48.2190–48.2250, 2000 × 1242 px (ca. 0
 | 7 | Gelände praktisch eben (alles um die Höhenlinie 510 m) | – | gut für Funk: keine Kuppen, die Stationen abschatten |
 | 8 | Relief zeigt rechteckige Kanten zwischen Hof und Wiese A | – | vermutlich Platz/Auslauf-Befestigung |
 
-### 6.2 Folgerungen
+### 7.2 Folgerungen
 
 - Der OSM-Zonenplan muss an die Streifen aus dem Luftbild angepasst werden
   (Grenze C/B weiter östlich, ca. 127 m vom Feldweg).
@@ -318,14 +407,14 @@ Ausschnitt: lon 11.9515–11.9660, lat 48.2190–48.2250, 2000 × 1242 px (ca. 0
 - Das ebene Gelände ist gut für die Funkreichweite. Begrenzend sind nur Wald,
   Gebäude und der Pferdekörper selbst.
 
-## 7. Preise (Recherche)
+## 8. Preise (Recherche)
 
 > ⚠️ **RECHERCHE / RICHTWERTE:** Die Preise stammen von Shop- und Newsseiten, die
 > bei der Recherche am 2026-12-20 gefunden wurden. Manche Angebote sind älter.
 > Preise schwanken, Versand und Zoll sind meist nicht enthalten. Mit *Schätzung*
 > markierte Werte habe ich ohne konkrete Fundstelle angesetzt.
 
-### 7.1 Komponenten
+### 8.1 Komponenten
 
 | Komponente | Preis ca. | Bemerkung | Quelle |
 |---|---|---|---|
@@ -347,9 +436,9 @@ Ausschnitt: lon 11.9515–11.9660, lat 48.2190–48.2250, 2000 × 1242 px (ca. 0
 | **Rückkanal** | | | |
 | TP-Link CPE210 (Outdoor-AP 2,4 GHz, 9 dBi, PoE) | ca. 39–45 € | für Richtfunk vom Hof entlang des Feldwegs | [13] |
 | **Geodaten** | | | |
-| Luftbild, Flurstücke, Relief (Bayern OpenData) | 0 € | CC BY 4.0 | Abschnitt 6 |
+| Luftbild, Flurstücke, Relief (Bayern OpenData) | 0 € | CC BY 4.0 | Abschnitt 7 |
 
-### 7.2 Grobe Gesamtkosten (Schätzung)
+### 8.2 Grobe Gesamtkosten (Schätzung)
 
 Annahme: 9 Zonen, 8 Stationen (S1, S7, S9 mit Netzstrom an Gebäuden, 5 mit Solar), 2 × CPE210.
 Mit Richtantennen an den Gebäuden statt Solarstationen wird es deutlich günstiger
@@ -368,7 +457,7 @@ Wegen 1M-PHY am Tag ggf. 1–3 weitere Solarstationen (je ca. 60–120 €).
 Am meisten sparen lässt sich bei der Stromversorgung der Stationen. Ein
 Praxistest mit 1–2 Stationen (ca. 50–150 €) klärt, ob der Intervallbetrieb reicht.
 
-### 7.3 Quellen zu den Preisen
+### 8.3 Quellen zu den Preisen
 
 1. Alibaba: Holyiot Location Tracking Waterproof Long Range BLE Beacon – https://www.alibaba.com/product-introduction/Holyiot-Location-Tracking-Waterproof-Long-Range_1600851889229.html
 2. Walmart: 2PCS Minew MBM01 – https://www.walmart.com/c/kp/nrf52840-module
@@ -386,7 +475,7 @@ Praxistest mit 1–2 Stationen (ca. 50–150 €) klärt, ob der Intervallbetrie
 14. bestsuppliers: Waterproof nRF52810 BLE 5.0 Beacon mit Beschleunigungssensor – https://bestsuppliers.com/products/tngquwwfuhbr/waterproof-iot-programmable-bluetooth-beacon-accelerometer-indooroutdoor-nrf52810-ble-50-beacon
 15. SparkFun: Nordic nRF52840 BLE Module (MDBT50Q-1MV2) – https://www.sparkfun.com/products/21605
 
-## 8. Quellen
+## 9. Quellen
 
 1. CNX Software: *SN1 Solar Node – An ESP32-C3-based board with IP67 enclosure, solar charging, ESPHome firmware* – https://www.cnx-software.com/2026/04/07/sn1-solar-node-an-esp32-c3-based-board-with-ip67-enclosure-solar-charging-esphome-firmware/
 2. Home Assistant Community: *Battery + Solar Powered ESPHome Device with ESP32-S3 PowerFeather* – https://community.home-assistant.io/t/battery-solar-powered-esphome-device-with-esp32-s3-powerfeather/838765
@@ -395,3 +484,6 @@ Praxistest mit 1–2 Stationen (ca. 50–150 €) klärt, ob der Intervallbetrie
 5. Hackaday: *Get your ESP32 sunny side up with this solar dev board* – https://hackaday.com/2026/07/13/get-your-esp32-sunny-side-up-with-this-solar-dev-board/
 6. Nordic DevZone: Current consumption when advertising on CODED (Coded PHY ca. 8 × Energie pro Paket) – https://devzone.nordicsemi.com/f/nordic-q-a/69217/current-consumption-when-advertising-on-coded
 7. Bayerische Vermessungsverwaltung, OpenData (CC BY 4.0) – https://geodaten.bayern.de/opengeodata/ (WMS: DOP20, ALKIS-Parzellarkarte, DGM-Relief, Höhenlinien)
+8. ESPHome: ESPNow communication Component – https://esphome.io/components/espnow/ und ESP-NOW Packet Transport – https://esphome.io/components/packet_transport/espnow/
+9. Espressif Developer Portal: ESP-NOW for outdoor applications – https://developer.espressif.com/blog/esp-now-for-outdoor-applications/
+10. ESP32-Forum: ESP NOW how improve distance transmission? – https://esp32.com/viewtopic.php?p=144966

@@ -9,7 +9,8 @@ Projekt ist in der **Recherchephase**.
 - [ ] Logik für Status „Ausritt / nicht auf der Anlage“ vs. „Tag defekt“
 - [ ] Trennung Hof-Nord / Stall per RSSI im Test prüfen
 - [ ] Praxistest: Richtantenne an der Halle vs. Solarstation für A-Ost
-- [ ] Rückkanal zu entfernten Stationen klären (Richtfunk-AP / ESP-NOW / LoRa)
+- [ ] Funktest Halle → S4 (ca. 350 m): ESP-NOW LR vs. WLAN über Outdoor-AP
+- [ ] Prüfen, ob ESPHome den ESP-NOW-Long-Range-Modus unterstützt
 - [ ] WLAN-Abdeckung an der Koppel prüfen
 - [ ] Entscheidung: Stationen im Intervallbetrieb oder Dauerbetrieb
 - [ ] Anzahl Pferde klären (Anzahl Tags)
