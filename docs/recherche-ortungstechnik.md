@@ -121,31 +121,44 @@ Gebiet: Bewegungsstall Brandt, Harrain, ca. 48.2223 N / 11.9590 E
 
 ![Zonenplan Entwurf](img/zonenplan-entwurf.png)
 
-Originalkarte: [img/koppel-karte-osm.png](img/koppel-karte-osm.png) (© OpenStreetMap-Mitwirkende, ODbL)
+Originalkarte: [img/koppel-karte-osm.png](img/koppel-karte-osm.png) (© OpenStreetMap-Mitwirkende, ODbL).
+Der Plan wird mit [`tools/zonenplan.py`](../tools/zonenplan.py) erzeugt (Polygone dort anpassen,
+dann `python3 tools/zonenplan.py` aus dem Repo-Hauptverzeichnis).
 
 ### 5.1 Grobe Abmessungen (geschätzt)
 
 | Fläche | Größe ca. | Bemerkung |
 |---|---|---|
+| Koppel C (West, links von B bis zum Feldweg) | 80–120 m × 320 m | vom Nutzer ergänzt |
 | Wiese B (nördlich, zwischen Feldweg und Wald) | 170 m × 320 m | im Osten Wald → dämpft Funk |
 | Wiese A (östlich, Dreieck bis zur A 94) | 550 m × bis 190 m | größte Fläche, offen |
-| Hof / Bewegungsstall | – | Strom und WLAN vorhanden |
+| Hof-Nord (nördlich der Hofgebäude) | klein | eigener Bereich, vom Nutzer ergänzt |
+| Stall (ab Westkante Stallgebäude nach Osten) | – | Strom und WLAN vorhanden |
+| Westlicher Hofteil | – | **kein Koppelbereich**: dort ist ein Pferd nur auf dem Weg zum/vom Ausritt |
 
 Entfernung Hof → Ostende der Wiese A: ca. 400 m.
 
 ### 5.2 Vorgeschlagene Zonen
 
-B-Nord, B-Süd, A-West, A-Mitte, A-Ost, Hof/Stall (6 Zonen).
+C (West), B-Nord, B-Süd, A-West, A-Mitte, A-Ost, Hof-Nord, Stall (8 Zonen).
+
+Zusätzlicher Status **„nicht auf der Anlage / Ausritt“**: Der Tag wird von
+keiner Station mehr gehört (oder nur schwach von S1/S7 aus Richtung
+westlicher Hofteil). Die Zonen-Logik muss das von „Tag defekt / Batterie
+leer“ unterscheiden, z. B. über die Dauer oder den letzten Ort (zuletzt im
+Stall gesehen → wahrscheinlich Ausritt).
 
 ### 5.3 Vorgeschlagene Stationen
 
 | Station | Standort | Deckt ab | Strom |
 |---|---|---|---|
-| S1 Hof | Ecke Hof/Wiese A | Hof, A-West, B-Süd | Netz + WLAN |
-| S2 | Westrand Wiese B | B-Nord | Solar |
+| S1 | Ecke Hof/Wiese A | A-West, Hof-Nord, B-Süd | Netz + WLAN |
+| S2 | Mitte Wiese B-Nord | B-Nord | Solar |
 | S3 | Feldweg zwischen A und B | A-Mitte, Rand B-Süd | Solar |
 | S4 | Feldweg, Ostteil | A-Ost | Solar |
 | S5 | Südrand Wiese A | Süden A-West/A-Mitte | Solar |
+| S6 | Koppel C | C (West) | Solar |
+| S7 | Stall | Stall, Hof-Nord | Netz + WLAN |
 
 ### 5.4 Folgerungen
 
@@ -156,6 +169,8 @@ B-Nord, B-Süd, A-West, A-Mitte, A-Ost, Hof/Stall (6 Zonen).
 - **WLAN bis ca. 400 m** vom Hof ist ohne Hilfe unwahrscheinlich. Optionen:
   Richtfunk-Outdoor-AP am Hof entlang des Feldwegs, ESP-NOW-Kette zwischen den
   Stationen zur Hof-Station S1, oder LoRa als Rückkanal.
+- Hof-Nord und Stall liegen dicht beieinander. Die Trennung per Signalstärke
+  wird dort am unsichersten sein; ggf. eine eigene Station direkt in Hof-Nord.
 - Mit dem Intervallbetrieb (alle 2–5 min) passt das Ziel „nicht alles ablaufen
   müssen“ gut.
 

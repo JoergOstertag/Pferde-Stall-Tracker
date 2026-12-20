@@ -1,0 +1,69 @@
+"""Zeichnet den Zonenplan-Entwurf auf die OSM-Karte.
+
+Koordinaten wurden in der skalierten Anzeige (2444 px breit) abgelesen und
+werden mit Faktor k auf die Originalgröße (2533 px) umgerechnet.
+Alle Polygone sind GROBE SCHÄTZUNGEN (Recherche-/Entwurfsstand).
+"""
+from PIL import Image, ImageDraw, ImageFont
+
+SRC = "docs/img/koppel-karte-osm.png"
+DST = "docs/img/zonenplan-entwurf.png"
+FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+
+# Zonen: Name -> (Polygon in Anzeige-Pixeln, RGBA-Farbe)
+ZONES = {
+    "C (West)": ([(583,118),(767,122),(778,440),(833,930),(715,948),(680,907),
+                  (617,877),(567,820),(545,790),(540,600),(560,400),(580,200)], (34,197,94,90)),
+    "B-Nord": ([(767,122),(1180,177),(1192,240),(1140,500),(774,500)], (52,120,246,90)),
+    "B-Süd":  ([(774,500),(1140,500),(1105,697),(1198,738),(1196,835),(1100,875),
+                (980,905),(833,930)], (20,184,166,90)),
+    "A-West": ([(1007,918),(1350,805),(1400,788),(1400,1282),(1265,1278),(1210,1248),
+                (1170,1240),(900,1225),(895,1142),(1080,1115),(1070,1022),(1022,990)], (245,158,11,90)),
+    "A-Mitte":([(1400,788),(1850,640),(1850,1000),(1820,1030),(1590,1243),(1522,1287),
+                (1400,1282)], (239,68,68,80)),
+    "A-Ost":  ([(1850,640),(2210,523),(2283,528),(2025,825),(1850,1000)], (168,85,247,90)),
+    # Hof: Bereich nördlich des "f" (zwischen Hofweg und Gebäuden)
+    "Hof-Nord": ([(705,975),(833,935),(975,910),(985,960),(840,955),(845,1020),
+                  (738,1022)], (236,72,153,90)),
+    # Bewegungsstall: ab Westkante des Stallgebäudes nach Osten
+    "Stall": ([(738,1022),(845,1020),(840,955),(985,960),(1012,1017),(1048,1027),
+               (1050,1117),(858,1135),(875,1245),(790,1370),(765,1300),(762,1187)], (120,120,120,80)),
+}
+# Kein Koppelbereich: westlicher Hofteil (nur bei Ausritt dort/außerhalb)
+EXCLUDED = [(395,855),(567,820),(617,877),(680,907),(705,975),(738,1022),(762,1187),
+            (765,1300),(790,1370),(495,1305)]
+STATIONS = {"S1":(1000,960),"S2":(1000,280),"S3":(1470,770),"S4":(1950,610),
+            "S5":(1390,1270),"S6":(660,450),"S7":(930,1080)}
+
+def main():
+    im = Image.open(SRC).convert("RGBA")
+    k = im.size[0] / 2444
+    sc = lambda pts: [(x*k, y*k) for x, y in pts]
+    ov = Image.new("RGBA", im.size, (0,0,0,0)); d = ImageDraw.Draw(ov)
+    f, fs, fx = (ImageFont.truetype(FONT, s) for s in (36, 28, 24))
+    # Ausschlussbereich schraffiert darstellen
+    p = sc(EXCLUDED); d.polygon(p, fill=(60,60,60,110), outline=(0,0,0,255), width=3)
+    cx = sum(q[0] for q in p)/len(p); cy = sum(q[1] for q in p)/len(p)
+    d.multiline_text((cx-40,cy), "kein Koppelbereich\n(nur Ausritt)", font=fx, fill=(255,255,255,255),
+                     anchor="mm", align="center", stroke_width=3, stroke_fill=(0,0,0,255))
+    # Erst alle Flächen, dann alle Beschriftungen (sonst überdeckt eine
+    # später gezeichnete Fläche die Beschriftung einer Nachbarzone)
+    for name, (poly, col) in ZONES.items():
+        d.polygon(sc(poly), fill=col, outline=col[:3]+(255,), width=4)
+    for name, (poly, col) in ZONES.items():
+        p = sc(poly)
+        cx = sum(q[0] for q in p)/len(p); cy = sum(q[1] for q in p)/len(p)
+        font = fx if name in ("Hof-Nord",) else f
+        d.text((cx,cy), name, font=font, fill=(0,0,0,255), anchor="mm",
+               stroke_width=3, stroke_fill=(255,255,255,255))
+    for n, (x, y) in STATIONS.items():
+        x, y = x*k, y*k
+        d.ellipse((x-18,y-18,x+18,y+18), fill=(220,0,0,255), outline=(255,255,255,255), width=4)
+        d.text((x+24,y-30), n, font=fs, fill=(220,0,0,255), stroke_width=3, stroke_fill=(255,255,255,255))
+    d.rectangle((1150,20,2300,155), fill=(255,255,255,225))
+    d.text((1170,40), "ENTWURF / RECHERCHE – Zonen & Stationen grob geschätzt", font=fs, fill=(180,0,0,255))
+    d.text((1170,90), "Maßstab angenommen ca. 0,4 m/px (OSM Zoom 18) – vor Ort prüfen", font=fs, fill=(0,0,0,255))
+    Image.alpha_composite(im, ov).convert("RGB").save(DST)
+
+if __name__ == "__main__":
+    main()
