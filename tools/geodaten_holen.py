@@ -79,7 +79,7 @@ def make_overlay(folder):
 
 
 def main():
-    folder = Path(sys.argv[1] if len(sys.argv) > 1 else "docs/img/geodaten")
+    folder = Path(sys.argv[1] if len(sys.argv) > 1 else "docs/recherche/img/geodaten")
     folder.mkdir(parents=True, exist_ok=True)
     for name, (service, layer, fmt, transp) in LAYERS.items():
         print("lade", name)

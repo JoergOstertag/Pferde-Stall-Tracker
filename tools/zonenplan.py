@@ -6,8 +6,8 @@ Alle Polygone sind GROBE SCHÄTZUNGEN (Recherche-/Entwurfsstand).
 """
 from PIL import Image, ImageDraw, ImageFont
 
-SRC = "docs/img/koppel-karte-osm.png"
-DST = "docs/img/zonenplan-entwurf.png"
+SRC = "docs/recherche/img/koppel-karte-osm.png"
+DST = "docs/recherche/img/zonenplan-entwurf.png"
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 
 # Zonen: Name -> (Polygon in Anzeige-Pixeln, RGBA-Farbe)
