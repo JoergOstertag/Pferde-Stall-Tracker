@@ -13,7 +13,7 @@ Anzeige erfolgt in einer Liste, auf dem Lageplan und auf einer Karte.
 ## Ablauf
 
 ```
-Tag am Pferd  ──BLE──▶  5 ESPHome-Stationen (Bluetooth-Proxy, LAN/PoE)
+Tag am Pferd  ──BLE──▶  7 ESPHome-Stationen (Bluetooth-Proxy, WLAN)
                                 │  Werbepakete + RSSI
                                 ▼
                         Home Assistant + Bermuda (HACS)
@@ -21,7 +21,7 @@ Tag am Pferd  ──BLE──▶  5 ESPHome-Stationen (Bluetooth-Proxy, LAN/PoE)
                                 │
                                 ▼
                         Package pferde_tracker.yaml
-                        sensor.pferd_1_bereich  (+ "nicht gehört", zuletzt,
+                        sensor.pferd_1_standort (+ "nicht gehört", zuletzt,
                                                    latitude/longitude)
                                 │
                                 ▼
@@ -38,10 +38,12 @@ Logik in [`tools/phase1.py`](../tools/phase1.py).
 | Datei | Inhalt |
 |---|---|
 | [`pferde.csv`](pferde.csv) | **Hier pflegen:** Pferde und ihr Bermuda-Bereichssensor |
-| [`packages/pferde_tracker.yaml`](packages/pferde_tracker.yaml) | Zonen der Bereiche, je Pferd ein Sensor „… Bereich“ mit Koordinaten (erzeugt) |
+| [`packages/pferde_tracker.yaml`](packages/pferde_tracker.yaml) | Zonen der Bereiche, je Pferd ein Sensor „… Standort“ mit Koordinaten (erzeugt) |
 | [`dashboards/pferde.yaml`](dashboards/pferde.yaml) | Dashboard mit Liste, Lageplan und Karte (erzeugt) |
 | [`esphome/pferde-*.yaml`](esphome/) | je Station eine ESPHome-Datei (erzeugt) |
-| [`esphome/common/station-olimex-poe.yaml`](esphome/common/station-olimex-poe.yaml) | gemeinsame Stationskonfiguration (Olimex ESP32-POE-ISO-EA, Bluetooth-Proxy) |
+| [`esphome/common/station-olimex-wifi.yaml`](esphome/common/station-olimex-wifi.yaml) | Koppel-Stationen, **erste Versuche**: Olimex ESP32-POE-ISO-EA über WLAN, USB-Netzteil |
+| [`esphome/common/station-olimex-poe.yaml`](esphome/common/station-olimex-poe.yaml) | Koppel-Stationen, später: gleiche Platine über LAN/PoE |
+| [`esphome/common/station-esp32c6-wifi.yaml`](esphome/common/station-esp32c6-wifi.yaml) | Hof-Stationen: ESP32-C6 mit Platinenantenne über WLAN |
 | [`esphome/secrets.yaml.example`](esphome/secrets.yaml.example) | Vorlage für die Schlüssel |
 | [`www/pferde/phase1-bereiche.png`](www/pferde/phase1-bereiche.png) | Lageplan für die Bildkarte |
 
@@ -61,14 +63,24 @@ python3 tools/ha_config.py
 2. Den Ordner `esphome/` in das ESPHome-Add-on (`/config/esphome/`) kopieren.
 3. Jede Station einmal per USB flashen, danach geht es über das Netz (OTA).
 4. In HA unter *Einstellungen → Geräte & Dienste → ESPHome* übernehmen. Der Bereich wird
-   über `area:` vorgeschlagen. **Prüfen**, ob jede Station im richtigen Bereich liegt:
+   über `area:` vorgeschlagen. **Prüfen**, ob jede Station im richtigen Bereich liegt.
+5. Den Sensor **„WLAN-Signal“** jeder Station ansehen: besser als −75 dBm. Die
+   Koppel-Stationen senden WLAN über ihre Richtantenne, die vom AP weg zeigt.
+
+**Netzwerk für die ersten Versuche:** kein LAN-Kabel. Strom über ein USB-Netzteil
+an einer 230-V-Steckdose, WLAN über Powerline-WLAN-Access-Points nahe der Station
+(AP-West, AP-Halle, AP-Hof-Nord, AP-Garage, siehe
+[Stationen](../docs/recherche/06-stationen/README.md#netzwerk-für-die-ersten-versuche-powerline-wlan-statt-lan-kabel)).
+Später auf LAN/PoE umsteigen: in [`tools/ha_config.py`](../tools/ha_config.py)
+`NETZ = "lan"` setzen und neu erzeugen, die Hardware bleibt gleich.
+
 
 | Station | HA-Bereich | Montageort | Antenne | Hardware |
 |---|---|---|---|---|
-| pferde-n1 | Koppeln Nord | Gebäude West | Yagi | Olimex ESP32-POE-ISO-EA, LAN/PoE |
-| pferde-n2 | Koppeln Nord | Reithalle Nordwand (Mitte) | Yagi | Olimex ESP32-POE-ISO-EA, LAN/PoE |
-| pferde-of | Koppeln Ost | Reithalle Ostwand (oben) | Yagi | Olimex ESP32-POE-ISO-EA, LAN/PoE |
-| pferde-on | Koppeln Ost | Reithalle Ostwand (unten) | Panel | Olimex ESP32-POE-ISO-EA, LAN/PoE |
+| pferde-n1 | Koppeln Nord | Gebäude West | Yagi | Olimex ESP32-POE-ISO-EA, WLAN, USB-Netzteil |
+| pferde-n2 | Koppeln Nord | Reithalle Nordwand (Mitte) | Yagi | Olimex ESP32-POE-ISO-EA, WLAN, USB-Netzteil |
+| pferde-of | Koppeln Ost | Reithalle Ostwand (oben) | Yagi | Olimex ESP32-POE-ISO-EA, WLAN, USB-Netzteil |
+| pferde-on | Koppeln Ost | Reithalle Ostwand (unten) | Panel | Olimex ESP32-POE-ISO-EA, WLAN, USB-Netzteil |
 | pferde-ho | Heubereich östlich der Halle | Futterstation F2 in K11 | Platine | ESP32-C6, WLAN, USB-Netzteil |
 | pferde-hn | Heubereich Nord | Futterstation F5 am Hof-Nord | Platine | ESP32-C6, WLAN, USB-Netzteil |
 | pferde-gs | Garage Süd | im Liegebereich Garage | Platine | ESP32-C6, WLAN, USB-Netzteil |

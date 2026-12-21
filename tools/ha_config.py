@@ -42,11 +42,18 @@ PFERDE_CSV = HA / "pferde.csv"
 
 # Station -> HA-Bereich (= Standort), in den der Proxy in HA gelegt werden muss
 STATION_AREA = p1.STATION_AREA
-# Antennentyp -> gemeinsame ESPHome-Hardware-Konfiguration
-#   Richtantennen (Koppeln): Olimex ESP32-POE-ISO-EA, LAN/PoE, Antennenanschluss
-#   Platinenantenne (Hof):   ESP32-C6-Board über WLAN, Netzteil an der Steckdose
-STATION_HW = {"yagi": "station-olimex-poe.yaml", "panel": "station-olimex-poe.yaml",
-              "rund": "station-olimex-poe.yaml", "intern": "station-esp32c6-wifi.yaml"}
+# Netzanbindung der Koppel-Stationen:
+#   "wlan": erste Versuche, kein LAN-Kabel; WLAN zu einem Powerline-WLAN-AP in
+#           der Nähe (phase1.POWERLINE_APS), Strom über USB-Netzteil an 230 V
+#   "lan":  Dauerbetrieb über LAN-Kabel/PoE oder Powerline-Adapter mit LAN-Buchse
+# Die Hardware (Olimex ESP32-POE-ISO-EA) ist in beiden Fällen dieselbe.
+NETZ = "wlan"
+# (Antennentyp, Netz) -> gemeinsame ESPHome-Hardware-Konfiguration
+#   Richtantennen (Koppeln): Olimex ESP32-POE-ISO-EA mit Antennenanschluss
+#   Platinenantenne (Hof):   ESP32-C6-Board, immer WLAN, Netzteil an der Steckdose
+_RICHT = {"wlan": "station-olimex-wifi.yaml", "lan": "station-olimex-poe.yaml"}
+STATION_HW = {"yagi": _RICHT[NETZ], "panel": _RICHT[NETZ], "rund": _RICHT[NETZ],
+              "intern": "station-esp32c6-wifi.yaml"}
 # Zustand, wenn kein Proxy den Tag hört (Ausritt, Ostende von A oder Tag defekt)
 NICHT_GEHOERT = "nicht gehört"
 # So lange darf Bermuda "unbekannt" melden, bevor wir "nicht gehört" anzeigen.

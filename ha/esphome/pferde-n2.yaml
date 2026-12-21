@@ -9,4 +9,4 @@ substitutions:
   ort: Reithalle Nordwand (Mitte), Richtung Nordwiese Ost
   antenne: yagi
 packages:
-  station: !include 'common/station-olimex-poe.yaml'
+  station: !include 'common/station-olimex-wifi.yaml'

@@ -64,6 +64,39 @@ class TestPhase1(unittest.TestCase):
         k12 = kp.enclosure_px("K12", kp.load_points())
         self.assertLess(max(x for x, _ in hp.GARAGE_SUED), min(x for x, _ in k12))
 
+    # ---- Powerline-WLAN-APs (erste Versuche ohne LAN-Kabel) -------------
+    def test_jede_station_hat_nahen_ap(self):
+        for n, st in p.STATIONS.items():
+            ap, dist, _ = p.ap_link(n)
+            self.assertLessEqual(dist, p.AP_MAX_M[st[2]], f"{n} -> {ap}")
+
+    def test_wlan_pegel_reicht(self):
+        for n in p.STATIONS:
+            self.assertGreaterEqual(p.wifi_rssi_dbm(n), p.WIFI_MIN_DBM, n)
+
+    def test_richtantenne_zeigt_vom_ap_weg(self):
+        # Die Koppel-Antennen zeigen nach außen, der AP liegt hinter ihnen:
+        # das Funkbudget muss also mit dem Vor-Rück-Verhältnis rechnen.
+        for n in ("N1", "N2", "OF", "ON"):
+            self.assertGreater(p.ap_link(n)[2], p.zp.ANTENNAS[p.STATIONS[n][2]][1] / 2, n)
+
+    def test_winkel_und_pegel_rechnung(self):
+        # AP genau in Hauptrichtung: voller Gewinn; 10 m Freiraum = 60 dB
+        old_st, old_ap = dict(p.STATIONS), dict(p.POWERLINE_APS)
+        try:
+            p.STATIONS.clear(); p.POWERLINE_APS.clear()
+            p.STATIONS["X"] = (100, 100, "yagi", 90, "", "")
+            p.POWERLINE_APS["A"] = (100 + 10 / p.zp.M_PER_PX, 100, "", 0)
+            ap, dist, off = p.ap_link("X")
+            self.assertAlmostEqual(dist, 10, places=6); self.assertAlmostEqual(off, 0, places=6)
+            self.assertAlmostEqual(p.wifi_rssi_dbm("X"), p.AP_TX_DBM + 14 - 60, places=6)
+            p.STATIONS["X"] = (100, 100, "yagi", 270, "", "")   # AP genau hinten
+            self.assertAlmostEqual(p.ap_link("X")[2], 180, places=6)
+            self.assertAlmostEqual(p.wifi_rssi_dbm("X"), p.AP_TX_DBM + 14 - 18 - 60, places=6)
+        finally:
+            p.STATIONS.clear(); p.STATIONS.update(old_st)
+            p.POWERLINE_APS.clear(); p.POWERLINE_APS.update(old_ap)
+
 
 if __name__ == "__main__":
     unittest.main()

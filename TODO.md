@@ -35,6 +35,11 @@ Projekt ist in der **Recherchephase**.
 - [ ] Entscheidung: Stationen im Intervallbetrieb oder Dauerbetrieb
 - [ ] Anzahl Pferde klären (Anzahl Tags)
 - [ ] Praxistest-Hardware bestellen (2 Tags, 1–2 Stationen); Kandidaten: Olimex ESP32-POE-ISO-EA (Yagi-Stationen), ESP32-C6 mit Platinenantenne (Hof-Stationen)
+- [ ] Powerline vorab testen: ein Set an Router-Steckdose und an Gebäude West / Reithalle / Hof-Nord / Garage (gleiches Stromnetz? Zähler?)
+- [ ] Klären: Gibt es am Hof schon WLAN, das Futterstation F5 und den Liegebereich Garage erreicht? (dann AP-Hof-Nord/AP-Garage sparen)
+- [ ] Klären: Ist die Reithallenwand aus Blech? (dann AP-Halle außen unter das Vordach)
+- [ ] Vor Ort: Sensor „WLAN-Signal“ der Koppel-Stationen prüfen (Ziel besser als −75 dBm, Schätzung −48 bis −61 dBm)
+- [ ] Später Dauerbetrieb: auf LAN/PoE umstellen (NETZ = "lan" in tools/ha_config.py), Hardware bleibt
 - [ ] Testen, ob die Shelly-Firmware fremde BLE-Beacons mit RSSI weitergibt (ohne Umflashen)
 - [ ] Stromverbrauch ESP32 (WLAN + BLE-Scan) real messen
 - [ ] Energiebilanz Winter berechnen (Panelgröße, Akkukapazität)

@@ -9,4 +9,4 @@ substitutions:
   ort: Reithalle Ostwand (oben), Richtung Wiese A fern
   antenne: yagi
 packages:
-  station: !include 'common/station-olimex-poe.yaml'
+  station: !include 'common/station-olimex-wifi.yaml'

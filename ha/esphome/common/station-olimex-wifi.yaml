@@ -1,0 +1,73 @@
+# Gemeinsame ESPHome-Konfiguration der Koppel-Stationen (N1, N2, OF, ON) für die
+# ERSTEN VERSUCHE: WLAN statt LAN-Kabel, Strom über USB-Netzteil an 230 V.
+# Hardware: Olimex ESP32-POE-ISO-EA (Anschluss u.FL für Yagi/Panel), dieselbe
+# Platine wie in station-olimex-poe.yaml. Später auf LAN/PoE umsteigen = nur
+# das Paket in tools/ha_config.py (NETZ) umstellen, keine neue Hardware.
+#
+# Verbindung: WLAN zu einem Powerline-WLAN-Access-Point in einer Steckdose in
+# der Nähe (Plan: tools/phase1.py POWERLINE_APS). Achtung: BLE und WLAN teilen
+# sich EIN Funkmodul und EINE Antenne. Die Richtantenne zeigt vom AP weg, der
+# AP muss deshalb nah sein (höchstens ca. 20 m). Den Pegel zeigt der Sensor
+# "WLAN-Signal": besser als -75 dBm anstreben.
+# STATUS: Entwurf, noch nicht auf echter Hardware getestet.
+
+esphome:
+  name: ${name}
+  friendly_name: ${friendly_name}
+  # Bermuda nimmt den HA-Bereich des nächsten Proxys als Standort des Tags:
+  # daher MUSS jeder Proxy im richtigen Bereich liegen.
+  area: ${bereich}
+  comment: "${ort} (Antenne: ${antenne})"
+
+esp32:
+  board: esp32-poe-iso
+  framework:
+    # esp-idf braucht weniger Speicher als Arduino und läuft mit dem
+    # Bluetooth-Proxy stabiler (Empfehlung ESPHome/Bermuda).
+    type: esp-idf
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  # Stromsparen aus: sonst verpasst der Scanner Werbepakete
+  power_save_mode: none
+
+logger:
+  level: INFO
+
+api:
+  encryption:
+    key: !secret pferde_api_key
+
+# OTA-Updates verwenden automatisch den API-Schlüssel (kein eigenes Passwort nötig)
+ota:
+  - platform: esphome
+
+esp32_ble_tracker:
+  scan_parameters:
+    # Passiv reicht: die Tags senden ihre Werbepakete von selbst.
+    active: false
+    # interval/window bewusst NICHT gesetzt: Mit WLAN setzt ESPHome window =
+    # interval, BLE hört dann immer, wenn WLAN gerade nicht sendet
+    # (Koexistenz). Feste Werte wie 320/30 ms würden nur ca. 9 % der Zeit hören.
+
+bluetooth_proxy:
+  # Keine aktiven Verbindungen nötig, nur Weiterleiten der Werbepakete
+  active: false
+
+sensor:
+  - platform: uptime
+    name: Laufzeit
+  - platform: internal_temperature
+    name: Temperatur intern
+  # WLAN-Pegel am AP: über die Richtantenne gemessen, daher wichtig zu beobachten
+  - platform: wifi_signal
+    name: WLAN-Signal
+    update_interval: 60s
+
+text_sensor:
+  - platform: version
+    name: ESPHome Version
+  - platform: wifi_info
+    ip_address:
+      name: IP-Adresse

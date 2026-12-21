@@ -44,8 +44,9 @@ BLE Gateway V4** (nRF52, kein IP-Schutz, ca. 79 £ (≈ 91 €) netto).
   Elektrofachkraft. Einfacher ist der Outdoor-Zwischenstecker an einer
   vorhandenen Außensteckdose.
 - **Ethernet statt WLAN** (Olimex mit PoE) entlastet das Funkmodul. ESPHome
-  empfiehlt das für Bluetooth-Proxys ausdrücklich. Eine LAN-Leitung führt man
-  ohnehin oft an der Gebäudewand entlang.
+  empfiehlt das für Bluetooth-Proxys ausdrücklich. Für die ersten Versuche ist
+  LAN-Kabel aber zu aufwendig: dann WLAN über Powerline-WLAN-APs nahe der
+  Station ([Stationen](README.md#netzwerk-für-die-ersten-versuche-powerline-wlan-statt-lan-kabel)).
 - **Kondenswasser:** Ein Netzteil in einer dicht geschlossenen Dose kann zu
   Kondensat führen. Besser ist eine Dose mit Druckausgleichselement.
 
@@ -53,8 +54,10 @@ BLE Gateway V4** (nRF52, kein IP-Schutz, ca. 79 £ (≈ 91 €) netto).
 - HO, HN, GS (Hof, Futterstationen/Liegebereich Garage): ESP32-C6 mit Platinenantenne und
   USB-Netzteil (ESPHome-Konfiguration in [ha/](../../../ha/README.md)) oder ein Shelly
   mit eingebauter Antenne.
-- N1, N2, OF, ON (Yagi/Panel): Olimex ESP32-POE-ISO-EA mit PoE in einer
-  IP65-Dose. Alternativ ein ESP32-S3 mit u.FL ([Kosten](../08-kosten/README.md)).
+- N1, N2, OF, ON (Yagi/Panel): Olimex ESP32-POE-ISO-EA [49] in einer
+  IP65-Dose. Erste Versuche: USB-Netzteil [50] und WLAN über einen
+  Powerline-WLAN-AP [45][46]; später LAN/PoE ohne neue Hardware. Alternativ ein
+  ESP32-S3 mit u.FL ([Kosten](../08-kosten/README.md)).
 
 ## 2. Solarbetrieb (mit Panel und Akku)
 

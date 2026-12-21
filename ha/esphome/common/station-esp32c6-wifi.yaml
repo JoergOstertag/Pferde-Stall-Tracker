@@ -1,7 +1,7 @@
 # Gemeinsame ESPHome-Konfiguration der Hof-Stationen (HO, HN, GS).
 # Hardware: ESP32-C6-Board mit Antenne auf der Platine (z. B. ESP32-C6-DevKitC-1)
 # in einem kleinen Gehäuse, Versorgung über USB-Netzteil an der Gebäudewand bzw.
-# am Futterautomaten. Kurze Reichweite (ca. 50 m) ist hier gewollt: die
+# am Futterautomaten, WLAN über einen Powerline-WLAN-AP in der Nähe. Kurze Reichweite (ca. 50 m) ist hier gewollt: die
 # Hof-Standorte liegen nur wenige 10 m auseinander.
 # STATUS: Entwurf, noch nicht auf echter Hardware getestet.
 
@@ -39,10 +39,9 @@ esp32_ble_tracker:
   scan_parameters:
     # Passiv reicht: die Tags senden ihre Werbepakete von selbst.
     active: false
-    # WLAN und BLE teilen sich ein Funkmodul: nur einen Teil der Zeit scannen
-    # (ESPHome-Standard für Bluetooth-Proxys über WLAN)
-    interval: 320ms
-    window: 30ms
+    # interval/window bewusst NICHT gesetzt: Mit WLAN setzt ESPHome window =
+    # interval, BLE hört dann immer, wenn WLAN gerade nicht sendet
+    # (Koexistenz). Feste Werte wie 320/30 ms würden nur ca. 9 % der Zeit hören.
 
 bluetooth_proxy:
   active: false

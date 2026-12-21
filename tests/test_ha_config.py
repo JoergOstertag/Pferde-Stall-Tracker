@@ -25,10 +25,11 @@ def dist_m(a, b):
 
 
 class _Loader(yaml.SafeLoader):
-    """Lädt erzeugtes YAML inkl. ESPHome-Tag !include."""
+    """Lädt erzeugtes YAML inkl. ESPHome-Tags !include und !secret."""
 
 
 _Loader.add_constructor("!include", lambda l, n: ("include", l.construct_scalar(n)))
+_Loader.add_constructor("!secret", lambda l, n: ("secret", l.construct_scalar(n)))
 
 
 class TestGeometrie(unittest.TestCase):
@@ -119,6 +120,23 @@ class TestAusgabe(unittest.TestCase):
             self.assertEqual(esp["packages"]["station"],
                              ("include", "common/" + hc.STATION_HW[p1.STATIONS[st][2]]))
             self.assertTrue((hc.HA / "esphome/common" / hc.STATION_HW[p1.STATIONS[st][2]]).exists())
+
+    def test_netz_erste_versuche_ohne_kabel(self):
+        # Erste Versuche: alle Stationen über WLAN (Powerline-WLAN-APs)
+        self.assertEqual(hc.NETZ, "wlan")
+        for st, s in p1.STATIONS.items():
+            pkg = (hc.HA / "esphome/common" / hc.STATION_HW[s[2]]).read_text(encoding="utf-8")
+            self.assertIn("\nwifi:", pkg, st)
+            self.assertNotIn("\nethernet:", pkg, st)
+
+    def test_wlan_scan_vorgabe_nicht_ueberschrieben(self):
+        # Mit WLAN setzt ESPHome window = interval (Koexistenz). Ein festes
+        # kleines window (früher 30 ms) würde nur ca. 9 % der Zeit hören.
+        for f in ("station-olimex-wifi.yaml", "station-esp32c6-wifi.yaml"):
+            cfg = yaml.load((hc.HA / "esphome/common" / f).read_text(encoding="utf-8"), Loader=_Loader)
+            sp = cfg["esp32_ble_tracker"]["scan_parameters"]
+            self.assertNotIn("window", sp, f); self.assertNotIn("interval", sp, f)
+            self.assertFalse(sp["active"])
 
 
 if __name__ == "__main__":
