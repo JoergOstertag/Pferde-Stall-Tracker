@@ -20,6 +20,9 @@
 | Minew MBM01 Ultra-Long-Range (nRF52833/840, Coded PHY, IP67) | ca. 25 US$ (≈ 22 €) (2 Stück für 51 US$ (≈ 44 €)) | Hersteller nennt bis 600 m Reichweite und bis 10 Jahre Laufzeit; für häufigen Verlust eher zu teuer | [2][3] |
 | Blue Charm BC04P (Coded PHY, Bewegungssensor, CR2477) | ca. 38 US$ (≈ 33 €) (3er-Pack 114,99 US$ (≈ 100 €)) | Hersteller nennt 4 Jahre Laufzeit; für häufigen Verlust eher zu teuer | [4] |
 | Rodsum AC-BLE-T110G (nRF52840, Coded PHY) | 56 £ (≈ 64 €) | nur für Firmenkunden | [5] |
+| Holyiot nRF52810-Tag bei AliExpress | 3,52–7,42 US$ (≈ 3,00–6,40 €) | Endkunden, Einzelstück möglich; Batterietyp prüfen | [51][52] |
+| Feasycom FSC-BP108B (IP67, Batterie wechselbar) | 8,50 US$ (≈ 7,30 €) (AliExpress) | Endkunden; Amazon.de ohne Preis | [54][55] |
+| Blue Charm BC04P bei Amazon.de | ca. 59–63 € je Stück | Lieferung aus DE, kein Zoll | [56] |
 | **Stationen** | | | |
 | ESP32-C3 SuperMini | 2,50–5 € | sehr billig, kleine Antenne → besser eine Variante mit externer Antenne | [6] |
 | ESP32-S3 PowerFeather (Solar-/Akku-Management) | 30 US$ (≈ 26 €) (+ kleines Solarpanel 22 US$ (≈ 19 €)) | für den Intervallbetrieb | [7] |
@@ -100,6 +103,9 @@ mit einem AP: zusammen ca. 150–200 €.
 ### Quellen zu den Preisen
 
 Spalte „Preis“: wie bei der Recherche am 2026-12-20 gefunden, ohne Versand und Zoll.
+Quellen 51–58 (AliExpress, Amazon): am 2026-12-21 aus Suchergebnissen übernommen,
+die Shopseiten selbst ließen sich von hier nicht öffnen. Preise dort schwanken
+stark (Aktionen, Neukundenrabatt) und gelten oft ohne Batterie: vor dem Kauf prüfen.
 „–“ = auf der Seite kein Preis gefunden. Euro-Werte in Klammern umgerechnet mit
 1 US$ ≈ 0,87 €, 1 £ ≈ 1,15 €, 1 AU$ ≈ 0,57 € (*Schätzung*, nicht tagesaktuell; `tools/preise_euro.py`). Die Nummern [n] verweisen aus den
 Tabellen oben, aus der [Tag-Marktübersicht](../03-tags/README.md) und aus den
@@ -138,6 +144,15 @@ der angegebenen Menge nach Deutschland. In Klammern steht die Herkunft des Händ
 | 5 | Rodsum AC-BLE-T110G (nRF52840, Coded PHY) | 56 £ (≈ 64 €) | 104 € (UK) | je Stück, nur Firmenkunden | BeaconZone (UK) | [beaconzone.co.uk](https://www.beaconzone.co.uk/AC-BLE-T110G) |
 | 23 | Minew E7 (IP67) | – | – |  | Galaxus (DE/CH) | [galaxus.de](https://www.galaxus.de/en/s1/product/minew-technologies-e7-no-sensor-location-beacon-ibeacon-and-eddystone-home-automation-22566524) |
 | 24 | Lansitec B005 (2 × CR2477, IP68) | – | – |  | iot-shop.de | [iot-shop.de](https://iot-shop.de/en/shop/la-100-02395-lansitec-100-02395-b005-bluetooth-beacon-7148) |
+| **Tags bei AliExpress und Amazon** |  |  |  |  |  |  |
+| 51 | Holyiot NRF52810 Beacon Tag (iBeacon/Eddystone) | 3,52 US$ (≈ 3,00 €) | 23 € (CN) | je Stück, Aktionspreis (sonst 9,52 US$ (≈ 8,20 €)); Batterie und Schutzart laut Angebot prüfen | AliExpress (Holyiot) | [de.aliexpress.com](https://de.aliexpress.com/item/1005006640569689.html) |
+| 52 | Holyiot NRF52810 Beacon Tag mit Beschleunigungssensor | 7,42 US$ (≈ 6,40 €) | 27 € (CN) | je Stück, Holyiot Official Store; Batterie prüfen | AliExpress (Holyiot) | [aliexpress.us](https://www.aliexpress.us/item/3256804044678438.html) |
+| 53 | NRF52810 Beacon wasserdicht, Long Range, mit Batterie | – | – | Preis nicht lesbar; mit/ohne CR2477 wählbar laut Angebot | AliExpress | [aliexpress.us](https://www.aliexpress.us/item/3256806775136069.html) |
+| 54 | Feasycom FSC-BP108B (DA14531, IP67, Batterie wechselbar, bis 6 Jahre laut Hersteller) | 8,50 US$ (≈ 7,30 €) | 28 € (CN) | je Stück, FEASYCOM Official Store, über 1000 verkauft | AliExpress (Feasycom) | [aliexpress.com](https://www.aliexpress.com/item/1005008726520666.html) |
+| 55 | Feasycom FSC-BP108B | – | – | Preis auf amazon.de nicht gefunden (Amazon Australien 42,25 AU$ (≈ 24 €)) | Amazon.de | [amazon.de](https://www.amazon.de/dp/B0DXV4S68Z) |
+| 56 | Blue Charm BC04P-MultiBeacon (Coded PHY, CR2477, IP67) | 58,93–63,07 € | 64–68 € (DE) | je Stück, Angebote verschiedener Verkäufer | Amazon.de | [amazon.de](https://www.amazon.de/dp/B0BMY36FQ1) |
+| 57 | Blue Charm BC05-MultiBeacon (CR2477, IP67, Bewegungssensor) | – | – | Preis nicht gefunden | Amazon.de | [amazon.de](https://www.amazon.de/dp/B0CLN34NHK) |
+| 58 | Minew E9 Dear Beacon (IP67, 1000-mAh-Knopfzelle) | – | – | Preis nicht gefunden (chin. Händler ca. 12 US$ (≈ 10 €)) | Amazon.de | [amazon.de](https://www.amazon.de/dp/B08L81MNKY) |
 | **Eigenbau-Tag** |  |  |  |  |  |  |
 | 15 | Nordic nRF52840 BLE-Modul (MDBT50Q-1MV2) | 8,95 US$ (≈ 7,70 €) | 43 € (US) | je Stück | SparkFun (USA) | [sparkfun.com](https://www.sparkfun.com/products/21605) |
 | **Stationen** |  |  |  |  |  |  |
