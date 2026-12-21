@@ -65,6 +65,43 @@ lässt sich nur auf wenige Zentimeter lesen.
 | Blue Charm BC04P (Coded PHY, Bewegungssensor) | CR2477 | 4 Jahre | IP67 | 114,99 US$ (≈ 100 €) / 3 Stück | Newegg, Amazon [4] |
 | RuuviTag Pro | CR2477T | 12–24 Monate (sendet jede Sekunde) | IP67 | 49,90 € | ruuvi.com, Galaxus [25] |
 
+### Wiederaufladbare wasserdichte Tags
+
+> Recherche 2026-12-21, Herstellerangaben, nicht getestet.
+
+Es gibt sie, aber nur wenige. Meist sind es Armbänder oder Ausweiskarten für
+Personen, die per USB-Clip oder Magnet geladen werden:
+
+| Tag | Schutz | Akku / Laufzeit (Hersteller) | Preis ca. | Quelle |
+|---|---|---|---|---|
+| BeaconZone W59 (Armband) | IP67 | Akku, bis 16 Monate je nach Einstellung, bis 100 m | – (nur Firmenkunden) | [beaconzone.co.uk](https://www.beaconzone.co.uk/W59Beacon) |
+| Minew MWC01 (Badge, Kreditkartenformat) | IP67 | 270–320 mAh, magnetisches Laden | – | [minew.com](https://de.minew.com/product/mwc01-bluetooth-rechargeable-badge/) |
+| Minew B8 (Armband) | IP67 (laut Händler) | Akku | – | über Händler |
+| Minew B10 (Armband) | nur IP66 | 100 mAh Li-Ion | – | [beaconzone.co.uk](https://www.beaconzone.co.uk/B10) |
+| MOKOSmart LoRaWAN-/BLE-GPS-Tracker (Badge) | IP67 | Akku; GPS-Tracker, kein reiner Beacon | 65 US$ (≈ 57 €) | [ozrobotics.com](https://ozrobotics.com/shop/gps-tracker-lorawan-ble-rechargeable/) |
+
+Übersicht wiederaufladbarer Beacons: [BeaconZone-Blog](https://www.beaconzone.co.uk/blog/?p=7997).
+
+**Laufzeit mit Akku** (geschätzt mit [`tools/tag_laufzeit.py`](../../../tools/tag_laufzeit.py),
+1M-PHY, 8 µA Ruhestrom wegen Lade- und Schutzschaltung, 70 % nutzbar,
+wegen Selbstentladung höchstens 2 Jahre angesetzt):
+
+| Akku | Sendeintervall 1 s | Sendeintervall 10 s |
+|---|---|---|
+| 100 mAh | ca. 4 Monate | ca. 10 Monate |
+| 270–320 mAh | ca. 11–13 Monate | ca. 2 Jahre (begrenzt durch Selbstentladung) |
+| zum Vergleich: CR2477 (1000 mAh, nicht ladbar) | | bis 10 Jahre |
+
+**Bewertung für Pferde:**
+- **Nachteil:** Zum Laden muss der Tag vom Halfter ab. Bei mehreren Pferden
+  heißt das regelmäßiges Einsammeln. Lithium-Akkus dürfen unter 0 °C nicht geladen
+  werden, im Winter also nur drinnen. Akkus altern auch, wenn man sie nicht benutzt.
+- **Vorteil:** Kein Batteriewechsel, und Ladestand sowie Laden sind einfach.
+- **Empfehlung:** Für Phase 1 bleibt ein **CR2477-Tag mit 10 s Sendeintervall**
+  besser: mehrere Jahre ohne Eingriff, und der Batteriewechsel kostet ca. 1–2 €.
+  Ein Akku-Tag lohnt sich nur, wenn man ihn ohnehin regelmäßig abnimmt,
+  z. B. Halfter nur beim Weidegang.
+
 **Einordnung für das Projekt:**
 - **Für einen ersten Test:** 2–3 MOKOSmart M2 (ca. 15 US$ (≈ 13 €), CR2477, IP67, Bewegungssensor)
   und ein paar billige AblueTech/Holyiot-CR2477-Tags aus China (unter 5 US$ (≈ 4,30 €)) bestellen
