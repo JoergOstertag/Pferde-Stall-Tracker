@@ -1,8 +1,18 @@
-"""Phase 1 (erster Versuch): nur grobe Bereiche – "wohin muss ich laufen?".
+"""Phase 1 (erster Versuch): nur grobe Standorte – "wohin muss ich laufen?".
 
-Bereiche aus den Koppeln K1–K12 (tools/koppeln.py) zusammengefasst, Stationen
-nur an Gebäuden. Berechnet die Abdeckung je Bereich mit dem Antennenmodell aus
-tools/zonenplan.py (Richtung + Reichweite, Schätzung) und zeichnet den Plan.
+Vorgabe des Nutzers (2026-12-21): Für den Anfang interessiert, ob das Pferd an
+einem dieser 5 Standorte ist:
+
+- Garage Süd (Hauptgebäude Süd)    = Unterstände im Südteil des Bewegungsstalls
+- Heubereich Nord                  = Hof-Nord (westlich der Reithalle)
+- Heubereich östlich der Halle     = Koppel K11
+- Koppeln Nord                     = K1–K4
+- Koppeln Ost                      = K6–K10
+(K5 und K12 haben keinen eigenen Standort.)
+
+Stationen nur dort, wo Strom ist: an Gebäuden und an den Futterautomaten
+(tools/hofplan.py). Berechnet die Abdeckung je Standort mit dem Antennenmodell
+aus tools/zonenplan.py (Richtung + Reichweite, Schätzung) und zeichnet den Plan.
 """
 import sys
 from pathlib import Path
@@ -13,35 +23,68 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import koppeln as kp      # noqa: E402
 import zonenplan as zp    # noqa: E402
 import funkbudget as fb   # noqa: E402
+import hofplan as hp      # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 DST = ROOT / "docs/recherche/img/phase1-bereiche.png"
 
-# Grobe Bereiche = Gruppen von Koppeln
-AREAS = {
-    # 3 Nordkoppeln (bestätigt) plus die kleine Ecke K4 am Waldknick
-    "Nord": kp.NORD_KOPPELN + ["K4"],
-    "Ost nah": ["K5", "K9", "K10"],
-    "Ost fern": ["K6", "K7", "K8"],
-    "Stall": ["K11", "K12"],
+# Flächen, die keine Koppel aus koppeln.py sind (Anzeige-Pixel)
+EXTRA_POLYGONS = {
+    "Hof-Nord": zp.ZONES["Hof-Nord"][0],
+    "Garage Süd": hp.GARAGE_SUED,
 }
-# Beschriftungsposition je Bereich (Anzeige-Pixel), damit nichts überlappt
-AREA_LABELS = {"Nord": (870, 450), "Ost nah": (1240, 1190), "Ost fern": (1800, 760), "Stall": (990, 1245)}
-AREA_COLORS = {"Nord": (52, 120, 246), "Ost nah": (245, 158, 11), "Ost fern": (168, 85, 247), "Stall": (120, 120, 120)}
 
-# Nur Gebäudestationen: Name -> (x, y, Antennentyp, Mittelrichtung in Grad, Ort)
-STATIONS = {
-    "N1": (650, 975, "yagi", 355, "Gebäude West, Richtung Nordwiese West"),
-    "N2": (910, 935, "yagi", 5, "Halle Nordwand, Richtung Nordwiese Ost"),
-    "OF": (985, 980, "yagi", 85, "Halle Ostwand, Richtung Wiese A fern"),
-    "ON": (1045, 1070, "panel", 100, "Stall Ostwand, Wiese A nah"),
-    "ST": (900, 1080, "rund", 0, "Stall innen"),
+# Standorte = Gruppen von Flächen (Koppelname aus koppeln.py oder EXTRA_POLYGONS)
+AREAS = {
+    "Koppeln Nord": kp.NORD_KOPPELN + ["K4"],
+    "Koppeln Ost": ["K6", "K7", "K8", "K9", "K10"],
+    "Heubereich östlich der Halle": ["K11"],
+    "Heubereich Nord": ["Hof-Nord"],
+    "Garage Süd": ["Garage Süd"],
 }
+# Kurzname für den Plan und Beschriftungsposition (Anzeige-Pixel)
+AREA_SHORT = {"Koppeln Nord": "Koppeln Nord", "Koppeln Ost": "Koppeln Ost",
+              "Heubereich östlich der Halle": "Heu Ost", "Heubereich Nord": "Heu Nord",
+              "Garage Süd": "Garage Süd"}
+AREA_LABELS = {"Koppeln Nord": (870, 450), "Koppeln Ost": (1750, 760),
+               "Heubereich östlich der Halle": (1060, 1135), "Heubereich Nord": (640, 1060),
+               "Garage Süd": (730, 1215)}
+AREA_COLORS = {"Koppeln Nord": (52, 120, 246), "Koppeln Ost": (168, 85, 247),
+               "Heubereich östlich der Halle": (245, 158, 11), "Heubereich Nord": (236, 72, 153),
+               "Garage Süd": (34, 197, 94)}
+
+# Stationen (nur mit Strom, Vorgabe Nutzer: alles an oder in Gebäuden bzw. an
+# Futterautomaten, nichts frei im Feld):
+# Name -> (x, y, Antennentyp, Mittelrichtung in Grad, Ort, Standort)
+# Antennen: Koppeln (bis ca. 275 m bzw. 440 m) brauchen Yagi/Panel; an den
+# Hof-Standorten (wenige 10 m) genügt die Platinenantenne ("intern", ca. 50 m),
+# die kleine Reichweite trennt die nahen Standorte sogar besser.
+_f = hp.FEEDERS
+STATIONS = {
+    "N1": (650, 975, "yagi", 355, "Gebäude West, Richtung Nordwiese West", "Koppeln Nord"),
+    "N2": (910, 935, "yagi", 5, "Reithalle Nordwand, Richtung Nordwiese Ost", "Koppeln Nord"),
+    "OF": (985, 980, "yagi", 85, "Reithalle Ostwand, Richtung Wiese A fern", "Koppeln Ost"),
+    "ON": (987, 1003, "panel", 125, "Reithalle Ostwand unten, Richtung Wiese A nah", "Koppeln Ost"),
+    "HO": (round(_f["F4"][0]), round(_f["F4"][1]), "intern", 0,
+           "Futterautomat F4 in K11", "Heubereich östlich der Halle"),
+    "HN": (round(_f["F1"][0]), round(_f["F1"][1]), "intern", 0,
+           "Futterautomat F1 nördlich vom Bewegungsstall", "Heubereich Nord"),
+    "GS": (785, 1140, "intern", 0, "Unterstand Bewegungsstall Süd", "Garage Süd"),
+}
+# Station -> Standort (Grundlage für Bermuda: HA-Bereich des Proxys)
+STATION_AREA = {n: s[5] for n, s in STATIONS.items()}
 TAG_TX_DBM = 4
 
 
+def area_polygons(area, pts=None):
+    """Alle Polygone (Anzeige-Pixel) eines Standorts."""
+    pts = pts or kp.load_points()
+    return [EXTRA_POLYGONS[e] if e in EXTRA_POLYGONS else kp.enclosure_px(e, pts)
+            for e in AREAS[area]]
+
+
 def beam(name):
-    x, y, typ, centre, _ = STATIONS[name]
+    x, y, typ, centre, _, _ = STATIONS[name]
     gain, width = zp.ANTENNAS[typ]
     return x, y, centre, width, fb.max_distance_m(TAG_TX_DBM, -2, gain, "1M")
 
@@ -62,10 +105,9 @@ def heard_by(pt):
 def area_coverage(step=15):
     pts = kp.load_points()
     res = {}
-    for area, encl in AREAS.items():
+    for area in AREAS:
         total = hit = 0
-        for e in encl:
-            poly = kp.enclosure_px(e, pts)
+        for poly in area_polygons(area, pts):
             xs = [p[0] for p in poly]; ys = [p[1] for p in poly]
             for x in range(int(min(xs)), int(max(xs)) + 1, step):
                 for y in range(int(min(ys)), int(max(ys)) + 1, step):
@@ -77,7 +119,7 @@ def area_coverage(step=15):
 
 
 def guess_area(heard):
-    """Einfache Phase-1-Logik: aus den hörenden Stationen den Bereich ableiten.
+    """Einfache Phase-1-Logik: aus den hörenden Stationen den Standort ableiten.
 
     heard: Liste/Set der Stationen, die den Tag in der letzten Zeit gehört haben
     (in der Praxis: die mit der stärksten geglätteten Signalstärke zuerst).
@@ -85,39 +127,46 @@ def guess_area(heard):
     heard = list(heard)
     if not heard:
         return "unbekannt (kein Signal: Ausritt, Ostende von A oder Tag verloren)"
-    best = heard[0]
-    return {"N1": "Nord", "N2": "Nord", "OF": "Ost fern", "ON": "Ost nah", "ST": "Stall"}[best]
+    return STATION_AREA[heard[0]]
 
 
 def main():
     pts = kp.load_points()
     im = Image.open(kp.SRC).convert("RGBA"); k = im.size[0] / 2444
     ov = Image.new("RGBA", im.size, (0, 0, 0, 0)); d = ImageDraw.Draw(ov)
-    f, fs = ImageFont.truetype(kp.FONT, 46), ImageFont.truetype(kp.FONT, 28)
-    for area, encl in AREAS.items():
+    f, fs = ImageFont.truetype(kp.FONT, 34), ImageFont.truetype(kp.FONT, 26)
+    fx = ImageFont.truetype(kp.FONT, 20)
+    for area in AREAS:
         col = AREA_COLORS[area]
-        for e in encl:
-            d.polygon([(x*k, y*k) for x, y in kp.enclosure_px(e, pts)], fill=col+(90,), outline=col+(255,), width=3)
+        for poly in area_polygons(area, pts):
+            d.polygon([(x*k, y*k) for x, y in poly], fill=col+(110,), outline=col+(255,), width=4)
     for n in STATIONS:
         x, y, centre, width, reach = beam(n)
         r = reach / zp.M_PER_PX * k; cx, cy = x*k, y*k
         if width >= 360:
-            d.ellipse((cx-r, cy-r, cx+r, cy+r), outline=(0, 90, 220, 200), width=4)
+            # Platinen-/Rundantenne: Reichweite als Kreis
+            d.ellipse((cx-r, cy-r, cx+r, cy+r), outline=(0, 90, 220, 160), width=3)
+            continue
         else:
             d.pieslice((cx-r, cy-r, cx+r, cy+r), centre-width/2-90, centre+width/2-90, outline=(0, 90, 220, 200), width=4)
-    for area, encl in AREAS.items():
+    # Vermutete Futterautomaten (Strom vorhanden)
+    for n, (x, y) in hp.FEEDERS.items():
+        d.rectangle((x*k-9, y*k-9, x*k+9, y*k+9), fill=(255, 140, 0, 255), outline=(0, 0, 0, 255), width=2)
+        d.text((x*k-8, y*k+12), n, font=fx, fill=(150, 70, 0, 255), stroke_width=3, stroke_fill=(255, 255, 255, 255))
+    for area in AREAS:
         cx, cy = AREA_LABELS[area][0]*k, AREA_LABELS[area][1]*k
-        d.text((cx, cy), area, font=f, fill=(0, 0, 0, 255), anchor="mm", stroke_width=5, stroke_fill=(255, 255, 255, 255))
-    for n, (x, y, typ, _, _) in STATIONS.items():
+        d.text((cx, cy), AREA_SHORT[area], font=f, fill=(0, 0, 0, 255), anchor="mm", stroke_width=5, stroke_fill=(255, 255, 255, 255))
+    for n, (x, y, typ, _, _, _) in STATIONS.items():
         d.ellipse((x*k-16, y*k-16, x*k+16, y*k+16), fill=(0, 90, 220, 255), outline=(255, 255, 255, 255), width=4)
         d.text((x*k+20, y*k-36), f"{n} ({typ})", font=fs, fill=(0, 60, 180, 255), stroke_width=3, stroke_fill=(255, 255, 255, 255))
-    d.rectangle((1150, 20, 2420, 160), fill=(255, 255, 255, 225))
-    d.text((1170, 35), "PHASE 1 (Entwurf): 4 Bereiche, nur Stationen an Gebäuden", font=fs, fill=(180, 0, 0, 255))
-    d.text((1170, 85), "Ziel: wissen, in welchen Bereich man laufen muss", font=fs, fill=(0, 0, 0, 255))
+    d.rectangle((1150, 20, 2420, 205), fill=(255, 255, 255, 225))
+    d.text((1170, 35), "PHASE 1 (Entwurf): 5 Standorte, Stationen nur mit Strom", font=fs, fill=(180, 0, 0, 255))
+    d.text((1170, 80), "blau = Station (Gebäude/Futterautomat), orange = Futterautomat (vermutet)", font=fs, fill=(0, 0, 0, 255))
+    d.text((1170, 125), "K5 und K12 ohne eigenen Standort; Garage Süd geschätzt", font=fs, fill=(0, 0, 0, 255))
     Image.alpha_composite(im, ov).convert("RGB").save(DST)
 
 
 if __name__ == "__main__":
     main()
     for a, v in area_coverage().items():
-        print(f"{a:9} {v*100:4.0f} %")
+        print(f"{a:30} {v*100:4.0f} %")

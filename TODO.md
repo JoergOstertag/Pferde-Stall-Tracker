@@ -3,8 +3,10 @@
 Projekt ist in der **Recherchephase**.
 
 ## Phase 1 (erster Versuch)
-- [ ] 5 Gebäudestationen (N1, N2, OF, ON, ST) aufbauen und mit 1–2 Tags testen
-- [ ] Prüfen, ob die Bereiche Nord / Ost nah / Ost fern / Stall zuverlässig erkannt werden
+- [ ] 7 Stationen (N1, N2, OF, ON an Gebäuden; HO, HN, GS an Futterautomaten/Unterstand) aufbauen und mit 1–2 Tags testen
+- [ ] Prüfen, ob die 5 Standorte zuverlässig erkannt werden, besonders K11 (HO) gegenüber Koppeln Ost (OF/ON)
+- [ ] Bestätigen: Sind F1–F6 aus dem Plan die Futterautomaten? Umriss „Garage Süd“ prüfen
+- [ ] OSM-Daten (Futterautomaten) direkt laden, sobald openstreetmap.org aus der Umgebung erreichbar ist
 - [ ] Nur falls nötig: Feldstation P1 am Koppelzaun ergänzen
 
 ## Später
@@ -30,7 +32,7 @@ Projekt ist in der **Recherchephase**.
 - [ ] WLAN-Abdeckung an der Koppel prüfen
 - [ ] Entscheidung: Stationen im Intervallbetrieb oder Dauerbetrieb
 - [ ] Anzahl Pferde klären (Anzahl Tags)
-- [ ] Praxistest-Hardware bestellen (2 Tags, 1–2 Stationen); Kandidaten: Olimex ESP32-POE-ISO-EA (Yagi-Stationen), Shelly Outdoor Plug S Gen3 (Stall), SN1 Solar Node (Feld)
+- [ ] Praxistest-Hardware bestellen (2 Tags, 1–2 Stationen); Kandidaten: Olimex ESP32-POE-ISO-EA (Yagi-Stationen), ESP32-C6 mit Platinenantenne (Hof-Stationen)
 - [ ] Testen, ob die Shelly-Firmware fremde BLE-Beacons mit RSSI weitergibt (ohne Umflashen)
 - [ ] Stromverbrauch ESP32 (WLAN + BLE-Scan) real messen
 - [ ] Energiebilanz Winter berechnen (Panelgröße, Akkukapazität)

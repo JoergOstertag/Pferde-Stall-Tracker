@@ -5,7 +5,7 @@
 substitutions:
   name: pferde-n1
   friendly_name: Pferde N1
-  bereich: Nord
+  bereich: Koppeln Nord
   ort: Gebäude West, Richtung Nordwiese West
   antenne: yagi
 packages:

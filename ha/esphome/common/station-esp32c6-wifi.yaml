@@ -1,0 +1,62 @@
+# Gemeinsame ESPHome-Konfiguration der Hof-Stationen (HO, HN, GS).
+# Hardware: ESP32-C6-Board mit Antenne auf der Platine (z. B. ESP32-C6-DevKitC-1)
+# in einem kleinen Gehäuse, Versorgung über USB-Netzteil an der Gebäudewand bzw.
+# am Futterautomaten. Kurze Reichweite (ca. 50 m) ist hier gewollt: die
+# Hof-Standorte liegen nur wenige 10 m auseinander.
+# STATUS: Entwurf, noch nicht auf echter Hardware getestet.
+
+esphome:
+  name: ${name}
+  friendly_name: ${friendly_name}
+  # Bermuda nimmt den HA-Bereich des nächsten Proxys als Standort des Tags
+  area: ${bereich}
+  comment: "${ort} (Antenne: ${antenne})"
+
+esp32:
+  board: esp32-c6-devkitc-1
+  framework:
+    # esp-idf ist für den ESP32-C6 nötig und für den Bluetooth-Proxy empfohlen
+    type: esp-idf
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  # Stromsparen aus: sonst verpasst der Scanner Werbepakete
+  power_save_mode: none
+
+logger:
+  level: INFO
+
+api:
+  encryption:
+    key: !secret pferde_api_key
+
+# OTA-Updates verwenden automatisch den API-Schlüssel
+ota:
+  - platform: esphome
+
+esp32_ble_tracker:
+  scan_parameters:
+    # Passiv reicht: die Tags senden ihre Werbepakete von selbst.
+    active: false
+    # WLAN und BLE teilen sich ein Funkmodul: nur einen Teil der Zeit scannen
+    # (ESPHome-Standard für Bluetooth-Proxys über WLAN)
+    interval: 320ms
+    window: 30ms
+
+bluetooth_proxy:
+  active: false
+
+sensor:
+  - platform: uptime
+    name: Laufzeit
+  - platform: wifi_signal
+    name: WLAN-Signal
+    update_interval: 60s
+
+text_sensor:
+  - platform: version
+    name: ESPHome Version
+  - platform: wifi_info
+    ip_address:
+      name: IP-Adresse

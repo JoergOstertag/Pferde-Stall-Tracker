@@ -6,7 +6,8 @@
 > Startwerte und müssen beim Ablauf-Test vor Ort eingestellt werden.
 
 Ziel aus [Phase 1](../docs/recherche/01-anforderungen/README.md): Für jedes Pferd
-sehen, **in welchem Bereich** (Nord, Ost nah, Ost fern, Stall) es steht. Die
+sehen, **an welchem Standort** es steht: Garage Süd, Heubereich Nord, Heubereich
+östlich der Halle, Koppeln Nord oder Koppeln Ost. Die
 Anzeige erfolgt in einer Liste, auf dem Lageplan und auf einer Karte.
 
 ## Ablauf
@@ -28,8 +29,8 @@ Tag am Pferd  ──BLE──▶  5 ESPHome-Stationen (Bluetooth-Proxy, LAN/PoE)
 ```
 
 Bermuda bestimmt für jeden Tag den **nächstgelegenen Proxy** und meldet dessen
-HA-Bereich. Die Stationen liegen deshalb in den HA-Bereichen „Nord“, „Ost nah“,
-„Ost fern“ und „Stall“. N1 und N2 liegen beide in „Nord“. Das entspricht der
+HA-Bereich. Jede Station liegt deshalb im HA-Bereich ihres Standorts. N1 und N2
+liegen beide in „Koppeln Nord“, OF und ON in „Koppeln Ost“. Das entspricht der
 Logik in [`tools/phase1.py`](../tools/phase1.py).
 
 ## Dateien
@@ -62,15 +63,18 @@ python3 tools/ha_config.py
 4. In HA unter *Einstellungen → Geräte & Dienste → ESPHome* übernehmen. Der Bereich wird
    über `area:` vorgeschlagen. **Prüfen**, ob jede Station im richtigen Bereich liegt:
 
-| Station | HA-Bereich | Montageort | Antenne |
-|---|---|---|---|
-| pferde-n1 | Nord | Gebäude West | Yagi |
-| pferde-n2 | Nord | Halle Nordwand | Yagi |
-| pferde-of | Ost fern | Halle Ostwand | Yagi |
-| pferde-on | Ost nah | Stall Ostwand | Panel |
-| pferde-st | Stall | Stall innen | Rundstrahler |
+| Station | HA-Bereich | Montageort | Antenne | Hardware |
+|---|---|---|---|---|
+| pferde-n1 | Koppeln Nord | Gebäude West | Yagi | Olimex ESP32-POE-ISO-EA, LAN/PoE |
+| pferde-n2 | Koppeln Nord | Reithalle Nordwand | Yagi | Olimex ESP32-POE-ISO-EA, LAN/PoE |
+| pferde-of | Koppeln Ost | Reithalle Ostwand | Yagi | Olimex ESP32-POE-ISO-EA, LAN/PoE |
+| pferde-on | Koppeln Ost | Reithalle Ostwand unten | Panel | Olimex ESP32-POE-ISO-EA, LAN/PoE |
+| pferde-ho | Heubereich östlich der Halle | Futterautomat F4 an K11 | Platine | ESP32-C6, WLAN, USB-Netzteil |
+| pferde-hn | Heubereich Nord | Futterautomat F1 | Platine | ESP32-C6, WLAN, USB-Netzteil |
+| pferde-gs | Garage Süd | Unterstand Bewegungsstall Süd | Platine | ESP32-C6, WLAN, USB-Netzteil |
 
-Die HA-Bereiche „Nord“, „Ost nah“, „Ost fern“ und „Stall“ vorher anlegen
+Die HA-Bereiche „Koppeln Nord“, „Koppeln Ost“, „Heubereich Nord“,
+„Heubereich östlich der Halle“ und „Garage Süd“ vorher anlegen
 (*Einstellungen → Bereiche*). Die Namen müssen genau so geschrieben sein.
 
 ### 2. Bermuda installieren
@@ -92,15 +96,16 @@ Die HA-Bereiche „Nord“, „Ost nah“, „Ost fern“ und „Stall“ vorher
 | Dämpfung (Attenuation) | 2,5–3 | im Freien eher niedrig (Freifeld = 2) |
 
 **RSSI-Offset je Station** (*Kalibrierung 2: Scanner-RSSI-Offsets*): Eine Yagi-Antenne
-verstärkt um ca. 14 dBi, ein Rundstrahler nur um ca. 5 dBi. Ohne Ausgleich wirkt ein
-Tag vor einer Yagi-Station näher, als er ist. Startwerte (Schätzung, Differenz
-zum Rundstrahler):
+verstärkt um ca. 14 dBi, die Platinenantenne eines ESP32-C6 liegt bei ca. −2 dBi. Ohne Ausgleich wirkt ein
+Tag vor einer Yagi-Station näher, als er ist. Besonders wichtig für K11: Ein Pferd dort
+steht direkt vor den Richtantennen von OF/ON. Startwerte (Schätzung, Differenz zur
+Platinenantenne):
 
 | Station | Antenne | Offset-Startwert |
 |---|---|---|
-| pferde-n1, pferde-n2, pferde-of | Yagi 14 dBi | −9 dB |
-| pferde-on | Panel 9 dBi | −4 dB |
-| pferde-st | Rundstrahler 5 dBi | 0 dB |
+| pferde-n1, pferde-n2, pferde-of | Yagi 14 dBi | −16 dB |
+| pferde-on | Panel 9 dBi | −11 dB |
+| pferde-ho, pferde-hn, pferde-gs | Platine ca. −2 dBi | 0 dB |
 
 ### 3. Tags in Bermuda aufnehmen
 
@@ -108,7 +113,7 @@ zum Rundstrahler):
    über UUID/Major/Minor, bei anderen Tags über die feste MAC-Adresse.
    Tags mit wechselnder (zufälliger) MAC-Adresse lassen sich so nicht verfolgen.
 2. Das Bermuda-Gerät des Tags umbenennen, z. B. „Tag Pferd 1“. Dann heißt der Sensor
-   `sensor.tag_pferd_1_area`.
+   `sensor.tag_pferd_1_area`. Der Sensor des Pferdes heißt dann `sensor.pferd_1_standort`.
 3. Pferd in [`pferde.csv`](pferde.csv) eintragen (`id` nur mit a–z, 0–9 und `_`):
 
 ```csv
@@ -147,7 +152,7 @@ lovelace:
 
 ## Was man sieht
 
-- **Liste „Bereich je Pferd“:** Nord / Ost nah / Ost fern / Stall oder **„nicht gehört“**.
+- **Liste „Standort je Pferd“:** einer der 5 Standorte oder **„nicht gehört“**.
   „nicht gehört“ erscheint, wenn Bermuda 10 Minuten lang keinen der vier Bereiche
   meldet (Ausritt, Ostende von Wiese A oder Tag defekt). Das Attribut `zuletzt`
   nennt dann den letzten bekannten Bereich, `zuletzt_gesehen` den Zeitpunkt.

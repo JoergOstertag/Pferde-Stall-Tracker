@@ -52,22 +52,22 @@ lässt sich nur auf wenige Zentimeter lesen.
 
 | Tag | Batterie | Laufzeit (Hersteller) | Schutz | Preis ca. | Bezugsquelle |
 |---|---|---|---|---|---|
-| AblueTech nRF52 Silikon-Beacon | CR2477/CR2450 | – | IP67 | 4,69 US$ (ab 5 Stück) | bestsuppliers.com (China) [16] |
-| Holyiot nRF52810 wasserdicht (mit Beschleunigungssensor) | je nach Modell | je nach Modell | wasserdicht | 4–9 US$ | Alibaba (China) [1][14] |
+| AblueTech nRF52 Silikon-Beacon | CR2477/CR2450 | – | IP67 | 4,69 US$ (≈ 4,00 €) (ab 5 Stück) | bestsuppliers.com (China) [16] |
+| Holyiot nRF52810 wasserdicht (mit Beschleunigungssensor) | je nach Modell | je nach Modell | wasserdicht | 4–9 US$ (≈ 3,40–7,80 €) | Alibaba (China) [1][14] |
 | ⚠️ Holyiot 21011 | CR2032 | nur ca. 180 Tage | IP67 | ca. 15–20 € | div. Händler – **zu kurze Laufzeit** [17] |
-| MOKOSmart M2 Asset Beacon (nRF52811, Beschleunigungs- und Hallsensor) | CR2477 | > 3 Jahre | IP67 | ca. 15 US$ | ozrobotics.com (Versand aus China) [18] |
-| MOKOSmart H2A | CR2477 (1100 mAh) | bis 5 Jahre | nur IP65 | ca. 14 US$ | ozrobotics.com [19] |
-| KKM K5 | CR2477 | 4 Jahre | IP67 | 23,32 £ | BeaconZone (nur Firmenkunden) [20] |
-| Wellcore W908 | CR2477 | – | wasserdicht | 25,18 £ | BeaconZone (nur Firmenkunden) [21] |
+| MOKOSmart M2 Asset Beacon (nRF52811, Beschleunigungs- und Hallsensor) | CR2477 | > 3 Jahre | IP67 | ca. 15 US$ (≈ 13 €) | ozrobotics.com (Versand aus China) [18] |
+| MOKOSmart H2A | CR2477 (1100 mAh) | bis 5 Jahre | nur IP65 | ca. 14 US$ (≈ 12 €) | ozrobotics.com [19] |
+| KKM K5 | CR2477 | 4 Jahre | IP67 | 23,32 £ (≈ 27 €) | BeaconZone (nur Firmenkunden) [20] |
+| Wellcore W908 | CR2477 | – | wasserdicht | 25,18 £ (≈ 29 €) | BeaconZone (nur Firmenkunden) [21] |
 | Confidex Viking Slim (BLE 5.1, NFC) | CR2477 (1000 mAh) | – | IP67 | 25,90 € | shopnfc.com (EU, ca. 3 Wochen Lieferzeit) [22] |
 | Minew E7 | – | – | IP67 | – | Galaxus (DE/CH) [23] |
 | Lansitec B005 | 2 × CR2477 (2000 mAh) | 5 Jahre (bei 0 dBm, 0,5 s) | IP68 | – | iot-shop.de [24] |
-| Blue Charm BC04P (Coded PHY, Bewegungssensor) | CR2477 | 4 Jahre | IP67 | 114,99 US$ / 3 Stück | Newegg, Amazon [4] |
+| Blue Charm BC04P (Coded PHY, Bewegungssensor) | CR2477 | 4 Jahre | IP67 | 114,99 US$ (≈ 100 €) / 3 Stück | Newegg, Amazon [4] |
 | RuuviTag Pro | CR2477T | 12–24 Monate (sendet jede Sekunde) | IP67 | 49,90 € | ruuvi.com, Galaxus [25] |
 
 **Einordnung für das Projekt:**
-- **Für einen ersten Test:** 2–3 MOKOSmart M2 (ca. 15 US$, CR2477, IP67, Bewegungssensor)
-  und ein paar billige AblueTech/Holyiot-CR2477-Tags aus China (unter 5 US$) bestellen
+- **Für einen ersten Test:** 2–3 MOKOSmart M2 (ca. 15 US$ (≈ 13 €), CR2477, IP67, Bewegungssensor)
+  und ein paar billige AblueTech/Holyiot-CR2477-Tags aus China (unter 5 US$ (≈ 4,30 €)) bestellen
   und an Pferd und Halfter vergleichen.
 - **Aus der EU, schnell lieferbar:** Confidex Viking Slim (25,90 €).
 - **Lansitec B005** hat mit 2 × CR2477 die größte Batterie, aber keinen Preis und ist eher groß.

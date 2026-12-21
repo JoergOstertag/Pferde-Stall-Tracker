@@ -3,7 +3,8 @@
 > ⚠️ **STATUS: RECHERCHE** – nichts gekauft oder getestet. Preise wie am
 > 2026-12-21 bei der Websuche gefunden, ohne Versand. Sie stammen teils aus
 > Suchergebnissen und Berichten, nicht aus einer Live-Abfrage der Shops. Vor dem
-> Kauf auf der Bestellseite prüfen. Die Nummern [n] verweisen auf die
+> Kauf auf der Bestellseite prüfen. Euro-Werte in Klammern sind grob umgerechnet
+> (1 US$ ≈ 0,87 €, 1 £ ≈ 1,15 €, 1 AU$ ≈ 0,57 €, Schätzung). Die Nummern [n] verweisen auf die
 > [Preisquellen](../08-kosten/README.md#quellen-zu-den-preisen).
 
 Gesucht sind Geräte, die man **ohne Basteln** als BLE-Empfangsstation aufhängen kann:
@@ -12,8 +13,8 @@ ESP32 (oder vergleichbar) mit Gehäuse für draußen und eigener Stromversorgung
 **Wichtigste Einschränkung:** Fast alle Fertiggeräte haben nur eine **eingebaute
 Leiterplattenantenne**. Die Stationen N1, N2, OF und ON aus [Phase 1](README.md#phase-1-nur-gebäude)
 brauchen aber eine **externe Yagi- oder Panel-Antenne** für die großen Entfernungen.
-Fertiggeräte passen daher vor allem für **ST (Stall innen)** und für kurze
-Entfernungen (Hof, Paddock K5, Stall K11/K12). Die einzige Fertiglösung mit
+Fertiggeräte passen daher für die **Hof-Stationen HO, HN und GS** (Futterautomaten,
+Unterstand) und andere kurze Entfernungen. Die einzige Fertiglösung mit
 Antennenanschluss in dieser Liste ist das Olimex ESP32-POE-ISO-**EA**.
 
 ## 1. Netzbetrieb 230 V
@@ -27,7 +28,7 @@ Antennenanschluss in dieser Liste ist das Olimex ESP32-POE-ISO-**EA**.
 
 Nicht geeignet: **Shelly Plus Uni** (nur 8–24 V AC / 9–28 V DC, kein Gehäuse),
 **Minew MG6** (laut Hersteller nur für innen, ca. 101 € netto), **April Brother
-BLE Gateway V4** (nRF52, kein IP-Schutz, ca. 79 £ netto).
+BLE Gateway V4** (nRF52, kein IP-Schutz, ca. 79 £ (≈ 91 €) netto).
 
 **Hinweise:**
 - **Shelly ohne Umflashen:** Die Shelly-Firmware kann BLE-Pakete weiterleiten
@@ -49,8 +50,9 @@ BLE Gateway V4** (nRF52, kein IP-Schutz, ca. 79 £ netto).
   Kondensat führen. Besser ist eine Dose mit Druckausgleichselement.
 
 **Empfehlung Phase 1:**
-- ST (Stall innen): Shelly Outdoor Plug S Gen3 oder Shelly 1 Gen3, im Stall
-  reicht die eingebaute Antenne.
+- HO, HN, GS (Hof, Futterautomaten/Unterstand): ESP32-C6 mit Platinenantenne und
+  USB-Netzteil (ESPHome-Konfiguration in [ha/](../../../ha/README.md)) oder ein Shelly
+  mit eingebauter Antenne.
 - N1, N2, OF, ON (Yagi/Panel): Olimex ESP32-POE-ISO-EA mit PoE in einer
   IP65-Dose. Alternativ ein ESP32-S3 mit u.FL ([Kosten](../08-kosten/README.md)).
 
@@ -58,11 +60,11 @@ BLE Gateway V4** (nRF52, kein IP-Schutz, ca. 79 £ netto).
 
 | Gerät | Chip / Firmware | Gehäuse | Panel / Akku | Antenne | Preis ca. | Bestellen |
 |---|---|---|---|---|---|---|
-| **SN1 Solar Node** (Granz Scientific) | ESP32-C3, **ESPHome vorinstalliert** | **IP67** | kleines Panel im Deckel, 1–2 × 18650 (Akkus **nicht** dabei, nur Button-Top) | intern | **49,99 US$** (Tindie) [38] | über Tindie, siehe [Bericht mit Link](https://www.cnx-software.com/2026/04/07/sn1-solar-node-an-esp32-c3-based-board-with-ip67-enclosure-solar-charging-esphome-firmware/) |
-| **Heltec Solar Kit für Dev-Boards** | für Heltec V3/V4 (ESP32-S3 + LoRa), T114, Wireless Tracker; Board **nicht** dabei | wasserdicht (Händler nennt IP67) | **5-W-Panel**, Halter für 1–4 × 18650 (ohne Akkus) | Anschlüsse für LoRa + 2,4 GHz | 42,94–45,20 US$ beim Hersteller [40], 108,90 € in der EU (868 MHz) [39] | [heltec.org](https://heltec.org/product-category/solar), [openelab.io](https://openelab.io/de/products/heltec-waterproof-solar-kit-outdoor-meshtastic-meshcore-2-4g-lora) |
-| LILYGO T-Solar Kit | für LILYGO-Boards (z. B. T-Beam) | **nur spritzwassergeschützt** | Panel + Laderegler, ohne Akku | – | 25,34 US$ beim Hersteller (ausverkauft) [41], 61,55 € in der EU [42] | [lilygo.cc](https://lilygo.cc/products/t-solar-kit), [openelab.io](https://openelab.io/products/lilygo-t-solar-kit-charging-expansion-board) |
-| RAK WisMesh Unify Enclosure (Solar-Variante) | nur Gehäuse, ESP32 selbst einbauen | **IP65** | Solarpanel im Gehäuse, Akku/Laderegler selbst | Varianten mit eingebauten Antennen | 29–52 US$ je nach Variante [43] | [store.rakwireless.com](https://store.rakwireless.com/products/wismesh-unify-enclosure) |
-| DFRobot Outdoor Solar Power Kit | nur Stromversorgung, kein ESP32 | wasserdichtes Gehäuse | **10-W-Panel**, 18650-Halter, 5-V- und 12-V-Ausgang | – | 74,65 AU$ [44] | [core-electronics.com.au](https://core-electronics.com.au/catalog/product/view/sku/KIT0210) |
+| **SN1 Solar Node** (Granz Scientific) | ESP32-C3, **ESPHome vorinstalliert** | **IP67** | kleines Panel im Deckel, 1–2 × 18650 (Akkus **nicht** dabei, nur Button-Top) | intern | **49,99 US$ (≈ 43 €)** (Tindie) [38] | über Tindie, siehe [Bericht mit Link](https://www.cnx-software.com/2026/04/07/sn1-solar-node-an-esp32-c3-based-board-with-ip67-enclosure-solar-charging-esphome-firmware/) |
+| **Heltec Solar Kit für Dev-Boards** | für Heltec V3/V4 (ESP32-S3 + LoRa), T114, Wireless Tracker; Board **nicht** dabei | wasserdicht (Händler nennt IP67) | **5-W-Panel**, Halter für 1–4 × 18650 (ohne Akkus) | Anschlüsse für LoRa + 2,4 GHz | 42,94–45,20 US$ (≈ 37–39 €) beim Hersteller [40], 108,90 € in der EU (868 MHz) [39] | [heltec.org](https://heltec.org/product-category/solar), [openelab.io](https://openelab.io/de/products/heltec-waterproof-solar-kit-outdoor-meshtastic-meshcore-2-4g-lora) |
+| LILYGO T-Solar Kit | für LILYGO-Boards (z. B. T-Beam) | **nur spritzwassergeschützt** | Panel + Laderegler, ohne Akku | – | 25,34 US$ (≈ 22 €) beim Hersteller (ausverkauft) [41], 61,55 € in der EU [42] | [lilygo.cc](https://lilygo.cc/products/t-solar-kit), [openelab.io](https://openelab.io/products/lilygo-t-solar-kit-charging-expansion-board) |
+| RAK WisMesh Unify Enclosure (Solar-Variante) | nur Gehäuse, ESP32 selbst einbauen | **IP65** | Solarpanel im Gehäuse, Akku/Laderegler selbst | Varianten mit eingebauten Antennen | 29–52 US$ (≈ 25–45 €) je nach Variante [43] | [store.rakwireless.com](https://store.rakwireless.com/products/wismesh-unify-enclosure) |
+| DFRobot Outdoor Solar Power Kit | nur Stromversorgung, kein ESP32 | wasserdichtes Gehäuse | **10-W-Panel**, 18650-Halter, 5-V- und 12-V-Ausgang | – | 74,65 AU$ (≈ 43 €) [44] | [core-electronics.com.au](https://core-electronics.com.au/catalog/product/view/sku/KIT0210) |
 
 **Hinweise:**
 - **Panelgröße im Winter:** Das Panel im Deckel des SN1 ist klein. Es reicht

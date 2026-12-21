@@ -72,6 +72,8 @@ ANTENNAS = {
     "yagi": (14, 35),
     "panel": (9, 65),
     "rund": (5, 360),
+    # Antenne auf der Platine (z. B. ESP32-C6-Board), konservativ angesetzt
+    "intern": (-2, 360),
 }
 TAG_TX_DBM = 4      # Sendeleistung Tag (Annahme, siehe Recherche Abschnitt 3.4)
 TAG_PHY = "1M"
