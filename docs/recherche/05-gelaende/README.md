@@ -70,11 +70,11 @@ dann `python3 tools/zonenplan.py` aus dem Repo-Hauptverzeichnis).
 
 | Fläche | Größe ca. (aus Luftbild) | Bemerkung |
 |---|---|---|
-| Nordwiese gesamt (Feldweg bis Waldrand) | 200 m × 250 m | **in 3 Nordkoppeln geteilt (K1–K3, vom Nutzer bestätigt)**, Längsstreifen in Nord-Süd-Richtung |
+| Nordwiese gesamt (Feldweg bis Waldrand) | 200 m × 250 m | **in 3 Längsstreifen K1–K3 geteilt (vom Nutzer bestätigt)**, Nord-Süd-Richtung; zusammen mit K4 die Nordkoppeln |
 | Nordkoppel K1 (West, am Feldweg) | ca. 2,1 ha | bis Zaun 1–3 |
 | Nordkoppel K2 (Mitte) | ca. 1,3 ha | zwischen Zaun 1–3 und 2–4 |
 | Nordkoppel K3 (Ost, am Waldrand) | ca. 1,1 ha | Wald im Osten dämpft Funk |
-| Ecke K4 (östlich Zaun 5–6, am Waldknick) | ca. 0,16 ha | vom Nutzer bestätigt, keine Nordkoppel |
+| Ecke K4 (östlich Zaun 5–6, am Waldknick) | ca. 0,16 ha | vom Nutzer bestätigt, **gehört zu den Nordkoppeln** |
 | Wiese A (östlich, bis zur A 94) | ca. 395 m × 90–160 m | größte Fläche, offen |
 | Hof-Nord (westlich der Halle, nördlich des Stallgebäudes) | klein | nördlich der Halle ist nur der Weg, danach die Nordkoppeln |
 | Stall (ab Westkante Stallgebäude nach Osten, inkl. Halle) | – | Strom und WLAN vorhanden |
@@ -104,7 +104,7 @@ Unterkoppeln trennen ([`zaunpunkte.csv`](zaunpunkte.csv)).
 
 > ⚠️ **INTERPRETATION:** Die Punkte sind gemessen. **Wie sie zu Zäunen verbunden
 > sind und welche Koppeln K1–K12 sich daraus ergeben, ist meine Deutung**.
-> **Bestätigt** (Nutzer, 2026-12-21): K1, K2, K3 (die 3 Nordkoppeln) und K4
+> **Bestätigt** (Nutzer, 2026-12-21): die Nordkoppeln K1, K2, K3 und K4
 > (mit OSM-Außengrenzen und dem Luftbild abgeglichen). Bitte bestätigen oder korrigieren.
 > Gezeichnet mit [`tools/koppeln.py`](../../../tools/koppeln.py).
 
@@ -156,9 +156,9 @@ Unterkoppeln trennen ([`zaunpunkte.csv`](zaunpunkte.csv)).
 | K12 | 0.31 ha |
 
 **Beobachtungen und offene Fragen:**
-- ✅ **Bestätigt:** Die Nordwiese ist in **3 Nordkoppeln** geteilt, die drei
-  Längsstreifen K1 (West), K2 (Mitte) und K3 (Ost), getrennt durch die Zäune 1–3 und 2–4.
-  Dazu kommt die kleine Ecke K4 am Waldknick (Zaun 5–6), ebenfalls bestätigt.
+- ✅ **Bestätigt:** Es gibt **4 Nordkoppeln**: die drei Längsstreifen der
+  Nordwiese K1 (West), K2 (Mitte) und K3 (Ost), getrennt durch die Zäune 1–3 und 2–4,
+  und die kleine Ecke K4 am Waldknick (Zaun 5–6).
   Die alten Namen C/B (mit Nord/Süd-Teilung) passen damit nicht mehr.
 - Das eingezäunte Rechteck aus dem Luftbild direkt östlich vom Hof ist **K5**
   (Punkte 10–7–8–9/22–23). Es passt gut zur Beobachtung in [Geodaten](geodaten.md).

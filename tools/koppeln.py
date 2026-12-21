@@ -52,14 +52,14 @@ FENCES = [
     (19, 18), (18, 17), (17, 16), (16, 15), (15, 14),  # Hof-Süd und Südzaun
 ]
 
-# Vom Nutzer bestätigt (2026-12-21): Die Nordwiese ist in 3 Koppeln geteilt,
-# und zwar in die drei Längsstreifen K1 (West, am Feldweg), K2 (Mitte) und
-# K3 (Ost, am Wald), getrennt durch die Zäune 1–3 und 2–4.
-NORD_KOPPELN = ["K1", "K2", "K3"]
-# K4 = kleine Ecke östlich von Zaun 5–6 am Waldknick (nördlich der Halle).
-# Vom Nutzer ebenfalls bestätigt, zählt aber nicht zu den 3 Nordkoppeln.
+# Vom Nutzer bestätigt (2026-12-21): Zu den Nordkoppeln gehören die drei
+# Längsstreifen der Nordwiese K1 (West, am Feldweg), K2 (Mitte) und K3 (Ost,
+# am Wald), getrennt durch die Zäune 1–3 und 2–4, sowie K4, die kleine Ecke
+# östlich von Zaun 5–6 am Waldknick (nördlich der Halle).
+NORD_STREIFEN = ["K1", "K2", "K3"]          # die 3 Längsstreifen, West → Ost
+NORD_KOPPELN = NORD_STREIFEN + ["K4"]       # alle Nordkoppeln
 # Bestätigte Koppeln (alle anderen sind weiterhin Interpretation)
-CONFIRMED = set(NORD_KOPPELN) | {"K4"}
+CONFIRMED = set(NORD_KOPPELN)
 
 # Außengrenzen aus der OSM-Karte (Anzeige-Pixel) und Eckpunkte (int = Punktnummer)
 ENCLOSURES = {
@@ -121,7 +121,7 @@ def main():
     d.rectangle((1150, 20, 2420, 200), fill=(255, 255, 255, 225))
     d.text((1170, 35), "RECHERCHE – Zaun-Eckpunkte (Nutzer) und vermutete Koppeln K1–K12", font=fs, fill=(180, 0, 0, 255))
     d.text((1170, 80), "rote Punkte = gemessene Eckpunkte, braune Linien = vermutete Zäune", font=fs, fill=(0, 0, 0, 255))
-    d.text((1170, 125), "bestätigt: K1–K3 (3 Nordkoppeln) und K4; mit ? = bitte bestätigen", font=fs, fill=(0, 0, 0, 255))
+    d.text((1170, 125), "bestätigt: Nordkoppeln K1–K4; mit ? = bitte bestätigen", font=fs, fill=(0, 0, 0, 255))
     Image.alpha_composite(im, ov).convert("RGB").save(DST)
 
 

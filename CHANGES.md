@@ -1,6 +1,7 @@
 # CHANGES
 
 ## 2026-12-21
+- Nordkoppeln sind jetzt K1–K4: K4 gehört laut Nutzer zu den Nordkoppeln (tools/koppeln.py NORD_KOPPELN = 3 Streifen NORD_STREIFEN + K4), Plan und HA-Config neu erzeugt, Doku und Tests angepasst
 - Preisquellen: Spalte „Gesamt ca. inkl. Versand/Zoll“ (Versand je Herkunft, seit 1.7.2026 3 € Zoll je Warenart, 19 % EUSt, Bearbeitungsgebühr), berechnet mit tools/preise_gesamt.py + Tests
 - Futterstationen und Hofgebäude aus OpenStreetMap geladen (tools/osm_hof.py, osm-hof.json); Stationen HO/HN an echten Futterstationen, GS im „Liegebereich Garage“, Wandstationen an der OSM-Reithalle; Versatz des alten Kartenbilds (ca. 9 m) erkannt und korrigiert; Abdeckungsraster für kleine Flächen verfeinert
 - Recherche wiederaufladbare wasserdichte Tags mit Laufzeitschätzung und Bewertung (03-tags)
