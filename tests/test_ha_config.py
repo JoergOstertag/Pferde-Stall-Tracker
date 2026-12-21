@@ -46,12 +46,13 @@ class TestGeometrie(unittest.TestCase):
         self.assertEqual(list(geo), list(p1.AREAS))
         for a, g in geo.items():
             self.assertLess(dist_m((g["lat"], g["lon"]), SITE), 500, a)
-            self.assertGreater(g["radius"], 10, a)
+            self.assertGreaterEqual(g["radius"], 5, a)
 
     def test_lage_plausibel(self):
         g = hc.area_geometry()
-        self.assertGreater(g["Nord"]["lat"], g["Stall"]["lat"])          # Nord liegt nördlich
-        self.assertGreater(g["Ost fern"]["lon"], g["Ost nah"]["lon"])    # fern liegt östlicher
+        self.assertGreater(g["Koppeln Nord"]["lat"], g["Garage Süd"]["lat"])       # Nord liegt nördlich
+        self.assertGreater(g["Heubereich Nord"]["lat"], g["Garage Süd"]["lat"])
+        self.assertGreater(g["Koppeln Ost"]["lon"], g["Heubereich östlich der Halle"]["lon"])
 
     def test_schwerpunkt_in_einer_koppel(self):
         # Marker auf der Karte soll in einer Koppel des Bereichs liegen, nicht daneben
@@ -60,8 +61,11 @@ class TestGeometrie(unittest.TestCase):
 
 
 class TestEingaben(unittest.TestCase):
-    def test_slug(self):
-        self.assertEqual(hc.slug("Pferd Ölmühle 2"), "pferd_oelmuehle_2")
+    def test_slug_wie_home_assistant(self):
+        # Gleiche Ergebnisse wie homeassistant.util.slugify (im Live-Test geprüft)
+        self.assertEqual(hc.slug("Pferde Garage Süd"), "pferde_garage_sud")
+        self.assertEqual(hc.slug("Pferde Heubereich östlich der Halle"), "pferde_heubereich_ostlich_der_halle")
+        self.assertEqual(hc.slug("Straße 1"), "strasse_1")
 
     def test_ungueltige_id(self):
         with tempfile.NamedTemporaryFile("w", suffix=".csv", delete=False, encoding="utf-8") as f:
@@ -112,7 +116,9 @@ class TestAusgabe(unittest.TestCase):
             esp = yaml.load((hc.HA / f"esphome/pferde-{st.lower()}.yaml").read_text(encoding="utf-8"),
                             Loader=_Loader)
             self.assertEqual(esp["substitutions"]["bereich"], hc.STATION_AREA[st])
-            self.assertEqual(esp["packages"]["station"], ("include", "common/station-olimex-poe.yaml"))
+            self.assertEqual(esp["packages"]["station"],
+                             ("include", "common/" + hc.STATION_HW[p1.STATIONS[st][2]]))
+            self.assertTrue((hc.HA / "esphome/common" / hc.STATION_HW[p1.STATIONS[st][2]]).exists())
 
 
 if __name__ == "__main__":

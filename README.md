@@ -16,8 +16,8 @@ Bewegungsstall Brandt, Harrain – Mittelpunkt ca. 48.2220 N / 11.9585 E.
 
 ## Phase 1 (erster Versuch)
 
-Nur wissen, **in welchen Bereich man laufen muss**: 4 Bereiche (Nord, Ost nah, Ost fern, Stall),
-5 Stationen nur an Gebäuden, keine Feldstation. Details: [Phase 1](docs/recherche/01-anforderungen/README.md#phase-1--erster-versuch)
+Nur wissen, **an welchem Standort das Pferd ist**: Garage Süd, Heubereich Nord, Heubereich östlich der Halle,
+Koppeln Nord, Koppeln Ost. 7 Stationen nur an Gebäuden und Futterautomaten, keine Feldstation. Details: [Phase 1](docs/recherche/01-anforderungen/README.md#phase-1--erster-versuch)
 
 ## Aktueller Favorit (Konzept)
 

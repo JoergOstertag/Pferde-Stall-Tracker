@@ -1,0 +1,12 @@
+# AUTOMATISCH ERZEUGT mit tools/ha_config.py – nicht von Hand ändern.
+# Pferde in ha/pferde.csv pflegen, dann neu erzeugen.
+# STATUS: Entwurf für Phase 1, noch nicht mit echter Hardware getestet.
+
+substitutions:
+  name: pferde-ho
+  friendly_name: Pferde HO
+  bereich: Heubereich östlich der Halle
+  ort: Futterautomat F4 in K11
+  antenne: intern
+packages:
+  station: !include 'common/station-esp32c6-wifi.yaml'

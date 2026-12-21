@@ -3,8 +3,9 @@
 Die Daten kommen direkt aus den Planungsskripten, damit Karte, Zonen und
 Stationen nicht von Hand abgeschrieben werden müssen:
 
-- Bereiche (Nord, Ost nah, Ost fern, Stall) und Stationen: tools/phase1.py
-- Koppel-Polygone und Pixel-Koordinaten: tools/koppeln.py
+- Standorte (Koppeln Nord, Koppeln Ost, Heubereich Nord, Heubereich östlich der
+  Halle, Garage Süd) und Stationen: tools/phase1.py
+- Polygone und Pixel-Koordinaten: tools/koppeln.py, tools/hofplan.py
 - Pferde und ihre Bermuda-Sensoren: ha/pferde.csv (vom Nutzer zu pflegen)
 
 Ergebnis (alles unter ha/):
@@ -17,13 +18,14 @@ Ergebnis (alles unter ha/):
 Aufruf aus dem Repo-Hauptverzeichnis:  python3 tools/ha_config.py
 
 Ablauf in Home Assistant: Bermuda (HACS) bildet aus den Funkdaten aller Proxys
-für jeden Tag einen Sensor "Area" = HA-Bereich des nächstgelegenen Proxys. Die
-Proxys liegen in den HA-Bereichen "Nord", "Ost nah", "Ost fern", "Stall". Die
-Template-Sensoren hier übersetzen das in einen Bereich mit Koordinaten.
+für jeden Tag einen Sensor "Area" = HA-Bereich des nächstgelegenen Proxys. Jeder
+Proxy liegt im HA-Bereich seines Standorts (Name wie in phase1.AREAS). Die
+Template-Sensoren hier übersetzen das in einen Standort mit Koordinaten.
 """
 import csv
 import math
 import shutil
+import unicodedata
 import sys
 from pathlib import Path
 
@@ -38,9 +40,13 @@ ROOT = Path(__file__).resolve().parents[1]
 HA = ROOT / "ha"
 PFERDE_CSV = HA / "pferde.csv"
 
-# Station -> HA-Bereich, in den der Proxy in Home Assistant gelegt werden muss.
-# Entspricht der Zuordnung in phase1.guess_area().
-STATION_AREA = {"N1": "Nord", "N2": "Nord", "OF": "Ost fern", "ON": "Ost nah", "ST": "Stall"}
+# Station -> HA-Bereich (= Standort), in den der Proxy in HA gelegt werden muss
+STATION_AREA = p1.STATION_AREA
+# Antennentyp -> gemeinsame ESPHome-Hardware-Konfiguration
+#   Richtantennen (Koppeln): Olimex ESP32-POE-ISO-EA, LAN/PoE, Antennenanschluss
+#   Platinenantenne (Hof):   ESP32-C6-Board über WLAN, Netzteil an der Steckdose
+STATION_HW = {"yagi": "station-olimex-poe.yaml", "panel": "station-olimex-poe.yaml",
+              "rund": "station-olimex-poe.yaml", "intern": "station-esp32c6-wifi.yaml"}
 # Zustand, wenn kein Proxy den Tag hört (Ausritt, Ostende von A oder Tag defekt)
 NICHT_GEHOERT = "nicht gehört"
 # So lange darf Bermuda "unbekannt" melden, bevor wir "nicht gehört" anzeigen.
@@ -81,11 +87,10 @@ def area_geometry():
     """
     pts = kp.load_points()
     out = {}
-    for area, koppeln in p1.AREAS.items():
+    for area in p1.AREAS:
         sx = sy = total = 0.0
         polys = []
-        for k in koppeln:
-            poly = kp.enclosure_px(k, pts)
+        for poly in p1.area_polygons(area, pts):
             (cx, cy), a = polygon_centroid(poly)
             sx += cx * a
             sy += cy * a
@@ -102,11 +107,17 @@ def area_geometry():
 # --------------------------------------------------------------------------
 # Eingaben
 def slug(text):
-    """Einfacher HA-kompatibler Objekt-Name: klein, Umlaute ersetzt, nur a-z0-9_."""
-    t = text.lower()
-    for a, b in (("ä", "ae"), ("ö", "oe"), ("ü", "ue"), ("ß", "ss")):
-        t = t.replace(a, b)
-    return "".join(c if c.isalnum() else "_" for c in t).strip("_")
+    """Objekt-ID wie Home Assistant sie aus einem Namen bildet.
+
+    Nachbau von homeassistant.util.slugify für unsere Namen: Umlaute ohne "e"
+    (ö -> o, ü -> u), ß -> ss, alles andere außer a-z0-9 wird zu einem "_".
+    """
+    t = unicodedata.normalize("NFKD", text.lower().replace("ß", "ss"))
+    t = "".join(c for c in t if not unicodedata.combining(c))
+    out = "".join(c if c.isascii() and c.isalnum() else "_" for c in t)
+    while "__" in out:
+        out = out.replace("__", "_")
+    return out.strip("_")
 
 
 def load_horses(path=PFERDE_CSV):
@@ -156,8 +167,8 @@ def horse_sensor(h, geo):
             "gueltig": "{{ neu in bereiche }}",
         },
         "sensor": [{
-            "name": f"{h['name']} Bereich",
-            "unique_id": f"pferde_tracker_{h['id']}_bereich",
+            "name": f"{h['name']} Standort",
+            "unique_id": f"pferde_tracker_{h['id']}_standort",
             "icon": "mdi:horse-variant",
             "state": f"{{{{ neu if gueltig else '{NICHT_GEHOERT}' }}}}",
             "attributes": {
@@ -192,7 +203,7 @@ def image_size_display():
 
 def build_dashboard(horses, geo):
     """Dashboard mit OSM-Karte, Lageplan (Bild) mit Pferde-Markern und Liste."""
-    sensors = [f"sensor.{slug(h['name'])}_bereich" for h in horses]
+    sensors = [f"sensor.{slug(h['name'])}_standort" for h in horses]
     zones = [f"zone.pferde_{slug(a)}" for a in geo]
     w, hgt = image_size_display()
     elements = []
@@ -219,7 +230,7 @@ def build_dashboard(horses, geo):
             "path": "pferde",
             "icon": "mdi:horse-variant",
             "cards": [
-                {"type": "entities", "title": "Bereich je Pferd", "state_color": True,
+                {"type": "entities", "title": "Standort je Pferd", "state_color": True,
                  "entities": [{"entity": s, "secondary_info": "last-changed"} for s in sensors]},
                 {"type": "picture-elements", "title": "Lageplan (Phase 1)",
                  "image": "/local/pferde/phase1-bereiche.png", "elements": elements},
@@ -235,7 +246,7 @@ def build_dashboard(horses, geo):
 # ESPHome
 def build_esphome(station):
     """ESPHome-Datei je Station: gemeinsames Paket + Name/Bereich als Substitution."""
-    x, y, typ, centre, ort = p1.STATIONS[station]
+    x, y, typ, centre, ort, _ = p1.STATIONS[station]
     return {
         "substitutions": {
             "name": f"pferde-{station.lower()}",
@@ -244,7 +255,7 @@ def build_esphome(station):
             "ort": ort,
             "antenne": typ,
         },
-        "packages": {"station": "!include common/station-olimex-poe.yaml"},
+        "packages": {"station": "!include common/" + STATION_HW[typ]},
     }
 
 
@@ -285,7 +296,7 @@ def main():
     (HA / "www/pferde").mkdir(parents=True, exist_ok=True)
     shutil.copy(p1.DST, HA / "www/pferde/phase1-bereiche.png")
     for a, g in geo.items():
-        print(f"{a:9} {g['lat']:.6f} {g['lon']:.6f}  r={g['radius']} m")
+        print(f"{a:30} {g['lat']:.6f} {g['lon']:.6f}  r={g['radius']} m")
 
 
 if __name__ == "__main__":

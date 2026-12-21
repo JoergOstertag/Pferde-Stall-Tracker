@@ -5,17 +5,44 @@
 ## Phase 1 (nur Gebäude)
 
 Für den ersten Versuch (siehe [Anforderungen → Phase 1](../01-anforderungen/README.md#phase-1--erster-versuch))
-genügen 5 Stationen an Gebäuden, alle mit Netzstrom:
+genügen 7 Stationen. Alle hängen an einem Gebäude oder an einem Futterautomaten,
+dort ist Strom vorhanden (Vorgabe Nutzer: nichts frei im Feld):
 
-| Station | Montageort | Antenne |
+| Station | Montageort | Antenne | Standort |
+|---|---|---|---|
+| N1 | Gebäude West | Yagi Richtung Nordwiese West | Koppeln Nord |
+| N2 | Reithalle Nordwand | Yagi Richtung Nordwiese Ost | Koppeln Nord |
+| OF | Reithalle Ostwand | Yagi Richtung Wiese A fern | Koppeln Ost |
+| ON | Reithalle Ostwand unten | Panel Richtung Wiese A nah (125°) | Koppeln Ost |
+| HO | Futterautomat F4 an K11 | Platinenantenne (ESP32-C6) | Heubereich östlich der Halle |
+| HN | Futterautomat F1 nördlich vom Bewegungsstall | Platinenantenne (ESP32-C6) | Heubereich Nord |
+| GS | Unterstand Bewegungsstall Süd | Platinenantenne (ESP32-C6) | Garage Süd |
+
+**Braucht man Yagi-Antennen?** Abgeschätzt mit [`tools/funkbudget.py`](../../../tools/funkbudget.py)
+(Tag 4 dBm, 1M-PHY, mit Körperdämpfung und Reserve):
+
+| Antenne der Station | Reichweite ca. | reicht für |
 |---|---|---|
-| N1 | Gebäude West | Yagi Richtung Nordwiese West |
-| N2 | Halle Nordwand | Yagi Richtung Nordwiese Ost |
-| OF | Halle Ostwand | Yagi Richtung Wiese A fern |
-| ON | Stall Ostwand | Panel, Wiese A nah |
-| ST | Stall innen | Rundstrahler |
+| Platinenantenne ESP32-C6 (ca. −2 dBi) | 50 m | Hof-Standorte (wenige 10 m) ✓ |
+| Rundstrahler 5 dBi | 110 m | |
+| Panel 9 dBi | 175 m | |
+| Yagi 14 dBi | 310 m | Koppeln Nord (bis ca. 275 m) ✓, Koppeln Ost (bis ca. 440 m) zum größten Teil |
 
-![Phase 1 Bereiche](../img/phase1-bereiche.png)
+Für die **Hof-Standorte** reicht also ein einfacher ESP32-C6 mit Platinenantenne.
+Die kleine Reichweite ist dort sogar ein Vorteil, weil die Standorte nur wenige
+10 m auseinander liegen. Für die **Koppeln** braucht es Richtantennen, also ein
+Board mit Antennenanschluss (z. B. Olimex ESP32-POE-ISO-EA).
+
+**Futterautomaten:** Die kleinen Gebäude F1–F6 stammen aus dem Plan des Nutzers
+([plan-nutzer-hof.png](../img/plan-nutzer-hof.png)). Er wurde über Reithalle und
+Bewegungsstall verortet ([`tools/hofplan.py`](../../../tools/hofplan.py), ca. ±2 m).
+Dass es die Futterautomaten sind, ist eine **Vermutung** und muss bestätigt werden.
+
+**Risiko:** HO und ON/OF liegen nahe beieinander. Ein Pferd in K11 steht vor den
+Richtantennen von OF/ON. Damit Bermuda es dem Heubereich zuordnet, muss der
+RSSI-Offset der Richtantennen stimmen (siehe [ha/README.md](../../../ha/README.md)).
+
+![Phase 1 Standorte](../img/phase1-bereiche.png)
 
 Fertige Geräte mit Gehäuse und Stromversorgung (230 V oder Solar mit Panel und Akku),
 mit Preisen und Bestelllinks: [Fertige ESP32-Stationen](fertiggeraete.md).

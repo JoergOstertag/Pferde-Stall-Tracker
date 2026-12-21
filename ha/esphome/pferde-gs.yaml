@@ -3,10 +3,10 @@
 # STATUS: Entwurf für Phase 1, noch nicht mit echter Hardware getestet.
 
 substitutions:
-  name: pferde-st
-  friendly_name: Pferde ST
-  bereich: Stall
-  ort: Stall innen
-  antenne: rund
+  name: pferde-gs
+  friendly_name: Pferde GS
+  bereich: Garage Süd
+  ort: Unterstand Bewegungsstall Süd
+  antenne: intern
 packages:
-  station: !include 'common/station-olimex-poe.yaml'
+  station: !include 'common/station-esp32c6-wifi.yaml'

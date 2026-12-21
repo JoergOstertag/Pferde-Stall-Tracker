@@ -3,28 +3,34 @@
 # STATUS: Entwurf für Phase 1, noch nicht mit echter Hardware getestet.
 
 zone:
-- name: Pferde Nord
+- name: Pferde Koppeln Nord
   latitude: 48.222988
   longitude: 11.957377
   radius: 121
   passive: true
   icon: mdi:fence
-- name: Pferde Ost nah
-  latitude: 48.221458
-  longitude: 11.959075
-  radius: 72
+- name: Pferde Koppeln Ost
+  latitude: 48.221787
+  longitude: 11.960675
+  radius: 112
   passive: true
   icon: mdi:fence
-- name: Pferde Ost fern
-  latitude: 48.221978
-  longitude: 11.961182
-  radius: 97
+- name: Pferde Heubereich östlich der Halle
+  latitude: 48.221474
+  longitude: 11.958172
+  radius: 12
   passive: true
   icon: mdi:fence
-- name: Pferde Stall
-  latitude: 48.221109
-  longitude: 11.958023
-  radius: 34
+- name: Pferde Heubereich Nord
+  latitude: 48.221667
+  longitude: 11.957088
+  radius: 16
+  passive: true
+  icon: mdi:fence
+- name: Pferde Garage Süd
+  latitude: 48.221218
+  longitude: 11.957085
+  radius: 10
   passive: true
   icon: mdi:fence
 template:
@@ -32,42 +38,48 @@ template:
   - trigger: state
     entity_id: sensor.tag_pferd_1_area
     to:
-    - Nord
-    - Ost nah
-    - Ost fern
-    - Stall
+    - Koppeln Nord
+    - Koppeln Ost
+    - Heubereich östlich der Halle
+    - Heubereich Nord
+    - Garage Süd
   - trigger: state
     entity_id: sensor.tag_pferd_1_area
     not_to:
-    - Nord
-    - Ost nah
-    - Ost fern
-    - Stall
+    - Koppeln Nord
+    - Koppeln Ost
+    - Heubereich östlich der Halle
+    - Heubereich Nord
+    - Garage Süd
     for:
       minutes: 10
   variables:
     bereiche:
-      Nord:
+      Koppeln Nord:
       - 48.222988
       - 11.957377
       - 121
-      Ost nah:
-      - 48.221458
-      - 11.959075
-      - 72
-      Ost fern:
-      - 48.221978
-      - 11.961182
-      - 97
-      Stall:
-      - 48.221109
-      - 11.958023
-      - 34
+      Koppeln Ost:
+      - 48.221787
+      - 11.960675
+      - 112
+      Heubereich östlich der Halle:
+      - 48.221474
+      - 11.958172
+      - 12
+      Heubereich Nord:
+      - 48.221667
+      - 11.957088
+      - 16
+      Garage Süd:
+      - 48.221218
+      - 11.957085
+      - 10
     neu: '{{ trigger.to_state.state }}'
     gueltig: '{{ neu in bereiche }}'
   sensor:
-  - name: Pferd 1 Bereich
-    unique_id: pferde_tracker_pferd_1_bereich
+  - name: Pferd 1 Standort
+    unique_id: pferde_tracker_pferd_1_standort
     icon: mdi:horse-variant
     state: '{{ neu if gueltig else ''nicht gehört'' }}'
     attributes:
@@ -81,42 +93,48 @@ template:
   - trigger: state
     entity_id: sensor.tag_pferd_2_area
     to:
-    - Nord
-    - Ost nah
-    - Ost fern
-    - Stall
+    - Koppeln Nord
+    - Koppeln Ost
+    - Heubereich östlich der Halle
+    - Heubereich Nord
+    - Garage Süd
   - trigger: state
     entity_id: sensor.tag_pferd_2_area
     not_to:
-    - Nord
-    - Ost nah
-    - Ost fern
-    - Stall
+    - Koppeln Nord
+    - Koppeln Ost
+    - Heubereich östlich der Halle
+    - Heubereich Nord
+    - Garage Süd
     for:
       minutes: 10
   variables:
     bereiche:
-      Nord:
+      Koppeln Nord:
       - 48.222988
       - 11.957377
       - 121
-      Ost nah:
-      - 48.221458
-      - 11.959075
-      - 72
-      Ost fern:
-      - 48.221978
-      - 11.961182
-      - 97
-      Stall:
-      - 48.221109
-      - 11.958023
-      - 34
+      Koppeln Ost:
+      - 48.221787
+      - 11.960675
+      - 112
+      Heubereich östlich der Halle:
+      - 48.221474
+      - 11.958172
+      - 12
+      Heubereich Nord:
+      - 48.221667
+      - 11.957088
+      - 16
+      Garage Süd:
+      - 48.221218
+      - 11.957085
+      - 10
     neu: '{{ trigger.to_state.state }}'
     gueltig: '{{ neu in bereiche }}'
   sensor:
-  - name: Pferd 2 Bereich
-    unique_id: pferde_tracker_pferd_2_bereich
+  - name: Pferd 2 Standort
+    unique_id: pferde_tracker_pferd_2_standort
     icon: mdi:horse-variant
     state: '{{ neu if gueltig else ''nicht gehört'' }}'
     attributes:

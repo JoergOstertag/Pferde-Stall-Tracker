@@ -5,8 +5,8 @@
 substitutions:
   name: pferde-n2
   friendly_name: Pferde N2
-  bereich: Nord
-  ort: Halle Nordwand, Richtung Nordwiese Ost
+  bereich: Koppeln Nord
+  ort: Reithalle Nordwand, Richtung Nordwiese Ost
   antenne: yagi
 packages:
   station: !include 'common/station-olimex-poe.yaml'

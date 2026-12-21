@@ -9,12 +9,12 @@ views:
   icon: mdi:horse-variant
   cards:
   - type: entities
-    title: Bereich je Pferd
+    title: Standort je Pferd
     state_color: true
     entities:
-    - entity: sensor.pferd_1_bereich
+    - entity: sensor.pferd_1_standort
       secondary_info: last-changed
-    - entity: sensor.pferd_2_bereich
+    - entity: sensor.pferd_2_standort
       secondary_info: last-changed
   - type: picture-elements
     title: Lageplan (Phase 1)
@@ -23,11 +23,11 @@ views:
     - type: conditional
       conditions:
       - condition: state
-        entity: sensor.pferd_1_bereich
-        state: Nord
+        entity: sensor.pferd_1_standort
+        state: Koppeln Nord
       elements:
       - type: state-label
-        entity: sensor.pferd_1_bereich
+        entity: sensor.pferd_1_standort
         attribute: friendly_name
         prefix: '🐴 '
         style:
@@ -41,34 +41,16 @@ views:
     - type: conditional
       conditions:
       - condition: state
-        entity: sensor.pferd_1_bereich
-        state: Ost nah
+        entity: sensor.pferd_1_standort
+        state: Koppeln Ost
       elements:
       - type: state-label
-        entity: sensor.pferd_1_bereich
-        attribute: friendly_name
-        prefix: '🐴 '
-        style:
-          top: 81.7%
-          left: 50.7%
-          color: black
-          background: rgba(255,255,255,0.85)
-          padding: 2px 6px
-          border-radius: 6px
-          font-weight: bold
-    - type: conditional
-      conditions:
-      - condition: state
-        entity: sensor.pferd_1_bereich
-        state: Ost fern
-      elements:
-      - type: state-label
-        entity: sensor.pferd_1_bereich
+        entity: sensor.pferd_1_standort
         attribute: friendly_name
         prefix: '🐴 '
         style:
           top: 53.2%
-          left: 73.6%
+          left: 71.6%
           color: black
           background: rgba(255,255,255,0.85)
           padding: 2px 6px
@@ -77,16 +59,16 @@ views:
     - type: conditional
       conditions:
       - condition: state
-        entity: sensor.pferd_1_bereich
-        state: Stall
+        entity: sensor.pferd_1_standort
+        state: Heubereich östlich der Halle
       elements:
       - type: state-label
-        entity: sensor.pferd_1_bereich
+        entity: sensor.pferd_1_standort
         attribute: friendly_name
         prefix: '🐴 '
         style:
-          top: 85.3%
-          left: 40.5%
+          top: 78.0%
+          left: 43.4%
           color: black
           background: rgba(255,255,255,0.85)
           padding: 2px 6px
@@ -95,11 +77,47 @@ views:
     - type: conditional
       conditions:
       - condition: state
-        entity: sensor.pferd_2_bereich
-        state: Nord
+        entity: sensor.pferd_1_standort
+        state: Heubereich Nord
       elements:
       - type: state-label
-        entity: sensor.pferd_2_bereich
+        entity: sensor.pferd_1_standort
+        attribute: friendly_name
+        prefix: '🐴 '
+        style:
+          top: 73.1%
+          left: 26.2%
+          color: black
+          background: rgba(255,255,255,0.85)
+          padding: 2px 6px
+          border-radius: 6px
+          font-weight: bold
+    - type: conditional
+      conditions:
+      - condition: state
+        entity: sensor.pferd_1_standort
+        state: Garage Süd
+      elements:
+      - type: state-label
+        entity: sensor.pferd_1_standort
+        attribute: friendly_name
+        prefix: '🐴 '
+        style:
+          top: 83.3%
+          left: 29.9%
+          color: black
+          background: rgba(255,255,255,0.85)
+          padding: 2px 6px
+          border-radius: 6px
+          font-weight: bold
+    - type: conditional
+      conditions:
+      - condition: state
+        entity: sensor.pferd_2_standort
+        state: Koppeln Nord
+      elements:
+      - type: state-label
+        entity: sensor.pferd_2_standort
         attribute: friendly_name
         prefix: '🐴 '
         style:
@@ -113,34 +131,16 @@ views:
     - type: conditional
       conditions:
       - condition: state
-        entity: sensor.pferd_2_bereich
-        state: Ost nah
+        entity: sensor.pferd_2_standort
+        state: Koppeln Ost
       elements:
       - type: state-label
-        entity: sensor.pferd_2_bereich
-        attribute: friendly_name
-        prefix: '🐴 '
-        style:
-          top: 84.3%
-          left: 50.7%
-          color: black
-          background: rgba(255,255,255,0.85)
-          padding: 2px 6px
-          border-radius: 6px
-          font-weight: bold
-    - type: conditional
-      conditions:
-      - condition: state
-        entity: sensor.pferd_2_bereich
-        state: Ost fern
-      elements:
-      - type: state-label
-        entity: sensor.pferd_2_bereich
+        entity: sensor.pferd_2_standort
         attribute: friendly_name
         prefix: '🐴 '
         style:
           top: 55.9%
-          left: 73.6%
+          left: 71.6%
           color: black
           background: rgba(255,255,255,0.85)
           padding: 2px 6px
@@ -149,16 +149,52 @@ views:
     - type: conditional
       conditions:
       - condition: state
-        entity: sensor.pferd_2_bereich
-        state: Stall
+        entity: sensor.pferd_2_standort
+        state: Heubereich östlich der Halle
       elements:
       - type: state-label
-        entity: sensor.pferd_2_bereich
+        entity: sensor.pferd_2_standort
         attribute: friendly_name
         prefix: '🐴 '
         style:
-          top: 88.0%
-          left: 40.5%
+          top: 80.7%
+          left: 43.4%
+          color: black
+          background: rgba(255,255,255,0.85)
+          padding: 2px 6px
+          border-radius: 6px
+          font-weight: bold
+    - type: conditional
+      conditions:
+      - condition: state
+        entity: sensor.pferd_2_standort
+        state: Heubereich Nord
+      elements:
+      - type: state-label
+        entity: sensor.pferd_2_standort
+        attribute: friendly_name
+        prefix: '🐴 '
+        style:
+          top: 75.7%
+          left: 26.2%
+          color: black
+          background: rgba(255,255,255,0.85)
+          padding: 2px 6px
+          border-radius: 6px
+          font-weight: bold
+    - type: conditional
+      conditions:
+      - condition: state
+        entity: sensor.pferd_2_standort
+        state: Garage Süd
+      elements:
+      - type: state-label
+        entity: sensor.pferd_2_standort
+        attribute: friendly_name
+        prefix: '🐴 '
+        style:
+          top: 86.0%
+          left: 29.9%
           color: black
           background: rgba(255,255,255,0.85)
           padding: 2px 6px
@@ -170,9 +206,10 @@ views:
     hours_to_show: 0
     aspect_ratio: '16:9'
     entities:
-    - entity: sensor.pferd_1_bereich
-    - entity: sensor.pferd_2_bereich
-    - entity: zone.pferde_nord
-    - entity: zone.pferde_ost_nah
-    - entity: zone.pferde_ost_fern
-    - entity: zone.pferde_stall
+    - entity: sensor.pferd_1_standort
+    - entity: sensor.pferd_2_standort
+    - entity: zone.pferde_koppeln_nord
+    - entity: zone.pferde_koppeln_ost
+    - entity: zone.pferde_heubereich_ostlich_der_halle
+    - entity: zone.pferde_heubereich_nord
+    - entity: zone.pferde_garage_sud
