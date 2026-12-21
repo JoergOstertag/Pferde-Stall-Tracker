@@ -8,7 +8,9 @@ Es ist idempotent (die Spalte wird bei jedem Lauf neu berechnet).
 
 Aufruf aus dem Repo-Hauptverzeichnis (nach tools/preise_euro.py):
     python3 tools/preise_gesamt.py
-Am Ende werden alle Tabellen nach Kosten sortiert (tools/kosten_tabellen.py).
+Danach übernimmt es Preis und Gesamtpreis in die Unterseiten (SUBSEITEN:
+ESP-Boards, Zubehör). Am Ende werden alle Tabellen nach Kosten sortiert
+(tools/kosten_tabellen.py).
 
 Rechenregeln (Stand 2026-12, Lieferung nach Deutschland, Privatkauf):
 - Händler in DE/EU: Preis brutto + Versand (Schätzung je Herkunft).
@@ -48,10 +50,10 @@ HERKUNFT = {
     34: "DE", 35: "EU", 36: "EU", 37: "EU", 38: "US", 39: "EU", 40: "CN", 41: "CN",
     42: "EU", 43: "CN", 44: "AU", 45: "DE", 46: "DE", 47: "DE", 48: "DE", 49: "EU",
     50: "DE", 51: "CN", 52: "CN", 53: "CN", 54: "CN", 55: "DE", 56: "DE", 57: "DE",
-    58: "DE", 59: "DE", 60: "DE", 61: "EU", 62: "CN", 63: "CN",
+    58: "DE", 59: "DE", 60: "DE", 61: "EU", 62: "CN", 63: "CN", 64: "EU",
 }
 # Quellen mit Nettopreis (ohne MwSt.)
-NETTO = {26, 37}
+NETTO = {26, 37, 59}
 
 
 def landed(price_eur, origin, netto=False):
@@ -124,12 +126,80 @@ def update(text):
     return kt.process(head + sep + "\n".join(out))
 
 
+# Unterseiten, deren Spalten "Preis ca." und "Gesamt ca. inkl. Versand/Zoll"
+# aus den Preisquellen übernommen werden (Quelle [n] in der letzten Spalte).
+# Früher von Hand abgeschrieben -> nach jeder Preisänderung veraltet; jetzt
+# gibt es nur noch eine Stelle für jeden Preis: quellen.md.
+SUBSEITEN = [ROOT / "docs/recherche/08-kosten" / f
+             for f in ("esp-boards/README.md", "zubehoer/README.md")]
+COL_PREIS = "Preis ca."
+
+
+def source_table(text):
+    """{Nr: (Preiszelle, Gesamtzelle ohne Herkunft)} aus der Quellentabelle."""
+    rows = {}
+    for line in kt.normalize(text).partition(SECTION)[2].split("\n"):
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if len(cells) == 7 and cells[0].isdigit():
+            rows[int(cells[0])] = (cells[2], re.sub(r"\s*\([A-Z]{2}\)$", "", cells[3]))
+    return rows
+
+
+def _num(v):
+    """Preis für Spannen: ganze Euro ohne, sonst mit 2 Nachkommastellen."""
+    return f"{v:.0f}" if abs(v - round(v)) < 0.005 else f"{v:.2f}".replace(".", ",")
+
+
+def _span(ranges, fmt_end):
+    lo, hi = min(r[0] for r in ranges), max(r[1] for r in ranges)
+    return fmt_end(lo) if abs(hi - lo) < 0.005 else f"{_num(lo)}–{fmt_end(hi)}"
+
+
+def sync_page(text, sources):
+    """Setzt Preis und Gesamtpreis in den Tabellen einer Unterseite.
+
+    - Eine Quelle [n]: Preis- und Gesamtzelle wörtlich aus quellen.md.
+    - Mehrere Quellen [n][m]: Spanne vom günstigsten bis zum teuersten Wert.
+    - Keine Quelle ("–", *Schätzung*): Zeile bleibt, wie sie ist.
+    """
+    out, idx = [], None
+    for line in kt.normalize(text).split("\n"):
+        if not line.startswith("|"):
+            idx = None
+            out.append(line)
+            continue
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if COL_PREIS in cells and COL in cells:
+            idx = (cells.index(COL_PREIS), cells.index(COL))
+        elif idx and not set(line) <= set("|-: "):
+            refs = [int(n) for n in re.findall(r"\[(\d+)\]", cells[-1])]
+            known = [sources[n] for n in refs if n in sources]
+            if len(refs) == 1 and known and known[0][1] != "–":
+                cells[idx[0]], cells[idx[1]] = known[0]
+            elif len(refs) > 1 and len(known) == len(refs):
+                pr = [euro_range(p) for p, _ in known]
+                gs = [euro_range(g) for _, g in known]
+                if None not in pr and None not in gs:
+                    cells[idx[0]] = "ca. " + _span(pr, lambda v: _num(v) + " €")
+                    cells[idx[1]] = _span(gs, fmt)
+            line = "| " + " | ".join(cells) + " |"
+        out.append(line)
+    return kt.process("\n".join(out))
+
+
 def main():
     t = QUELLEN.read_text(encoding="utf-8")
     new = update(t)
     if new != t:
         QUELLEN.write_text(new, encoding="utf-8")
         print("aktualisiert:", QUELLEN.relative_to(ROOT))
+    sources = source_table(new)
+    for page in SUBSEITEN:
+        old = page.read_text(encoding="utf-8")
+        neu = sync_page(old, sources)
+        if neu != old:
+            page.write_text(neu, encoding="utf-8")
+            print("aktualisiert:", page.relative_to(ROOT))
 
 
 if __name__ == "__main__":
