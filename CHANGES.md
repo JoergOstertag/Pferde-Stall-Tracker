@@ -1,6 +1,7 @@
 # CHANGES
 
 ## 2026-12-21
+- ESPHome-Vorlage für Seeed XIAO ESP32C6 als billigere Koppel-Station (ha/esphome/common/station-xiao-esp32c6-wifi.yaml): HF-Umschalter an (GPIO3 LOW), externe u.FL-Antenne (GPIO14 HIGH) beim Start, Schalter „Externe Antenne“ in HA; Auswahl in tools/ha_config.py mit KOPPEL_BOARD (Standard weiter Olimex), XIAO mit LAN wird abgelehnt; mit esphome config 2026.12 geprüft, Tests
 - Kostenrecherche neu gegliedert: 08-kosten/README.md ist jetzt eine kurze Übersicht (günstigste Lösung je Teil, Phase-1-Kosten); Details auf Unterseiten tags/, neu esp-boards/ (Boards nach Antenne: Hof-Stationen mit Platinenantenne, Koppel-Stationen mit u.FL, Empfehlung Phase 1), esp-boards/fertiggeraete.md (verschoben aus 06-stationen), neu zubehoer/ (Antennen, Strom, Gehäuse, Netzwerk) und neu quellen.md (alle Preisquellen mit Rechenregeln); Tabellen der Unterseiten mit Spalte „Gesamt ca. inkl. Versand/Zoll“ und danach sortiert
 - Neue Preisquellen 59–63 (ESP32-C6-DevKitC-1, Waveshare ESP32-C6 Mini, ESP32-C6 SuperMini, Seeed XIAO ESP32C6 mit u.FL, ESP32-DevKitC WROOM-32U mit u.FL); Phase 1: 3 × C6 ca. 28–32 € statt Schätzung, Summe ohne Tags ca. 555–690 €
 - Werkzeuge (preise_euro, preise_gesamt, kosten_tabellen) arbeiten auf allen Dateien in 08-kosten/ bzw. quellen.md; Link-Test prüft jetzt auch Anker (GitHub-Schreibweise); neuer Test: Gesamtpreise der Unterseiten passen zu den Preisquellen

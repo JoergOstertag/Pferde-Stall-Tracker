@@ -46,14 +46,37 @@ STATION_AREA = p1.STATION_AREA
 #   "wlan": erste Versuche, kein LAN-Kabel; WLAN zu einem Powerline-WLAN-AP in
 #           der Nähe (phase1.POWERLINE_APS), Strom über USB-Netzteil an 230 V
 #   "lan":  Dauerbetrieb über LAN-Kabel/PoE oder Powerline-Adapter mit LAN-Buchse
-# Die Hardware (Olimex ESP32-POE-ISO-EA) ist in beiden Fällen dieselbe.
+# Die Olimex-Hardware (ESP32-POE-ISO-EA) ist in beiden Fällen dieselbe.
 NETZ = "wlan"
-# (Antennentyp, Netz) -> gemeinsame ESPHome-Hardware-Konfiguration
-#   Richtantennen (Koppeln): Olimex ESP32-POE-ISO-EA mit Antennenanschluss
-#   Platinenantenne (Hof):   ESP32-C6-Board, immer WLAN, Netzteil an der Steckdose
-_RICHT = {"wlan": "station-olimex-wifi.yaml", "lan": "station-olimex-poe.yaml"}
-STATION_HW = {"yagi": _RICHT[NETZ], "panel": _RICHT[NETZ], "rund": _RICHT[NETZ],
-              "intern": "station-esp32c6-wifi.yaml"}
+# Board der Koppel-Stationen (mit Antennenanschluss für Yagi/Panel):
+#   "olimex": Olimex ESP32-POE-ISO-EA, WLAN oder LAN/PoE (Empfehlung)
+#   "xiao":   Seeed XIAO ESP32C6 mit u.FL, deutlich billiger, aber nur WLAN
+KOPPEL_BOARD = "olimex"
+# (Board, Netz) -> gemeinsame ESPHome-Hardware-Konfiguration in ha/esphome/common
+KOPPEL_HW = {
+    ("olimex", "wlan"): "station-olimex-wifi.yaml",
+    ("olimex", "lan"): "station-olimex-poe.yaml",
+    ("xiao", "wlan"): "station-xiao-esp32c6-wifi.yaml",
+}
+
+
+def station_hw(board=None, netz=None):
+    """Antennentyp -> ESPHome-Paket.
+
+    Richtantennen (Koppeln) bekommen das Paket des gewählten Boards,
+    Platinenantenne (Hof) immer das ESP32-C6-Board mit WLAN.
+    Eine Kombination ohne Paket (z. B. XIAO mit LAN) ist ein Fehler, der
+    sofort beim Erzeugen auffallen soll statt erst auf dem Gerät.
+    """
+    board, netz = board or KOPPEL_BOARD, netz or NETZ
+    if (board, netz) not in KOPPEL_HW:
+        raise ValueError(f"kein ESPHome-Paket für Board {board!r} mit Netz {netz!r}")
+    richt = KOPPEL_HW[(board, netz)]
+    return {"yagi": richt, "panel": richt, "rund": richt,
+            "intern": "station-esp32c6-wifi.yaml"}
+
+
+STATION_HW = station_hw()
 # Zustand, wenn kein Proxy den Tag hört (Ausritt, Ostende von A oder Tag defekt)
 NICHT_GEHOERT = "nicht gehört"
 # So lange darf Bermuda "unbekannt" melden, bevor wir "nicht gehört" anzeigen.
