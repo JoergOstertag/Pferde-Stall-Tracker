@@ -25,7 +25,7 @@ Projekt ist in der **Recherchephase**.
 - [ ] Praxistest: Yagi an der Halle Richtung A-Ost/B-Nord/C-Nord – reicht 1M-PHY?
 - [ ] Fingerprint-Kalibrierung: mit Tag alle Zonen ablaufen, RSSI aller Stationen aufzeichnen
 - [ ] Pfosten an der Trennung A-Mitte/A-Ost für P1 auswählen und erhöhen (ca. 3 m), Abstand zum Elektrozaun
-- [x] Nordkoppeln bestätigt: 3 Stück (K1–K3), dazu Ecke K4
+- [x] Nordkoppeln bestätigt: K1–K4 (3 Streifen K1–K3 und Ecke K4)
 - [ ] Koppeln K5–K12 bestätigen; ist K7 eine Gasse?
 - [ ] Zonenplan/Stationsvarianten (tools/zonenplan.py) im Norden von C/B-Nord/Süd auf K1–K3 umstellen, Kosten (Zonenanzahl) anpassen
 - [ ] Zonenplan und Stationsabdeckung auf die echten Koppeln umstellen

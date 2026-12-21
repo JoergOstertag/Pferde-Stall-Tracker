@@ -57,7 +57,7 @@ EXTRA_POLYGONS = {
 
 # Standorte = Gruppen von Flächen (Koppelname aus koppeln.py oder EXTRA_POLYGONS)
 AREAS = {
-    "Koppeln Nord": kp.NORD_KOPPELN + ["K4"],
+    "Koppeln Nord": kp.NORD_KOPPELN,
     "Koppeln Ost": ["K6", "K7", "K8", "K9", "K10"],
     "Heubereich östlich der Halle": ["K11"],
     "Heubereich Nord": ["Hof-Nord"],

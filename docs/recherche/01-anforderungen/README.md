@@ -27,7 +27,7 @@ Keine feine Zonenauflösung.
 | Garage Süd (Hauptgebäude Süd) | OSM-Gebäude „Liegebereich Garage“, westlich von K12 |
 | Heubereich Nord | Hof-Nord, westlich der Reithalle (Futterstationen F5, F6) |
 | Heubereich östlich der Halle | K11 (Futterstationen F1–F3) |
-| Koppeln Nord | K1–K3 (die 3 Nordkoppeln) und Ecke K4 |
+| Koppeln Nord | Nordkoppeln K1–K4 (3 Streifen K1–K3 und Ecke K4) |
 | Koppeln Ost | K6–K10 |
 
   K5 und K12 haben keinen eigenen Standort. Die Koppeln sind unter

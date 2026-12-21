@@ -10,11 +10,11 @@
 ### Wo die Basis hin sollte: aufs Hallendach
 
 - Höchster Punkt, Netzstrom und LAN vorhanden
-- Liegt am Knick zwischen den Nordkoppeln (K1–K3) und Wiese A, damit sind die Wege zu allen Stationen kurz
+- Liegt am Knick zwischen den Nordkoppeln (K1–K4) und Wiese A, damit sind die Wege zu allen Stationen kurz
 - Von der Halle aus liegen die Stationen in einem Fächer von etwa 340° (NNW)
   bis 120° (OSO), also rund 140°. Ein Richtfunk-AP wie der CPE210 deckt etwa 60° ab.
   Daher **zwei Outdoor-APs**:
-  - **AP-Nord**, Mittelrichtung ca. 355° → Nordkoppeln K1–K3
+  - **AP-Nord**, Mittelrichtung ca. 355° → Nordkoppeln K1–K4
   - **AP-Ost**, Mittelrichtung ca. 95° → Wiese A
 - Die Stationen am Hof (S7, S9) hängen am normalen Hof-WLAN oder per Kabel.
 
