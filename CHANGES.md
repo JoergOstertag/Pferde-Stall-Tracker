@@ -1,6 +1,7 @@
 # CHANGES
 
 ## 2026-12-21
+- Tag-Preise um AliExpress- und Amazon.de-Angebote ergänzt (Preisquellen 51–58: Holyiot, Feasycom FSC-BP108B, Blue Charm BC04P/BC05, Minew E9), mit Euro und Gesamtpreis inkl. Versand/Zoll; Tag-Marktübersicht (03-tags) ergänzt
 - Erste Versuche ohne LAN-Kabel: Koppel-Stationen (N1, N2, OF, ON) über WLAN mit USB-Netzteil an 230 V (neues ESPHome-Paket station-olimex-wifi.yaml, gleiche Olimex-Platine, LAN/PoE später über NETZ in tools/ha_config.py); 4 Powerline-WLAN-APs (AP-West, AP-Halle, AP-Hof-Nord, AP-Garage) in tools/phase1.py mit Abstand, Winkel zur Richtantenne und geschätztem WLAN-Pegel, im Plan eingezeichnet, Tests
 - Fehler behoben: Die WLAN-Stationen hatten scan window 30 ms von 320 ms fest eingestellt und hörten damit nur ca. 9 % der Zeit. Jetzt gilt die ESPHome-Vorgabe (window = interval mit WLAN-Koexistenz), mit esphome config 2026.12 geprüft, Test verhindert Rückfall
 - Kosten: Phase 1 ohne LAN-Kabel (ca. 550–695 € ohne Tags), Preisquellen 45–50 (Powerline-Sets, Olimex EA, USB-Netzteil)
