@@ -38,12 +38,35 @@ class TestHilfen(unittest.TestCase):
     def test_kostenspalte(self):
         self.assertEqual(kt.cost_column(["Nr.", "Produkt", "Preis", "Gesamt ca. inkl. Versand/Zoll"]), 3)
         self.assertEqual(kt.cost_column(["Komponente", "Preis ca.", "Bemerkung"]), 1)
+        self.assertIsNone(kt.cost_column(["Batterie", "PHY", "Laufzeit ca."]))
+
+    def test_guenstigstes_angebot_zaehlt(self):
+        self.assertEqual(kt.euro_value("114,99 US$ (≈ 100 €) / 3 Stück; Amazon.de ca. 59–63 € je Stück"), 59.0)
+
+    def test_tabelle_ohne_preis_bleibt(self):
+        t = "| Batterie | Laufzeit |\n|---|---|\n| B | 10 € |\n| A | 5 € |"
+        self.assertEqual(kt.process(t), t)
 
 
 class TestDokument(unittest.TestCase):
-    def test_dokument_aktuell_und_sortiert(self):
-        t = kt.KOSTEN.read_text(encoding="utf-8")
-        self.assertEqual(kt.process(t), t, "tools/kosten_tabellen.py ausführen")
+    def test_dokumente_aktuell_und_sortiert(self):
+        for f in kt.FILES:
+            t = f.read_text(encoding="utf-8")
+            self.assertEqual(kt.process(t), t, f"tools/kosten_tabellen.py ausführen ({f.name})")
+
+    def test_tag_tabelle_sortiert(self):
+        # Marktübersicht in 03-tags: aufsteigend nach günstigstem Euro-Preis
+        t = kt.TAGS.read_text(encoding="utf-8")
+        lines = t.split("\n")
+        i = next(n for n, l in enumerate(lines) if l.startswith("| Tag | Batterie |"))
+        vals = []
+        for l in lines[i + 2:]:
+            if not l.startswith("|"):
+                break
+            vals.append(kt.euro_value(l.split("|")[5]))
+        priced = [v for v in vals if v is not None]
+        self.assertEqual(priced, sorted(priced))
+        self.assertEqual(vals[:len(priced)], priced, "Zeilen ohne Preis gehören ans Ende")
 
     def test_jede_kategorie_nur_einmal(self):
         t = kt.KOSTEN.read_text(encoding="utf-8").split("### Quellen zu den Preisen", 1)[1]

@@ -1,4 +1,8 @@
-"""Sortiert die Tabellen in docs/recherche/08-kosten/README.md nach Kosten.
+"""Sortiert die Preistabellen in den Recherche-Dokumenten nach Kosten.
+
+Dokumente: docs/recherche/08-kosten/README.md (alle Tabellen) und
+docs/recherche/03-tags/README.md (Tag-Tabellen). Nur Tabellen mit einer
+Preisspalte werden angefasst, z. B. Laufzeit-Tabellen bleiben, wie sie sind.
 
 Vorgabe des Nutzers: Die Kostentabellen sollen nach Kosten sortiert sein, und
 die Tabellen dürfen breiter als die Textspalte werden (lieber breit als
@@ -11,9 +15,10 @@ Was das Skript macht (idempotent, kann beliebig oft laufen):
    ("**Summe …"). Diese Zeilen bleiben an ihrem Platz.
 2. Sortierschlüssel ist die Kosten-Spalte: in der Quellentabelle "Gesamt ca."
    (inkl. Versand/Zoll), sonst die erste Spalte, deren Kopf mit "Preis" oder
-   "Variante" beginnt, sonst die zweite Spalte. Bevorzugt wird der Euro-Wert
-   "(≈ … €)", sonst die erste Zahl vor "€". Zeilen ohne Preis ("–") kommen ans
-   Blockende, gleiche Preise behalten ihre Reihenfolge (stabile Sortierung).
+   "Variante" beginnt. Gewertet wird der kleinste Euro-Betrag der Zelle (bei
+   mehreren Angeboten das günstigste; Fremdwährung über "(≈ … €)"). Zeilen
+   ohne Preis ("–") kommen ans Blockende, gleiche Preise behalten ihre
+   Reihenfolge (stabile Sortierung).
 3. In den Kosten-Zellen werden Leerzeichen in Preisangaben ("23 €", "≈ 3,40",
    "ca. 15", "8,50 US$", "€ (CN)") durch geschützte Leerzeichen ersetzt. Dann
    bricht GitHub die Preise nicht mehr um, die Tabelle wird dafür breiter.
@@ -28,6 +33,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 KOSTEN = ROOT / "docs/recherche/08-kosten/README.md"
+TAGS = ROOT / "docs/recherche/03-tags/README.md"
+FILES = [KOSTEN, TAGS]
 NBSP = "\u00a0"
 # Wortverbinder (unsichtbar): verhindert den Umbruch nach dem Strich in "64–68 €"
 WJ = "\u2060"
@@ -59,10 +66,14 @@ def glue(cell):
 
 
 def euro_value(cell):
-    """Kleinster Euro-Betrag einer Zelle für die Sortierung (None = kein Preis)."""
+    """Kleinster Euro-Betrag einer Zelle für die Sortierung (None = kein Preis).
+
+    Erfasst "23 €", "15–20 €" (unterer Wert) und "(≈ 3,40–6,90 €)";
+    Fremdwährungsbeträge ohne Euro-Angabe zählen nicht.
+    """
     c = normalize(cell).replace("**", "")
-    m = re.search(rf"≈ ({_NUM})", c) or re.search(rf"({_NUM})(?:–{_NUM})? €", c)
-    return float(m.group(1).replace(",", ".")) if m else None
+    vals = [float(v.replace(",", ".")) for v in re.findall(rf"({_NUM})(?:–{_NUM})? €", c)]
+    return min(vals) if vals else None
 
 
 def _cells(line):
@@ -74,14 +85,14 @@ def _row(cells):
 
 
 def cost_column(header):
-    """Index der Kosten-Spalte anhand der Kopfzeile."""
+    """Index der Kosten-Spalte anhand der Kopfzeile (None = keine Preistabelle)."""
     for i, h in enumerate(header):
         if h.startswith("Gesamt"):
             return i
     for i, h in enumerate(header):
         if h.startswith(("Preis", "Variante")):
             return i
-    return 1
+    return None
 
 
 def price_columns(header):
@@ -98,6 +109,8 @@ def sort_table(lines):
     """Sortiert eine Markdown-Tabelle (Liste von Zeilen inkl. Kopf)."""
     header = _cells(lines[0])
     col = cost_column(header)
+    if col is None:                       # keine Preisspalte: unverändert lassen
+        return lines
     price_cols = price_columns(header) | {col}
     out, block = lines[:2], []
 
@@ -141,11 +154,12 @@ def process(text):
 
 
 def main():
-    t = KOSTEN.read_text(encoding="utf-8")
-    new = process(t)
-    if new != t:
-        KOSTEN.write_text(new, encoding="utf-8")
-        print("sortiert:", KOSTEN.relative_to(ROOT))
+    for f in FILES:
+        t = f.read_text(encoding="utf-8")
+        new = process(t)
+        if new != t:
+            f.write_text(new, encoding="utf-8")
+            print("sortiert:", f.relative_to(ROOT))
 
 
 if __name__ == "__main__":
