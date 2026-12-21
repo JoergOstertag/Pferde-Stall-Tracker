@@ -19,11 +19,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import kosten_tabellen as kt   # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
-FILES = [
-    ROOT / "docs/recherche/08-kosten/README.md",
-    ROOT / "docs/recherche/06-stationen/fertiggeraete.md",
+FILES = sorted((ROOT / "docs/recherche/08-kosten").rglob("*.md")) + [
     ROOT / "docs/recherche/03-tags/README.md",
-    ROOT / "docs/recherche/08-kosten/tags/README.md",
 ]
 # Euro je Einheit der Fremdwährung (Schätzung, Stand Recherche 2026-12)
 KURSE = {"US$": 0.87, "£": 1.15, "AU$": 0.57}

@@ -1,8 +1,8 @@
 """Gesamtpreis je Quelle inkl. Versand, Zoll und Einfuhrumsatzsteuer.
 
 Vorgabe des Nutzers: Bei Preisen immer Zoll und Versandkosten einrechnen.
-Das Skript ergänzt die Tabelle "Quellen zu den Preisen" in
-docs/recherche/08-kosten/README.md um die Spalte "Gesamt ca. inkl. Versand/Zoll"
+Das Skript ergänzt die Tabelle "Alle Quellen" in
+docs/recherche/08-kosten/quellen.md um die Spalte "Gesamt ca. inkl. Versand/Zoll"
 (für eine Bestellung der angegebenen Menge, also z. B. ein 3er-Pack).
 Es ist idempotent (die Spalte wird bei jedem Lauf neu berechnet).
 
@@ -27,8 +27,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import kosten_tabellen as kt   # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
-KOSTEN = ROOT / "docs/recherche/08-kosten/README.md"
-SECTION = "### Quellen zu den Preisen"
+# Preisquellen-Tabelle (eigene Seite unter 08-kosten)
+QUELLEN = ROOT / "docs/recherche/08-kosten/quellen.md"
+SECTION = "## Alle Quellen"
 COL = "Gesamt ca. inkl. Versand/Zoll"
 
 MWST = 0.19
@@ -47,7 +48,7 @@ HERKUNFT = {
     34: "DE", 35: "EU", 36: "EU", 37: "EU", 38: "US", 39: "EU", 40: "CN", 41: "CN",
     42: "EU", 43: "CN", 44: "AU", 45: "DE", 46: "DE", 47: "DE", 48: "DE", 49: "EU",
     50: "DE", 51: "CN", 52: "CN", 53: "CN", 54: "CN", 55: "DE", 56: "DE", 57: "DE",
-    58: "DE",
+    58: "DE", 59: "DE", 60: "DE", 61: "EU", 62: "CN", 63: "CN",
 }
 # Quellen mit Nettopreis (ohne MwSt.)
 NETTO = {26, 37}
@@ -124,11 +125,11 @@ def update(text):
 
 
 def main():
-    t = KOSTEN.read_text(encoding="utf-8")
+    t = QUELLEN.read_text(encoding="utf-8")
     new = update(t)
     if new != t:
-        KOSTEN.write_text(new, encoding="utf-8")
-        print("aktualisiert:", KOSTEN.relative_to(ROOT))
+        QUELLEN.write_text(new, encoding="utf-8")
+        print("aktualisiert:", QUELLEN.relative_to(ROOT))
 
 
 if __name__ == "__main__":

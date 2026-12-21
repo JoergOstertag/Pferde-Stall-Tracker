@@ -10,9 +10,9 @@
 | [03 Tags](03-tags/README.md) | Batterielaufzeit des Tags, Akku oder Knopfzelle, passive Alternativen |
 | [04 Stromversorgung](04-stromversorgung/README.md) | Solar, Akku, Panelgröße, fertige Solar-Boards |
 | [05 Gelände](05-gelaende/README.md) | Lage, Kartenlinks, Koppeln aus Zaun-Eckpunkten, [Geodaten](05-gelaende/geodaten.md) |
-| [06 Stationen](06-stationen/README.md) | Standorte, Varianten, Abdeckung, [fertige Geräte (230 V / Solar)](06-stationen/fertiggeraete.md) |
+| [06 Stationen](06-stationen/README.md) | Standorte, Varianten, Abdeckung, [fertige Geräte (230 V / Solar)](08-kosten/esp-boards/fertiggeraete.md) |
 | [07 Datenverbindung](07-datenverbindung/README.md) | WLAN/ESP-NOW zur Basis, Reichweite, Montagehöhe |
-| [08 Kosten](08-kosten/README.md) | Preise, Gesamtkosten, Preisquellen; [Marktübersicht Tags](08-kosten/tags/README.md) |
+| [08 Kosten](08-kosten/README.md) | Übersicht und Phase-1-Kosten; [Tags](08-kosten/tags/README.md), [ESP-Boards](08-kosten/esp-boards/README.md), [Fertige Stationen](08-kosten/esp-boards/fertiggeraete.md), [Zubehör](08-kosten/zubehoer/README.md), [Preisquellen](08-kosten/quellen.md) |
 | [Quellen](quellen.md) | allgemeine Quellen |
 
 Bilder liegen in [`img/`](img/), Skripte im Repo unter `tools/`.

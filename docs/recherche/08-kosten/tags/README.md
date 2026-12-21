@@ -5,7 +5,7 @@
 Welche BLE-Tags für das Pferd in Frage kommen, mit Preisen und Bezugsquellen.
 Allgemeines zum Tag (Batterielaufzeit, Sendeintervall, Akku oder Knopfzelle):
 [Tags](../../03-tags/README.md). Quellennummern [n]: siehe
-[Preisquellen](../README.md#quellen-zu-den-preisen), dort auch die Gesamtpreise
+[Preisquellen](../quellen.md), dort auch die Gesamtpreise
 inkl. Versand und Zoll. Die Tabellen sind nach Kosten sortiert
 ([`tools/kosten_tabellen.py`](../../../../tools/kosten_tabellen.py)).
 
@@ -18,7 +18,7 @@ inkl. Versand und Zoll. Die Tabellen sind nach Kosten sortiert
 > CR2477-Tags meist länger als angegeben.
 
 Sortiert nach dem günstigsten Euro-Preis (ohne Versand/Zoll; Gesamtpreise in den
-[Preisquellen](../README.md#quellen-zu-den-preisen)), Tags ohne Preis am Ende.
+[Preisquellen](../quellen.md)), Tags ohne Preis am Ende.
 
 | Tag | Batterie | Laufzeit (Hersteller) | Schutz | Preis ca. | Bezugsquelle |
 |---|---|---|---|---|---|
