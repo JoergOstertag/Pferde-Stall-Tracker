@@ -44,6 +44,8 @@ Projekt ist in der **Recherchephase**.
 - [ ] Stromverbrauch ESP32 (WLAN + BLE-Scan) real messen
 - [ ] Energiebilanz Winter berechnen (Panelgröße, Akkukapazität)
 - [ ] Testkauf: 2–3 MOKOSmart M2 + einige Billig-Tags (AblueTech/Holyiot CR2477)
+- [ ] ESP32-C6- und XIAO-Preise (Quellen 59–63) vor dem Kauf prüfen; Mouser-Preis netto oder brutto? XIAO-Preis ist von 2024
+- [ ] Seeed XIAO ESP32C6 (u.FL, ca. 24 € inkl. Versand) oder ESP32-DevKitC WROOM-32U als billigere Koppel-Station statt Olimex EA? Nur WLAN; eigene ESPHome-Vorlage nötig, Antennenumschaltung beim XIAO testen
 - [ ] AliExpress/Amazon-Preise vor dem Kauf prüfen (Quellen 51–58 aus Suchergebnissen, Shopseiten hier nicht erreichbar); Batterietyp der Holyiot-Tags (CR2032 vs. CR2477) und von Feasycom FSC-BP108B klären
 - [ ] Günstigen Beacon (CR2477, Intervall einstellbar) beschaffen und Reichweite mit 1M-PHY am Pferd testen
 - [ ] Stromverbrauch des Tags mit Power Profiler messen, tools/tag_laufzeit.py kalibrieren

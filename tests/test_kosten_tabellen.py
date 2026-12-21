@@ -69,7 +69,7 @@ class TestDokument(unittest.TestCase):
         self.assertEqual(vals[:len(priced)], priced, "Zeilen ohne Preis gehören ans Ende")
 
     def test_jede_kategorie_nur_einmal(self):
-        t = kt.KOSTEN.read_text(encoding="utf-8").split("### Quellen zu den Preisen", 1)[1]
+        t = kt.QUELLEN.read_text(encoding="utf-8").split("## Alle Quellen", 1)[1]
         heads = [l.split("|")[1].strip() for l in t.splitlines()
                  if l.startswith("| **")]
         self.assertEqual(len(heads), len(set(heads)), heads)

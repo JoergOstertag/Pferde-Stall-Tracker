@@ -78,7 +78,7 @@ Hinweise:
   WLAN gerade nicht sendet. Die früher eingetragenen 320/30 ms hätten nur ca. 9 %
   der Zeit gehört (geprüft mit `esphome config`, ESPHome 2026.12).
 - Gibt es am Hof schon WLAN, das HN und GS erreicht, fallen dort die APs weg.
-- Kosten: [Phase 1 ohne LAN-Kabel](../08-kosten/README.md#phase-1-für-die-ersten-versuche-ohne-lan-kabel-schätzung).
+- Kosten: [Phase 1 ohne LAN-Kabel](../08-kosten/README.md#phase-1-erste-versuche-ohne-lan-kabel-schätzung), Geräte: [Zubehör → Netzwerk](../08-kosten/zubehoer/README.md#netzwerk).
 
 **Futterstationen und Hofgebäude** kommen aus OpenStreetMap. Der Nutzer hat sie
 dort eingetragen ([Plan](../img/plan-nutzer-hof.png)), geladen werden sie mit
@@ -107,7 +107,7 @@ RSSI-Offset der Richtantennen stimmen (siehe [ha/README.md](../../../ha/README.m
 ![Phase 1 Standorte](../img/phase1-bereiche.png)
 
 Fertige Geräte mit Gehäuse und Stromversorgung (230 V oder Solar mit Panel und Akku),
-mit Preisen und Bestelllinks: [Fertige ESP32-Stationen](fertiggeraete.md).
+mit Preisen und Bestelllinks: [Fertige ESP32-Stationen](../08-kosten/esp-boards/fertiggeraete.md), einzelne Boards: [ESP-Boards](../08-kosten/esp-boards/README.md).
 
 ### Vorgeschlagene Stationen
 

@@ -24,12 +24,12 @@ class TestPreiseGesamt(unittest.TestCase):
         self.assertIsNone(pg.euro_range("–"))
 
     def test_idempotent(self):
-        t = pg.KOSTEN.read_text(encoding="utf-8")
+        t = pg.QUELLEN.read_text(encoding="utf-8")
         self.assertEqual(pg.update(t), t)
 
     def test_jede_quelle_hat_gesamtpreis(self):
         # Jede Quelle mit Preis hat einen Gesamtpreis und eine bekannte Herkunft
-        t = pg.KOSTEN.read_text(encoding="utf-8").split(pg.SECTION, 1)[1]
+        t = pg.QUELLEN.read_text(encoding="utf-8").split(pg.SECTION, 1)[1]
         for line in t.splitlines():
             c = [x.strip() for x in line.strip().strip("|").split("|")]
             if line.startswith("|") and c[0].isdigit():
