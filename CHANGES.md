@@ -1,6 +1,7 @@
 # CHANGES
 
 ## 2026-12-21
+- Recherche wiederaufladbare wasserdichte Tags mit Laufzeitschätzung und Bewertung (03-tags)
 - Phase 1 auf 5 Standorte des Nutzers umgestellt (Garage Süd, Heubereich Nord, Heubereich östlich der Halle, Koppeln Nord, Koppeln Ost); 7 Stationen nur an Gebäuden/Futterautomaten; Hof-Stationen mit ESP32-C6 und Platinenantenne, Koppeln mit Yagi/Panel; Plan des Nutzers verortet (tools/hofplan.py); HA-Sensoren heißen jetzt „… Standort“
 - Alle Fremdwährungspreise zusätzlich in Euro (tools/preise_euro.py, Test stellt das dauerhaft sicher)
 - Home-Assistant-Konfiguration Phase 1 (ha/): Bermuda-Einrichtung, Package mit Zonen und Sensor je Pferd (Bereich, „nicht gehört“, zuletzt, Koordinaten), Dashboard mit Liste, Lageplan und OSM-Karte, ESPHome-Stationen (Olimex PoE, Bluetooth-Proxy); erzeugt mit tools/ha_config.py + Tests; mit check_config, esphome config und Live-Test in HA geprüft
