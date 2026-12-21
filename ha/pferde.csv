@@ -1,0 +1,3 @@
+id,name,bermuda_area_sensor
+pferd_1,Pferd 1,sensor.tag_pferd_1_area
+pferd_2,Pferd 2,sensor.tag_pferd_2_area

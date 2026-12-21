@@ -1,3 +1,6 @@
 __pycache__/
 *.pyc
 docs/recherche/img/geodaten/
+
+# ESPHome-Schlüssel nie einchecken
+ha/esphome/secrets.yaml

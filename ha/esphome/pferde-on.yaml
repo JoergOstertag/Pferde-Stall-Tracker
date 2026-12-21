@@ -1,0 +1,12 @@
+# AUTOMATISCH ERZEUGT mit tools/ha_config.py – nicht von Hand ändern.
+# Pferde in ha/pferde.csv pflegen, dann neu erzeugen.
+# STATUS: Entwurf für Phase 1, noch nicht mit echter Hardware getestet.
+
+substitutions:
+  name: pferde-on
+  friendly_name: Pferde ON
+  bereich: Ost nah
+  ort: Stall Ostwand, Wiese A nah
+  antenne: panel
+packages:
+  station: !include 'common/station-olimex-poe.yaml'

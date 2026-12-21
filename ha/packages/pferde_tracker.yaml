@@ -1,0 +1,128 @@
+# AUTOMATISCH ERZEUGT mit tools/ha_config.py – nicht von Hand ändern.
+# Pferde in ha/pferde.csv pflegen, dann neu erzeugen.
+# STATUS: Entwurf für Phase 1, noch nicht mit echter Hardware getestet.
+
+zone:
+- name: Pferde Nord
+  latitude: 48.222988
+  longitude: 11.957377
+  radius: 121
+  passive: true
+  icon: mdi:fence
+- name: Pferde Ost nah
+  latitude: 48.221458
+  longitude: 11.959075
+  radius: 72
+  passive: true
+  icon: mdi:fence
+- name: Pferde Ost fern
+  latitude: 48.221978
+  longitude: 11.961182
+  radius: 97
+  passive: true
+  icon: mdi:fence
+- name: Pferde Stall
+  latitude: 48.221109
+  longitude: 11.958023
+  radius: 34
+  passive: true
+  icon: mdi:fence
+template:
+- triggers:
+  - trigger: state
+    entity_id: sensor.tag_pferd_1_area
+    to:
+    - Nord
+    - Ost nah
+    - Ost fern
+    - Stall
+  - trigger: state
+    entity_id: sensor.tag_pferd_1_area
+    not_to:
+    - Nord
+    - Ost nah
+    - Ost fern
+    - Stall
+    for:
+      minutes: 10
+  variables:
+    bereiche:
+      Nord:
+      - 48.222988
+      - 11.957377
+      - 121
+      Ost nah:
+      - 48.221458
+      - 11.959075
+      - 72
+      Ost fern:
+      - 48.221978
+      - 11.961182
+      - 97
+      Stall:
+      - 48.221109
+      - 11.958023
+      - 34
+    neu: '{{ trigger.to_state.state }}'
+    gueltig: '{{ neu in bereiche }}'
+  sensor:
+  - name: Pferd 1 Bereich
+    unique_id: pferde_tracker_pferd_1_bereich
+    icon: mdi:horse-variant
+    state: '{{ neu if gueltig else ''nicht gehört'' }}'
+    attributes:
+      zuletzt: '{{ neu if gueltig else this.attributes.get(''zuletzt'', ''unbekannt'') }}'
+      zuletzt_gesehen: '{{ now().isoformat() if gueltig else this.attributes.get(''zuletzt_gesehen'') }}'
+      latitude: '{% set ort = neu if gueltig else this.attributes.get(''zuletzt'', ''unbekannt'') %}{{ bereiche[ort][0] if ort in bereiche else none }}'
+      longitude: '{% set ort = neu if gueltig else this.attributes.get(''zuletzt'', ''unbekannt'') %}{{ bereiche[ort][1] if ort in bereiche else none }}'
+      gps_accuracy: '{% set ort = neu if gueltig else this.attributes.get(''zuletzt'', ''unbekannt'') %}{{ bereiche[ort][2] if ort in bereiche else none }}'
+      quelle: sensor.tag_pferd_1_area
+- triggers:
+  - trigger: state
+    entity_id: sensor.tag_pferd_2_area
+    to:
+    - Nord
+    - Ost nah
+    - Ost fern
+    - Stall
+  - trigger: state
+    entity_id: sensor.tag_pferd_2_area
+    not_to:
+    - Nord
+    - Ost nah
+    - Ost fern
+    - Stall
+    for:
+      minutes: 10
+  variables:
+    bereiche:
+      Nord:
+      - 48.222988
+      - 11.957377
+      - 121
+      Ost nah:
+      - 48.221458
+      - 11.959075
+      - 72
+      Ost fern:
+      - 48.221978
+      - 11.961182
+      - 97
+      Stall:
+      - 48.221109
+      - 11.958023
+      - 34
+    neu: '{{ trigger.to_state.state }}'
+    gueltig: '{{ neu in bereiche }}'
+  sensor:
+  - name: Pferd 2 Bereich
+    unique_id: pferde_tracker_pferd_2_bereich
+    icon: mdi:horse-variant
+    state: '{{ neu if gueltig else ''nicht gehört'' }}'
+    attributes:
+      zuletzt: '{{ neu if gueltig else this.attributes.get(''zuletzt'', ''unbekannt'') }}'
+      zuletzt_gesehen: '{{ now().isoformat() if gueltig else this.attributes.get(''zuletzt_gesehen'') }}'
+      latitude: '{% set ort = neu if gueltig else this.attributes.get(''zuletzt'', ''unbekannt'') %}{{ bereiche[ort][0] if ort in bereiche else none }}'
+      longitude: '{% set ort = neu if gueltig else this.attributes.get(''zuletzt'', ''unbekannt'') %}{{ bereiche[ort][1] if ort in bereiche else none }}'
+      gps_accuracy: '{% set ort = neu if gueltig else this.attributes.get(''zuletzt'', ''unbekannt'') %}{{ bereiche[ort][2] if ort in bereiche else none }}'
+      quelle: sensor.tag_pferd_2_area
