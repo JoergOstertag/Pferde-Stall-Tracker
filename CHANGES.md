@@ -1,6 +1,7 @@
 # CHANGES
 
 ## 2026-12-21
+- Marktübersicht der Tags (Knopfzellen- und Akku-Tags, Kaufempfehlung) von 03-tags nach docs/recherche/08-kosten/tags/README.md verschoben; 03-tags behält Batterielaufzeit, Akku-Bewertung und passive Alternativen; Werkzeuge, Tests und Links angepasst; neuer Test tests/test_links.py prüft alle relativen Links
 - Tag-Tabellen in 03-tags (Marktübersicht, wiederaufladbare Tags) nach günstigstem Euro-Preis sortiert; tools/kosten_tabellen.py sortiert jetzt beide Dokumente, nur Tabellen mit Preisspalte, wertet bei mehreren Angeboten das günstigste; tools/preise_euro.py sortiert danach mit + Tests
 - Kostentabellen überarbeitet: jede Kategorie nur einmal (Tags, Eigenbau-Tag, ESP32-Boards, Fertiggeräte 230 V/Solar, Antennen, Strom, Netzwerk), innerhalb der Kategorien nach Kosten sortiert (Quellen nach Gesamtpreis inkl. Versand/Zoll), Preise ohne Zeilenumbruch; neues tools/kosten_tabellen.py (von tools/preise_gesamt.py aufgerufen) + Tests
 - Tag-Preise um AliExpress- und Amazon.de-Angebote ergänzt (Preisquellen 51–58: Holyiot, Feasycom FSC-BP108B, Blue Charm BC04P/BC05, Minew E9), mit Euro und Gesamtpreis inkl. Versand/Zoll; Tag-Marktübersicht (03-tags) ergänzt

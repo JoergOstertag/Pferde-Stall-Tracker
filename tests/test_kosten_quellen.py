@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 KOSTEN = ROOT / "docs/recherche/08-kosten/README.md"
-TAGS = ROOT / "docs/recherche/03-tags/README.md"
+TAGS = ROOT / "docs/recherche/08-kosten/tags/README.md"
 FERTIG = ROOT / "docs/recherche/06-stationen/fertiggeraete.md"
 SECTION = "### Quellen zu den Preisen"
 
