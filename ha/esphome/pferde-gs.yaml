@@ -6,7 +6,7 @@ substitutions:
   name: pferde-gs
   friendly_name: Pferde GS
   bereich: Garage Süd
-  ort: Unterstand Bewegungsstall Süd
+  ort: Liegebereich Garage (innen)
   antenne: intern
 packages:
   station: !include 'common/station-esp32c6-wifi.yaml'

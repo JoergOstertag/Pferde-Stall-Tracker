@@ -5,18 +5,18 @@
 ## Phase 1 (nur Gebäude)
 
 Für den ersten Versuch (siehe [Anforderungen → Phase 1](../01-anforderungen/README.md#phase-1--erster-versuch))
-genügen 7 Stationen. Alle hängen an einem Gebäude oder an einem Futterautomaten,
+genügen 7 Stationen. Alle hängen an einem Gebäude oder an einer Futterstation,
 dort ist Strom vorhanden (Vorgabe Nutzer: nichts frei im Feld):
 
 | Station | Montageort | Antenne | Standort |
 |---|---|---|---|
 | N1 | Gebäude West | Yagi Richtung Nordwiese West | Koppeln Nord |
-| N2 | Reithalle Nordwand | Yagi Richtung Nordwiese Ost | Koppeln Nord |
-| OF | Reithalle Ostwand | Yagi Richtung Wiese A fern | Koppeln Ost |
-| ON | Reithalle Ostwand unten | Panel Richtung Wiese A nah (125°) | Koppeln Ost |
-| HO | Futterautomat F4 an K11 | Platinenantenne (ESP32-C6) | Heubereich östlich der Halle |
-| HN | Futterautomat F1 nördlich vom Bewegungsstall | Platinenantenne (ESP32-C6) | Heubereich Nord |
-| GS | Unterstand Bewegungsstall Süd | Platinenantenne (ESP32-C6) | Garage Süd |
+| N2 | Reithalle Nordwand (Mitte) | Yagi Richtung Nordwiese Ost | Koppeln Nord |
+| OF | Reithalle Ostwand (oben) | Yagi Richtung Wiese A fern | Koppeln Ost |
+| ON | Reithalle Ostwand (unten) | Panel Richtung Wiese A nah (125°) | Koppeln Ost |
+| HO | Futterstation F2 in K11 (Mitte) | Platinenantenne (ESP32-C6) | Heubereich östlich der Halle |
+| HN | Futterstation F5 am Hof-Nord | Platinenantenne (ESP32-C6) | Heubereich Nord |
+| GS | im Liegebereich Garage | Platinenantenne (ESP32-C6) | Garage Süd |
 
 **Braucht man Yagi-Antennen?** Abgeschätzt mit [`tools/funkbudget.py`](../../../tools/funkbudget.py)
 (Tag 4 dBm, 1M-PHY, mit Körperdämpfung und Reserve):
@@ -33,13 +33,28 @@ Die kleine Reichweite ist dort sogar ein Vorteil, weil die Standorte nur wenige
 10 m auseinander liegen. Für die **Koppeln** braucht es Richtantennen, also ein
 Board mit Antennenanschluss (z. B. Olimex ESP32-POE-ISO-EA).
 
-**Futterautomaten:** Die kleinen Gebäude F1–F6 stammen aus dem Plan des Nutzers
-([plan-nutzer-hof.png](../img/plan-nutzer-hof.png)). Er wurde über Reithalle und
-Bewegungsstall verortet ([`tools/hofplan.py`](../../../tools/hofplan.py), ca. ±2 m).
-Dass es die Futterautomaten sind, ist eine **Vermutung** und muss bestätigt werden.
+**Futterstationen und Hofgebäude** kommen aus OpenStreetMap. Der Nutzer hat sie
+dort eingetragen ([Plan](../img/plan-nutzer-hof.png)), geladen werden sie mit
+[`tools/osm_hof.py`](../../../tools/osm_hof.py) nach
+[`osm-hof.json`](../05-gelaende/osm-hof.json) (© OSM-Mitwirkende, ODbL):
 
-**Risiko:** HO und ON/OF liegen nahe beieinander. Ein Pferd in K11 steht vor den
-Richtantennen von OF/ON. Damit Bermuda es dem Heubereich zuordnet, muss der
+| Kurzname | OSM-Name | Lage |
+|---|---|---|
+| F1, F2, F3 | Futterstation | in K11 (Heubereich östlich der Halle) |
+| F4 | Futterstation | Hof östlich vom Bewegungsstall |
+| F5, F6 | Futterstation | Hof-Nord (Heubereich Nord) |
+| F7 | Futterstation in Krankenbox | Hof |
+| – | Liegebereich Garage | = Standort **Garage Süd** (westlich K12) |
+| – | Miste, Unterstand, Putzbereich, Futterbereich Alte Pferde, Liegebereich Halle | Hof |
+
+**Hinweis Kartenbild:** Das ältere OSM-Kartenbild im Hintergrund der Pläne zeigt
+die Gebäude ca. 9 m weiter westlich als die aktuellen OSM-Daten. Die aktuellen
+Daten passen zu den GPS-Zaunpunkten (Zaunpunkt 23 liegt an der Reithalle). Aus
+dem Bild abgelesene Hof-Punkte werden deshalb korrigiert (`RASTER_DX` in
+[`tools/phase1.py`](../../../tools/phase1.py)).
+
+**Risiko:** HO und ON/OF liegen nahe beieinander. Ein Pferd in K11 steht direkt vor
+den Richtantennen von OF/ON an der Reithallen-Ostwand. Damit Bermuda es dem Heubereich zuordnet, muss der
 RSSI-Offset der Richtantennen stimmen (siehe [ha/README.md](../../../ha/README.md)).
 
 ![Phase 1 Standorte](../img/phase1-bereiche.png)

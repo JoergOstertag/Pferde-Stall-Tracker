@@ -66,12 +66,12 @@ python3 tools/ha_config.py
 | Station | HA-Bereich | Montageort | Antenne | Hardware |
 |---|---|---|---|---|
 | pferde-n1 | Koppeln Nord | Gebäude West | Yagi | Olimex ESP32-POE-ISO-EA, LAN/PoE |
-| pferde-n2 | Koppeln Nord | Reithalle Nordwand | Yagi | Olimex ESP32-POE-ISO-EA, LAN/PoE |
-| pferde-of | Koppeln Ost | Reithalle Ostwand | Yagi | Olimex ESP32-POE-ISO-EA, LAN/PoE |
-| pferde-on | Koppeln Ost | Reithalle Ostwand unten | Panel | Olimex ESP32-POE-ISO-EA, LAN/PoE |
-| pferde-ho | Heubereich östlich der Halle | Futterautomat F4 an K11 | Platine | ESP32-C6, WLAN, USB-Netzteil |
-| pferde-hn | Heubereich Nord | Futterautomat F1 | Platine | ESP32-C6, WLAN, USB-Netzteil |
-| pferde-gs | Garage Süd | Unterstand Bewegungsstall Süd | Platine | ESP32-C6, WLAN, USB-Netzteil |
+| pferde-n2 | Koppeln Nord | Reithalle Nordwand (Mitte) | Yagi | Olimex ESP32-POE-ISO-EA, LAN/PoE |
+| pferde-of | Koppeln Ost | Reithalle Ostwand (oben) | Yagi | Olimex ESP32-POE-ISO-EA, LAN/PoE |
+| pferde-on | Koppeln Ost | Reithalle Ostwand (unten) | Panel | Olimex ESP32-POE-ISO-EA, LAN/PoE |
+| pferde-ho | Heubereich östlich der Halle | Futterstation F2 in K11 | Platine | ESP32-C6, WLAN, USB-Netzteil |
+| pferde-hn | Heubereich Nord | Futterstation F5 am Hof-Nord | Platine | ESP32-C6, WLAN, USB-Netzteil |
+| pferde-gs | Garage Süd | im Liegebereich Garage | Platine | ESP32-C6, WLAN, USB-Netzteil |
 
 Die HA-Bereiche „Koppeln Nord“, „Koppeln Ost“, „Heubereich Nord“,
 „Heubereich östlich der Halle“ und „Garage Süd“ vorher anlegen

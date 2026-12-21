@@ -17,7 +17,7 @@ Bewegungsstall Brandt, Harrain – Mittelpunkt ca. 48.2220 N / 11.9585 E.
 ## Phase 1 (erster Versuch)
 
 Nur wissen, **an welchem Standort das Pferd ist**: Garage Süd, Heubereich Nord, Heubereich östlich der Halle,
-Koppeln Nord, Koppeln Ost. 7 Stationen nur an Gebäuden und Futterautomaten, keine Feldstation. Details: [Phase 1](docs/recherche/01-anforderungen/README.md#phase-1--erster-versuch)
+Koppeln Nord, Koppeln Ost. 7 Stationen nur an Gebäuden und Futterstationen, keine Feldstation. Details: [Phase 1](docs/recherche/01-anforderungen/README.md#phase-1--erster-versuch)
 
 ## Aktueller Favorit (Konzept)
 
@@ -33,6 +33,6 @@ Die Recherche ist nach Themen gegliedert, Übersicht: [`docs/recherche/README.md
 - [Ortungstechnik](docs/recherche/02-ortungstechnik/README.md) · [Tags](docs/recherche/03-tags/README.md) · [Stromversorgung](docs/recherche/04-stromversorgung/README.md)
 - [Gelände und Koppeln](docs/recherche/05-gelaende/README.md) · [Stationen](docs/recherche/06-stationen/README.md) · [Datenverbindung](docs/recherche/07-datenverbindung/README.md) · [Kosten](docs/recherche/08-kosten/README.md)
 
-Werkzeuge: `tools/zonenplan.py` (Zonenplan zeichnen), `tools/koppeln.py` (Koppeln aus Zaun-Eckpunkten), `tools/phase1.py` (Phase-1-Bereiche), `tools/geodaten_holen.py` (amtliche Geodaten laden), `tools/tag_laufzeit.py` (Batterielaufzeit Tag schätzen). Home Assistant + Bermuda: [`ha/`](ha/README.md), erzeugt mit `tools/ha_config.py`. Tests: `python3 -m unittest discover -s tests` (u. a. Konsistenz der Preisquellen-Tabelle).
+Werkzeuge: `tools/zonenplan.py` (Zonenplan zeichnen), `tools/koppeln.py` (Koppeln aus Zaun-Eckpunkten), `tools/phase1.py` (Phase-1-Bereiche), `tools/geodaten_holen.py` (amtliche Geodaten laden), `tools/tag_laufzeit.py` (Batterielaufzeit Tag schätzen). Hofgebäude/Futterstationen aus OSM: `tools/osm_hof.py`. Home Assistant + Bermuda: [`ha/`](ha/README.md), erzeugt mit `tools/ha_config.py`. Tests: `python3 -m unittest discover -s tests` (u. a. Konsistenz der Preisquellen-Tabelle).
 
 Siehe auch [TODO.md](TODO.md) und [CHANGES.md](CHANGES.md).

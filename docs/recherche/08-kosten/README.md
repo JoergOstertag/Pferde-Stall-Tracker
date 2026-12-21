@@ -5,7 +5,8 @@
 
 > ⚠️ **RECHERCHE / RICHTWERTE:** Die Preise stammen von Shop- und Newsseiten, die
 > bei der Recherche am 2026-12-20 gefunden wurden. Manche Angebote sind älter.
-> Preise schwanken, Versand und Zoll sind meist nicht enthalten. Mit *Schätzung*
+> Preise schwanken. Versand und Zoll sind in der Spalte „Gesamt ca.“ der
+> [Preisquellen](#quellen-zu-den-preisen) eingerechnet, in den übrigen Tabellen nicht. Mit *Schätzung*
 > markierte Werte habe ich ohne konkrete Fundstelle angesetzt.
 
 ### Komponenten
@@ -73,66 +74,80 @@ Praxistest mit 1–2 Stationen (ca. 50–150 €) klärt, ob der Intervallbetrie
 
 ### Quellen zu den Preisen
 
-Preise wie bei der Recherche am 2026-12-20 gefunden, ohne Versand und Zoll.
+Spalte „Preis“: wie bei der Recherche am 2026-12-20 gefunden, ohne Versand und Zoll.
 „–“ = auf der Seite kein Preis gefunden. Euro-Werte in Klammern umgerechnet mit
 1 US$ ≈ 0,87 €, 1 £ ≈ 1,15 €, 1 AU$ ≈ 0,57 € (*Schätzung*, nicht tagesaktuell; `tools/preise_euro.py`). Die Nummern [n] verweisen aus den
 Tabellen oben, aus der [Tag-Marktübersicht](../03-tags/README.md) und aus den
 [Fertiggeräten](../06-stationen/fertiggeraete.md) hierher.
 
-| Nr. | Produkt | Preis | Einheit / Bemerkung | Händler | Link |
-|---|---|---|---|---|---|
-| **Tags** | | | | | |
-| 1 | Holyiot BLE-Beacon, wasserdicht, Long Range | 4–8 US$ (≈ 3,40–6,90 €) | je Stück, Alibaba-Staffelpreis | Alibaba (China) | [alibaba.com](https://www.alibaba.com/product-introduction/Holyiot-Location-Tracking-Waterproof-Long-Range_1600851889229.html) |
-| 14 | Wasserdichter nRF52810-Beacon (BLE 5.0) mit Beschleunigungssensor | ab 4,28 US$ (≈ 3,70 €) | je Stück, ab 2 Stück | bestsuppliers (China) | [bestsuppliers.com](https://bestsuppliers.com/products/tngquwwfuhbr/waterproof-iot-programmable-bluetooth-beacon-accelerometer-indooroutdoor-nrf52810-ble-50-beacon) |
-| 16 | AblueTech nRF52 Silikon-Beacon (CR2477/CR2450, IP67) | 4,69 US$ (≈ 4,00 €) | je Stück, ab 5 Stück | bestsuppliers (China) | [bestsuppliers.com](https://bestsuppliers.com/products/vrwuwsygotog/nrf52-silicon-ble-beacon-waterproof-message-push-bluetooth-beacon-tracker-5) |
-| 19 | MOKOSmart H2A (CR2477, nur IP65) | ca. 14 US$ (≈ 12 €) | je Stück | ozrobotics | [ozrobotics.com](https://ozrobotics.com/shop/location-navigation-beacon/) |
-| 18 | MOKOSmart M2 Asset Beacon (nRF52811, CR2477, IP67) | ca. 15 US$ (≈ 13 €) | je Stück, Versand aus China | ozrobotics | [ozrobotics.com](https://ozrobotics.com/shop/waterproof-asset-tracking-beacon/) |
-| 17 | Holyiot 21011 (CR2032, nur ca. 180 Tage Laufzeit) | ca. 15–20 € | je Stück, div. Händler | electropi (Indien) | [electropi.in](https://www.electropi.in/holyiot-21011-nrf52810-portable-iot-device-outdoor-ibeacon-tracking-without-ear) |
-| 20 | KKM K5 (CR2477, IP67) | 23,32 £ (≈ 27 €) | je Stück, nur Firmenkunden | BeaconZone (UK) | [beaconzone.co.uk](https://www.beaconzone.co.uk/K5Beacon) |
-| 2 | Minew MBM01 Ultra-Long-Range | 51 US$ (≈ 44 €) | 2 Stück (ca. 25 US$ (≈ 22 €) je Stück) | Walmart (USA) | [walmart.com](https://www.walmart.com/c/kp/nrf52840-module) |
-| 3 | Minew MBM01 (Herstellerseite, Datenblatt) | – | Herstellerangaben: bis 600 m, bis 10 Jahre | Minew | [minew.com](https://www.minew.com/product/mbm01-ultra-long-range-beacon/) |
-| 21 | Wellcore W908 (CR2477, wasserdicht) | 25,18 £ (≈ 29 €) | je Stück, nur Firmenkunden | BeaconZone (UK) | [beaconzone.co.uk](https://www.beaconzone.co.uk/wellcore) |
-| 22 | Confidex Viking Slim (BLE 5.1, NFC, CR2477, IP67) | 25,90 € | je Stück, EU, ca. 3 Wochen Lieferzeit | shopnfc | [shopnfc.com](https://shopnfc.com/en/bluetooth-low-energy/498-confidex-viking-slim-bluetooth-low-energy-beacon-ip67.html) |
-| 4 | Blue Charm BC04P-MultiBeacon (Coded PHY, CR2477) | 114,99 US$ (≈ 100 €) | 3er-Pack (ca. 38 US$ (≈ 33 €) je Stück) | Newegg (USA) | [newegg.com](https://www.newegg.com/p/0Z2-06S3-00CV1) |
-| 25 | RuuviTag Pro (CR2477T, IP67) | 49,90 € | je Stück | Ruuvi, Galaxus | [ruuvi.com](https://ruuvi.com/ruuvitag-pro/) |
-| 5 | Rodsum AC-BLE-T110G (nRF52840, Coded PHY) | 56 £ (≈ 64 €) | je Stück, nur Firmenkunden | BeaconZone (UK) | [beaconzone.co.uk](https://www.beaconzone.co.uk/AC-BLE-T110G) |
-| 23 | Minew E7 (IP67) | – | | Galaxus (DE/CH) | [galaxus.de](https://www.galaxus.de/en/s1/product/minew-technologies-e7-no-sensor-location-beacon-ibeacon-and-eddystone-home-automation-22566524) |
-| 24 | Lansitec B005 (2 × CR2477, IP68) | – | | iot-shop.de | [iot-shop.de](https://iot-shop.de/en/shop/la-100-02395-lansitec-100-02395-b005-bluetooth-beacon-7148) |
-| **Eigenbau-Tag** | | | | | |
-| 15 | Nordic nRF52840 BLE-Modul (MDBT50Q-1MV2) | 8,95 US$ (≈ 7,70 €) | je Stück | SparkFun (USA) | [sparkfun.com](https://www.sparkfun.com/products/21605) |
-| **Stationen** | | | | | |
-| 6 | ESP32-C3 SuperMini | 2,50–5 € | je Stück | eBay (z. B. Brauer-Elektronik) | [ebay.de](https://www.ebay.de/itm/305643662394) |
-| 26 | TinyS3 / FeatherS3 (ESP32-S3 mit u.FL) | 13–15 € | je Stück, netto | EXP Tech | [exp-tech.de](https://exp-tech.de/en/products/tinys3-esp32-s3-with-u-fl) |
-| 7 | ESP32-S3 PowerFeather | 30 US$ (≈ 26 €) | Board; passendes kleines Solarpanel 22 US$ (≈ 19 €) | CNX Software (Bericht) | [cnx-software.com](https://www.cnx-software.com/2024/04/19/esp32-s3-powerfeather-board-supports-up-to-18v-dc-for-solar-panel-input/) |
-| **Antennen** | | | | | |
-| 27 | Yagi-Richtantenne 2,4 GHz, 10 Elemente, 14,5 dBi | ca. 30–48 € | Spanne zusammen mit [28] | eBay | [ebay.de](https://www.ebay.de/itm/134424961399) |
-| 28 | LPRS YAGI-14-2.4G | ca. 30–48 € | Spanne zusammen mit [27] | RS Online (DE) | [de.rs-online.com](https://de.rs-online.com/web/p/wifi-antennen/7839634) |
-| **Solar und Akku** | | | | | |
-| 8 | Solarmodul 12 V 30 W monokristallin | 23–116 € | Spanne zusammen mit [9], günstiger Einzelhandel | aceflex | [aceflex.de](https://www.aceflex.de/produkt/solarmodul-12v-30watt-monokristallin/) |
-| 9 | Seeit Solarmodul 30 W | 23–116 € | Spanne zusammen mit [8], Markenware | RS Online (AT) | [at.rs-online.com](https://at.rs-online.com/web/p/solarpanels/2864039) |
-| 10 | Sunset Solarmodul-Set PV30 (mit Laderegler) | 245 € | Set | Bauhaus | [bauhaus.info](https://www.bauhaus.info/solarstrom-photovoltaik/sunset-solarmodul-set-pv10/p/21890707) |
-| 11 | Q-Batteries LiFePO4 12,8 V 12 Ah | ca. 35–56 € | Spanne zusammen mit [12] | eBay | [ebay.de](https://www.ebay.de/itm/306398716624) |
-| 12 | Anvolan LiFePO4 12 V 7/10/20 Ah | ca. 35–56 € | Spanne zusammen mit [11] | eBay (Anvolan-Shop) | [ebay.de](https://www.ebay.de/str/anvolanbrandstore/Computer-Tablets-Netzwerk/_i.html) |
-| **Rückkanal** | | | | | |
-| 13 | TP-Link Pharos CPE210 (Outdoor-AP 2,4 GHz, 9 dBi, PoE) | ca. 39–45 € | je Stück, Preisvergleich | heise Preisvergleich | [preisvergleich.heise.de](https://preisvergleich.heise.de/tp-link-pharos-cpe210-a1189570.html) |
-| **Fertiggeräte 230 V** (siehe [Fertiggeräte](../06-stationen/fertiggeraete.md)) | | | | | |
-| 29 | Shelly Outdoor Plug S Gen3 (IP44, BLE-Gateway) | 30,82 € | je Stück, Herstellershop | Shelly | [shelly.com](https://www.shelly.com/de/products/shelly-outdoor-plug-s-gen3) |
-| 30 | Shelly Outdoor Plug S Gen3 | ab ca. 15,19 € | günstigstes Angebot, meist 17–19 € | heise Preisvergleich | [preisvergleich.heise.de](https://preisvergleich.heise.de/shelly-outdoor-plug-s-gen3-a3414365.html) |
-| 31 | Shelly Plug S Gen3 (ESPHome-Gerätedatenbank, Flash-Hinweise) | – | nur Info | ESPHome | [devices.esphome.io](https://devices.esphome.io/devices/Shelly-Plug-S-Gen3) |
-| 32 | Shelly 1 Gen3 (230 V, BLE) | 18,45 € | je Stück, Herstellershop | Shelly | [shelly.com](https://shelly.com/de/products/shelly-1-gen3) |
-| 33 | Shelly 1 Gen3 | ca. 10–22 € | Spanne der Händler | Geizhals | [geizhals.de](https://geizhals.de/shelly-1-gen3-a3201743.html) |
-| 34 | Sonoff R2 Box, IP66, 152 × 100 × 48 mm | 6,90 € | je Stück | BerryBase | [berrybase.de](https://www.berrybase.de/sonoff-r2-box-wasserdichtes-ip66-gehaeuse-aus-pc-v0-transparent-152-x-100-x-48-mm) |
-| 35 | Olimex ESP32-POE-ISO | 24,95 € | je Stück, Herstellershop | Olimex | [olimex.com](https://www.olimex.com/Products/IoT/ESP32/ESP32-POE-ISO/) |
-| 36 | Olimex BOX-ESP32-POE-ISO (Kunststoff, ohne IP-Angabe) | 8,50 € | je Stück | Olimex | [olimex.com](https://olimex.com/Products/IoT/ESP32/BOX-ESP32-POE-ISO) |
-| 37 | GL.iNet GL-S10 BLE-Gateway (nur innen, PoE) | 59,90 € | netto | GL.iNet EU-Shop | [store-eu.gl-inet.com](https://store-eu.gl-inet.com/products/gl-s10-bluetooth-iot-gateway) |
-| **Fertiggeräte Solar** | | | | | |
-| 38 | SN1 Solar Node (ESP32-C3, IP67, ESPHome) | 49,99 US$ (≈ 43 €) | je Stück, ohne Akkus, über Tindie | CNX Software (Bericht) | [cnx-software.com](https://www.cnx-software.com/2026/04/07/sn1-solar-node-an-esp32-c3-based-board-with-ip67-enclosure-solar-charging-esphome-firmware/) |
-| 39 | Heltec Solar Kit 868 MHz (5-W-Panel, ohne Board/Akkus) | 108,90 € | je Stück | openelab (EU) | [openelab.io](https://openelab.io/de/products/heltec-waterproof-solar-kit-outdoor-meshtastic-meshcore-2-4g-lora) |
-| 40 | Heltec Solar Kit für Dev-Boards | 42,94–45,20 US$ (≈ 37–39 €) | je Stück, Herstellershop | Heltec | [heltec.org](https://heltec.org/product-category/solar) |
-| 41 | LILYGO T-Solar Kit (spritzwassergeschützt) | 25,34 US$ (≈ 22 €) | ausverkauft | LILYGO | [lilygo.cc](https://lilygo.cc/products/t-solar-kit) |
-| 42 | LILYGO T-Solar Kit | 61,55 € | inkl. MwSt. | openelab (EU) | [openelab.io](https://openelab.io/products/lilygo-t-solar-kit-charging-expansion-board) |
-| 43 | RAK WisMesh Unify Enclosure (IP65, Solar-Variante) | 29–52 US$ (≈ 25–45 €) | je nach Variante | RAKwireless | [store.rakwireless.com](https://store.rakwireless.com/products/wismesh-unify-enclosure) |
-| 44 | DFRobot Outdoor Solar Power Kit 10 W (KIT0210) | 74,65 AU$ (≈ 43 €) | inkl. GST | Core Electronics (AU) | [core-electronics.com.au](https://core-electronics.com.au/catalog/product/view/sku/KIT0210) |
+**Gesamtpreis inkl. Versand und Zoll** (Spalte „Gesamt ca.“, berechnet mit
+[`tools/preise_gesamt.py`](../../../tools/preise_gesamt.py)) für **eine Bestellung**
+der angegebenen Menge nach Deutschland. In Klammern steht die Herkunft des Händlers:
+- **DE/EU:** Preis brutto + Versand (Schätzung 5 € DE, 8 € EU). Nettopreise + 19 % MwSt.
+- **Nicht-EU (CN, US, UK, IN, AU):** seit 1.7.2026 **3 € Zoll je Warenart** bei
+  Sendungen unter 150 € ([IHK](https://www.ihk.de/rhein-neckar/international/export-import/einfuhr/zoelle-fuer-kleinsendungen-aus-drittstaaten-seit-1-juli-2026--4882662),
+  [EU-Kommission](https://commission.europa.eu/news-and-media/news/ensuring-fairness-and-safety-eur3-customs-duty-low-value-parcels-2026-06-29_de)),
+  dazu **19 % Einfuhrumsatzsteuer** auf Ware + Versand + Zoll und ca. **6 €
+  Bearbeitungsgebühr** des Paketdienstes (*Schätzung*). Versand (*Schätzung*):
+  CN 8 €, UK 15 €, IN 15 €, US 20 €, AU 25 €.
+- **Mehrere Stück in einer Sendung** verteilen Versand, Zoll und Gebühr. Beispiel:
+  10 billige Tags aus China zu je 4 € kosten (40 + 8 + 3) × 1,19 + 6 ≈ **67 €**, also
+  ca. **6,70 € je Tag** statt ca. 23 € bei Einzelbestellung.
+
+| Nr. | Produkt | Preis | Gesamt ca. inkl. Versand/Zoll | Einheit / Bemerkung | Händler | Link |
+| --- | --- | --- | --- | --- | --- | --- |
+| **Tags** |  |  |  |  |  |  |
+| 1 | Holyiot BLE-Beacon, wasserdicht, Long Range | 4–8 US$ (≈ 3,40–6,90 €) | 23–27 € (CN) | je Stück, Alibaba-Staffelpreis | Alibaba (China) | [alibaba.com](https://www.alibaba.com/product-introduction/Holyiot-Location-Tracking-Waterproof-Long-Range_1600851889229.html) |
+| 14 | Wasserdichter nRF52810-Beacon (BLE 5.0) mit Beschleunigungssensor | ab 4,28 US$ (≈ 3,70 €) | 23 € (CN) | je Stück, ab 2 Stück | bestsuppliers (China) | [bestsuppliers.com](https://bestsuppliers.com/products/tngquwwfuhbr/waterproof-iot-programmable-bluetooth-beacon-accelerometer-indooroutdoor-nrf52810-ble-50-beacon) |
+| 16 | AblueTech nRF52 Silikon-Beacon (CR2477/CR2450, IP67) | 4,69 US$ (≈ 4,00 €) | 24 € (CN) | je Stück, ab 5 Stück | bestsuppliers (China) | [bestsuppliers.com](https://bestsuppliers.com/products/vrwuwsygotog/nrf52-silicon-ble-beacon-waterproof-message-push-bluetooth-beacon-tracker-5) |
+| 19 | MOKOSmart H2A (CR2477, nur IP65) | ca. 14 US$ (≈ 12 €) | 33 € (CN) | je Stück | ozrobotics | [ozrobotics.com](https://ozrobotics.com/shop/location-navigation-beacon/) |
+| 18 | MOKOSmart M2 Asset Beacon (nRF52811, CR2477, IP67) | ca. 15 US$ (≈ 13 €) | 35 € (CN) | je Stück, Versand aus China | ozrobotics | [ozrobotics.com](https://ozrobotics.com/shop/waterproof-asset-tracking-beacon/) |
+| 17 | Holyiot 21011 (CR2032, nur ca. 180 Tage Laufzeit) | ca. 15–20 € | 45–51 € (IN) | je Stück, div. Händler | electropi (Indien) | [electropi.in](https://www.electropi.in/holyiot-21011-nrf52810-portable-iot-device-outdoor-ibeacon-tracking-without-ear) |
+| 20 | KKM K5 (CR2477, IP67) | 23,32 £ (≈ 27 €) | 60 € (UK) | je Stück, nur Firmenkunden | BeaconZone (UK) | [beaconzone.co.uk](https://www.beaconzone.co.uk/K5Beacon) |
+| 2 | Minew MBM01 Ultra-Long-Range | 51 US$ (≈ 44 €) | 86 € (US) | 2 Stück (ca. 25 US$ (≈ 22 €) je Stück) | Walmart (USA) | [walmart.com](https://www.walmart.com/c/kp/nrf52840-module) |
+| 3 | Minew MBM01 (Herstellerseite, Datenblatt) | – | – | Herstellerangaben: bis 600 m, bis 10 Jahre | Minew | [minew.com](https://www.minew.com/product/mbm01-ultra-long-range-beacon/) |
+| 21 | Wellcore W908 (CR2477, wasserdicht) | 25,18 £ (≈ 29 €) | 62 € (UK) | je Stück, nur Firmenkunden | BeaconZone (UK) | [beaconzone.co.uk](https://www.beaconzone.co.uk/wellcore) |
+| 22 | Confidex Viking Slim (BLE 5.1, NFC, CR2477, IP67) | 25,90 € | 34 € (EU) | je Stück, EU, ca. 3 Wochen Lieferzeit | shopnfc | [shopnfc.com](https://shopnfc.com/en/bluetooth-low-energy/498-confidex-viking-slim-bluetooth-low-energy-beacon-ip67.html) |
+| 4 | Blue Charm BC04P-MultiBeacon (Coded PHY, CR2477) | 114,99 US$ (≈ 100 €) | 152 € (US) | 3er-Pack (ca. 38 US$ (≈ 33 €) je Stück) | Newegg (USA) | [newegg.com](https://www.newegg.com/p/0Z2-06S3-00CV1) |
+| 25 | RuuviTag Pro (CR2477T, IP67) | 49,90 € | 58 € (EU) | je Stück | Ruuvi, Galaxus | [ruuvi.com](https://ruuvi.com/ruuvitag-pro/) |
+| 5 | Rodsum AC-BLE-T110G (nRF52840, Coded PHY) | 56 £ (≈ 64 €) | 104 € (UK) | je Stück, nur Firmenkunden | BeaconZone (UK) | [beaconzone.co.uk](https://www.beaconzone.co.uk/AC-BLE-T110G) |
+| 23 | Minew E7 (IP67) | – | – |  | Galaxus (DE/CH) | [galaxus.de](https://www.galaxus.de/en/s1/product/minew-technologies-e7-no-sensor-location-beacon-ibeacon-and-eddystone-home-automation-22566524) |
+| 24 | Lansitec B005 (2 × CR2477, IP68) | – | – |  | iot-shop.de | [iot-shop.de](https://iot-shop.de/en/shop/la-100-02395-lansitec-100-02395-b005-bluetooth-beacon-7148) |
+| **Eigenbau-Tag** |  |  |  |  |  |  |
+| 15 | Nordic nRF52840 BLE-Modul (MDBT50Q-1MV2) | 8,95 US$ (≈ 7,70 €) | 43 € (US) | je Stück | SparkFun (USA) | [sparkfun.com](https://www.sparkfun.com/products/21605) |
+| **Stationen** |  |  |  |  |  |  |
+| 6 | ESP32-C3 SuperMini | 2,50–5 € | 7,50–10 € (DE) | je Stück | eBay (z. B. Brauer-Elektronik) | [ebay.de](https://www.ebay.de/itm/305643662394) |
+| 26 | TinyS3 / FeatherS3 (ESP32-S3 mit u.FL) | 13–15 € | 20–23 € (DE) | je Stück, netto | EXP Tech | [exp-tech.de](https://exp-tech.de/en/products/tinys3-esp32-s3-with-u-fl) |
+| 7 | ESP32-S3 PowerFeather | 30 US$ (≈ 26 €) | 64 € (US) | Board; passendes kleines Solarpanel 22 US$ (≈ 19 €) | CNX Software (Bericht) | [cnx-software.com](https://www.cnx-software.com/2024/04/19/esp32-s3-powerfeather-board-supports-up-to-18v-dc-for-solar-panel-input/) |
+| **Antennen** |  |  |  |  |  |  |
+| 27 | Yagi-Richtantenne 2,4 GHz, 10 Elemente, 14,5 dBi | ca. 30–48 € | 35–53 € (DE) | Spanne zusammen mit [28] | eBay | [ebay.de](https://www.ebay.de/itm/134424961399) |
+| 28 | LPRS YAGI-14-2.4G | ca. 30–48 € | 35–53 € (DE) | Spanne zusammen mit [27] | RS Online (DE) | [de.rs-online.com](https://de.rs-online.com/web/p/wifi-antennen/7839634) |
+| **Solar und Akku** |  |  |  |  |  |  |
+| 8 | Solarmodul 12 V 30 W monokristallin | 23–116 € | 28–121 € (DE) | Spanne zusammen mit [9], günstiger Einzelhandel | aceflex | [aceflex.de](https://www.aceflex.de/produkt/solarmodul-12v-30watt-monokristallin/) |
+| 9 | Seeit Solarmodul 30 W | 23–116 € | 31–124 € (EU) | Spanne zusammen mit [8], Markenware | RS Online (AT) | [at.rs-online.com](https://at.rs-online.com/web/p/solarpanels/2864039) |
+| 10 | Sunset Solarmodul-Set PV30 (mit Laderegler) | 245 € | 250 € (DE) | Set | Bauhaus | [bauhaus.info](https://www.bauhaus.info/solarstrom-photovoltaik/sunset-solarmodul-set-pv10/p/21890707) |
+| 11 | Q-Batteries LiFePO4 12,8 V 12 Ah | ca. 35–56 € | 40–61 € (DE) | Spanne zusammen mit [12] | eBay | [ebay.de](https://www.ebay.de/itm/306398716624) |
+| 12 | Anvolan LiFePO4 12 V 7/10/20 Ah | ca. 35–56 € | 40–61 € (DE) | Spanne zusammen mit [11] | eBay (Anvolan-Shop) | [ebay.de](https://www.ebay.de/str/anvolanbrandstore/Computer-Tablets-Netzwerk/_i.html) |
+| **Rückkanal** |  |  |  |  |  |  |
+| 13 | TP-Link Pharos CPE210 (Outdoor-AP 2,4 GHz, 9 dBi, PoE) | ca. 39–45 € | 44–50 € (DE) | je Stück, Preisvergleich | heise Preisvergleich | [preisvergleich.heise.de](https://preisvergleich.heise.de/tp-link-pharos-cpe210-a1189570.html) |
+| **Fertiggeräte 230 V** (siehe [Fertiggeräte](../06-stationen/fertiggeraete.md)) |  |  |  |  |  |  |
+| 29 | Shelly Outdoor Plug S Gen3 (IP44, BLE-Gateway) | 30,82 € | 39 € (EU) | je Stück, Herstellershop | Shelly | [shelly.com](https://www.shelly.com/de/products/shelly-outdoor-plug-s-gen3) |
+| 30 | Shelly Outdoor Plug S Gen3 | ab ca. 15,19 € | 20 € (DE) | günstigstes Angebot, meist 17–19 € | heise Preisvergleich | [preisvergleich.heise.de](https://preisvergleich.heise.de/shelly-outdoor-plug-s-gen3-a3414365.html) |
+| 31 | Shelly Plug S Gen3 (ESPHome-Gerätedatenbank, Flash-Hinweise) | – | – | nur Info | ESPHome | [devices.esphome.io](https://devices.esphome.io/devices/Shelly-Plug-S-Gen3) |
+| 32 | Shelly 1 Gen3 (230 V, BLE) | 18,45 € | 26 € (EU) | je Stück, Herstellershop | Shelly | [shelly.com](https://shelly.com/de/products/shelly-1-gen3) |
+| 33 | Shelly 1 Gen3 | ca. 10–22 € | 15–27 € (DE) | Spanne der Händler | Geizhals | [geizhals.de](https://geizhals.de/shelly-1-gen3-a3201743.html) |
+| 34 | Sonoff R2 Box, IP66, 152 × 100 × 48 mm | 6,90 € | 12 € (DE) | je Stück | BerryBase | [berrybase.de](https://www.berrybase.de/sonoff-r2-box-wasserdichtes-ip66-gehaeuse-aus-pc-v0-transparent-152-x-100-x-48-mm) |
+| 35 | Olimex ESP32-POE-ISO | 24,95 € | 33 € (EU) | je Stück, Herstellershop | Olimex | [olimex.com](https://www.olimex.com/Products/IoT/ESP32/ESP32-POE-ISO/) |
+| 36 | Olimex BOX-ESP32-POE-ISO (Kunststoff, ohne IP-Angabe) | 8,50 € | 16 € (EU) | je Stück | Olimex | [olimex.com](https://olimex.com/Products/IoT/ESP32/BOX-ESP32-POE-ISO) |
+| 37 | GL.iNet GL-S10 BLE-Gateway (nur innen, PoE) | 59,90 € | 79 € (EU) | netto | GL.iNet EU-Shop | [store-eu.gl-inet.com](https://store-eu.gl-inet.com/products/gl-s10-bluetooth-iot-gateway) |
+| **Fertiggeräte Solar** |  |  |  |  |  |  |
+| 38 | SN1 Solar Node (ESP32-C3, IP67, ESPHome) | 49,99 US$ (≈ 43 €) | 85 € (US) | je Stück, ohne Akkus, über Tindie | CNX Software (Bericht) | [cnx-software.com](https://www.cnx-software.com/2026/04/07/sn1-solar-node-an-esp32-c3-based-board-with-ip67-enclosure-solar-charging-esphome-firmware/) |
+| 39 | Heltec Solar Kit 868 MHz (5-W-Panel, ohne Board/Akkus) | 108,90 € | 117 € (EU) | je Stück | openelab (EU) | [openelab.io](https://openelab.io/de/products/heltec-waterproof-solar-kit-outdoor-meshtastic-meshcore-2-4g-lora) |
+| 40 | Heltec Solar Kit für Dev-Boards | 42,94–45,20 US$ (≈ 37–39 €) | 63–66 € (CN) | je Stück, Herstellershop | Heltec | [heltec.org](https://heltec.org/product-category/solar) |
+| 41 | LILYGO T-Solar Kit (spritzwassergeschützt) | 25,34 US$ (≈ 22 €) | 45 € (CN) | ausverkauft | LILYGO | [lilygo.cc](https://lilygo.cc/products/t-solar-kit) |
+| 42 | LILYGO T-Solar Kit | 61,55 € | 70 € (EU) | inkl. MwSt. | openelab (EU) | [openelab.io](https://openelab.io/products/lilygo-t-solar-kit-charging-expansion-board) |
+| 43 | RAK WisMesh Unify Enclosure (IP65, Solar-Variante) | 29–52 US$ (≈ 25–45 €) | 49–73 € (CN) | je nach Variante | RAKwireless | [store.rakwireless.com](https://store.rakwireless.com/products/wismesh-unify-enclosure) |
+| 44 | DFRobot Outdoor Solar Power Kit 10 W (KIT0210) | 74,65 AU$ (≈ 43 €) | 90 € (AU) | inkl. GST | Core Electronics (AU) | [core-electronics.com.au](https://core-electronics.com.au/catalog/product/view/sku/KIT0210) |
 
 Bei [8]/[9] und [11]/[12] wurde nur die gemeinsame Preisspanne notiert, nicht
 der Einzelpreis je Händler.
