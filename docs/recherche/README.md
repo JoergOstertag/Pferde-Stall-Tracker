@@ -10,7 +10,7 @@
 | [03 Tags](03-tags/README.md) | Batterielaufzeit des Tags, Marktübersicht wasserdichter BLE-Tags |
 | [04 Stromversorgung](04-stromversorgung/README.md) | Solar, Akku, Panelgröße, fertige Solar-Boards |
 | [05 Gelände](05-gelaende/README.md) | Lage, Kartenlinks, Koppeln aus Zaun-Eckpunkten, [Geodaten](05-gelaende/geodaten.md) |
-| [06 Stationen](06-stationen/README.md) | Standorte, Varianten, Abdeckung |
+| [06 Stationen](06-stationen/README.md) | Standorte, Varianten, Abdeckung, [fertige Geräte (230 V / Solar)](06-stationen/fertiggeraete.md) |
 | [07 Datenverbindung](07-datenverbindung/README.md) | WLAN/ESP-NOW zur Basis, Reichweite, Montagehöhe |
 | [08 Kosten](08-kosten/README.md) | Preise, Gesamtkosten |
 | [Quellen](quellen.md) | allgemeine Quellen |

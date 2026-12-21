@@ -28,7 +28,8 @@ Projekt ist in der **Recherchephase**.
 - [ ] WLAN-Abdeckung an der Koppel prüfen
 - [ ] Entscheidung: Stationen im Intervallbetrieb oder Dauerbetrieb
 - [ ] Anzahl Pferde klären (Anzahl Tags)
-- [ ] Praxistest-Hardware bestellen (2 Tags, 1–2 Stationen)
+- [ ] Praxistest-Hardware bestellen (2 Tags, 1–2 Stationen); Kandidaten: Olimex ESP32-POE-ISO-EA (Yagi-Stationen), Shelly Outdoor Plug S Gen3 (Stall), SN1 Solar Node (Feld)
+- [ ] Testen, ob die Shelly-Firmware fremde BLE-Beacons mit RSSI weitergibt (ohne Umflashen)
 - [ ] Stromverbrauch ESP32 (WLAN + BLE-Scan) real messen
 - [ ] Energiebilanz Winter berechnen (Panelgröße, Akkukapazität)
 - [ ] Testkauf: 2–3 MOKOSmart M2 + einige Billig-Tags (AblueTech/Holyiot CR2477)
