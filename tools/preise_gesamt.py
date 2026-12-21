@@ -8,6 +8,7 @@ Es ist idempotent (die Spalte wird bei jedem Lauf neu berechnet).
 
 Aufruf aus dem Repo-Hauptverzeichnis (nach tools/preise_euro.py):
     python3 tools/preise_gesamt.py
+Am Ende werden alle Tabellen nach Kosten sortiert (tools/kosten_tabellen.py).
 
 Rechenregeln (Stand 2026-12, Lieferung nach Deutschland, Privatkauf):
 - Händler in DE/EU: Preis brutto + Versand (Schätzung je Herkunft).
@@ -19,7 +20,11 @@ Rechenregeln (Stand 2026-12, Lieferung nach Deutschland, Privatkauf):
 Versandkosten sind SCHÄTZUNGEN je Herkunftsland, keine Shop-Angaben.
 """
 import re
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import kosten_tabellen as kt   # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 KOSTEN = ROOT / "docs/recherche/08-kosten/README.md"
@@ -88,8 +93,13 @@ def total_cell(nr, price_cell, unit_cell):
 
 
 def update(text):
-    """Fügt die Gesamt-Spalte in die Quellentabelle ein bzw. berechnet sie neu."""
-    head, sep, rest = text.partition(SECTION)
+    """Fügt die Gesamt-Spalte in die Quellentabelle ein bzw. berechnet sie neu.
+
+    Danach werden alle Tabellen nach Kosten sortiert (tools/kosten_tabellen.py).
+    Geschützte Leerzeichen aus dieser Sortierung werden vorher zurückgewandelt,
+    damit die Preis-Muster hier mit normalen Leerzeichen arbeiten können.
+    """
+    head, sep, rest = kt.normalize(text).partition(SECTION)
     lines = rest.split("\n")
     out = []
     for line in lines:
@@ -110,7 +120,7 @@ def update(text):
         else:                                   # Zwischenüberschrift
             cells = cells[:1] + [""] * 6
         out.append("| " + " | ".join(cells) + " |")
-    return head + sep + "\n".join(out)
+    return kt.process(head + sep + "\n".join(out))
 
 
 def main():
