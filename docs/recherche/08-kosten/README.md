@@ -50,6 +50,7 @@ Sortiert mit [`tools/kosten_tabellen.py`](../../../tools/kosten_tabellen.py).
 | **Geodaten** |  |  |  |
 | Luftbild, Flurstücke, Relief (Bayern OpenData) | 0 € | CC BY 4.0 | [Geodaten](../05-gelaende/geodaten.md) |
 
+Marktübersicht der Tags mit Kaufempfehlung: [Marktübersicht Tags](tags/README.md).
 Übersicht aller Fertiggeräte (230 V und Solar): [Fertige ESP32-Stationen](../06-stationen/fertiggeraete.md).
 
 ### Grobe Gesamtkosten (Schätzung)
@@ -120,7 +121,7 @@ die Shopseiten selbst ließen sich von hier nicht öffnen. Preise dort schwanken
 stark (Aktionen, Neukundenrabatt) und gelten oft ohne Batterie: vor dem Kauf prüfen.
 „–“ = auf der Seite kein Preis gefunden. Euro-Werte in Klammern umgerechnet mit
 1 US$ ≈ 0,87 €, 1 £ ≈ 1,15 €, 1 AU$ ≈ 0,57 € (*Schätzung*, nicht tagesaktuell; `tools/preise_euro.py`). Die Nummern [n] verweisen aus den
-Tabellen oben, aus der [Tag-Marktübersicht](../03-tags/README.md) und aus den
+Tabellen oben, aus der [Marktübersicht Tags](tags/README.md) und aus den
 [Fertiggeräten](../06-stationen/fertiggeraete.md) hierher.
 
 **Gesamtpreis inkl. Versand und Zoll** (Spalte „Gesamt ca.“, berechnet mit

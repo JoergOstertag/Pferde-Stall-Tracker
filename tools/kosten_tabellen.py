@@ -1,7 +1,7 @@
 """Sortiert die Preistabellen in den Recherche-Dokumenten nach Kosten.
 
 Dokumente: docs/recherche/08-kosten/README.md (alle Tabellen) und
-docs/recherche/03-tags/README.md (Tag-Tabellen). Nur Tabellen mit einer
+docs/recherche/08-kosten/tags/README.md (Marktübersicht Tags). Nur Tabellen mit einer
 Preisspalte werden angefasst, z. B. Laufzeit-Tabellen bleiben, wie sie sind.
 
 Vorgabe des Nutzers: Die Kostentabellen sollen nach Kosten sortiert sein, und
@@ -33,7 +33,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 KOSTEN = ROOT / "docs/recherche/08-kosten/README.md"
-TAGS = ROOT / "docs/recherche/03-tags/README.md"
+TAGS = ROOT / "docs/recherche/08-kosten/tags/README.md"
 FILES = [KOSTEN, TAGS]
 NBSP = "\u00a0"
 # Wortverbinder (unsichtbar): verhindert den Umbruch nach dem Strich in "64–68 €"

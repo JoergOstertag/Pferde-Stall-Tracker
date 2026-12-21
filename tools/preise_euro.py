@@ -23,6 +23,7 @@ FILES = [
     ROOT / "docs/recherche/08-kosten/README.md",
     ROOT / "docs/recherche/06-stationen/fertiggeraete.md",
     ROOT / "docs/recherche/03-tags/README.md",
+    ROOT / "docs/recherche/08-kosten/tags/README.md",
 ]
 # Euro je Einheit der Fremdwährung (Schätzung, Stand Recherche 2026-12)
 KURSE = {"US$": 0.87, "£": 1.15, "AU$": 0.57}
