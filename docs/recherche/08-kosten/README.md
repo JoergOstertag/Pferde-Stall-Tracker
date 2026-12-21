@@ -22,7 +22,11 @@
 | **Stationen** | | | |
 | ESP32-C3 SuperMini | 2,50–5 € | sehr billig, kleine Antenne → besser eine Variante mit externer Antenne | [6] |
 | ESP32-S3 PowerFeather (Solar-/Akku-Management) | 30 US$ (+ kleines Solarpanel 22 US$) | für den Intervallbetrieb | [7] |
-| SN1 Solar Node (IP67, Panel im Deckel) | Preis nicht gefunden | | – |
+| SN1 Solar Node (ESP32-C3, IP67, Panel im Deckel, ESPHome) | 49,99 US$ | fertig, ohne 18650-Akkus; Panel klein → Intervallbetrieb | [38] |
+| Heltec Solar Kit (5-W-Panel, 1–4 × 18650, wasserdicht), ohne Board | 42,94–45,20 US$ / 108,90 € (EU) | für Heltec V3/V4 (ESP32-S3) | [39][40] |
+| **Fertige Netzstation:** Shelly Outdoor Plug S Gen3 (IP44, 230 V) | ca. 15–31 € | interne Antenne → nur Stall/kurze Wege | [29][30] |
+| **Fertige Netzstation:** Shelly 1 Gen3 + Sonoff-IP66-Box | ca. 17–29 € | 230 V-Anschluss durch Elektrofachkraft | [32][33][34] |
+| **Fertige Netzstation:** Olimex ESP32-POE-ISO(-EA) + Box | ca. 33 € | PoE, ESPHome, EA-Variante mit Antennenanschluss | [35][36] |
 | Solarmodul 30 W, 12 V | 23–116 € | günstiger Einzelhandel bis Markenware | [8][9] |
 | Solarset 30 W mit Laderegler | 245 € (Baumarkt) | auch deutlich günstigere Sets erhältlich | [10] |
 | LiFePO4 12 V 12 Ah | ca. 35–56 € | | [11][12] |
@@ -31,6 +35,8 @@
 | TP-Link CPE210 (Outdoor-AP 2,4 GHz, 9 dBi, PoE) | ca. 39–45 € | für Richtfunk vom Hof entlang des Feldwegs | [13] |
 | **Geodaten** | | | |
 | Luftbild, Flurstücke, Relief (Bayern OpenData) | 0 € | CC BY 4.0 | [Geodaten](../05-gelaende/geodaten.md) |
+
+Übersicht aller Fertiggeräte (230 V und Solar): [Fertige ESP32-Stationen](../06-stationen/fertiggeraete.md).
 
 ### Grobe Gesamtkosten (Schätzung)
 
@@ -69,7 +75,8 @@ Praxistest mit 1–2 Stationen (ca. 50–150 €) klärt, ob der Intervallbetrie
 
 Preise wie bei der Recherche am 2026-12-20 gefunden, ohne Versand und Zoll.
 „–“ = auf der Seite kein Preis gefunden. Die Nummern [n] verweisen aus den
-Tabellen oben und aus der [Tag-Marktübersicht](../03-tags/README.md) hierher.
+Tabellen oben, aus der [Tag-Marktübersicht](../03-tags/README.md) und aus den
+[Fertiggeräten](../06-stationen/fertiggeraete.md) hierher.
 
 | Nr. | Produkt | Preis | Einheit / Bemerkung | Händler | Link |
 |---|---|---|---|---|---|
@@ -107,6 +114,24 @@ Tabellen oben und aus der [Tag-Marktübersicht](../03-tags/README.md) hierher.
 | 12 | Anvolan LiFePO4 12 V 7/10/20 Ah | ca. 35–56 € | Spanne zusammen mit [11] | eBay (Anvolan-Shop) | [ebay.de](https://www.ebay.de/str/anvolanbrandstore/Computer-Tablets-Netzwerk/_i.html) |
 | **Rückkanal** | | | | | |
 | 13 | TP-Link Pharos CPE210 (Outdoor-AP 2,4 GHz, 9 dBi, PoE) | ca. 39–45 € | je Stück, Preisvergleich | heise Preisvergleich | [preisvergleich.heise.de](https://preisvergleich.heise.de/tp-link-pharos-cpe210-a1189570.html) |
+| **Fertiggeräte 230 V** (siehe [Fertiggeräte](../06-stationen/fertiggeraete.md)) | | | | | |
+| 29 | Shelly Outdoor Plug S Gen3 (IP44, BLE-Gateway) | 30,82 € | je Stück, Herstellershop | Shelly | [shelly.com](https://www.shelly.com/de/products/shelly-outdoor-plug-s-gen3) |
+| 30 | Shelly Outdoor Plug S Gen3 | ab ca. 15,19 € | günstigstes Angebot, meist 17–19 € | heise Preisvergleich | [preisvergleich.heise.de](https://preisvergleich.heise.de/shelly-outdoor-plug-s-gen3-a3414365.html) |
+| 31 | Shelly Plug S Gen3 (ESPHome-Gerätedatenbank, Flash-Hinweise) | – | nur Info | ESPHome | [devices.esphome.io](https://devices.esphome.io/devices/Shelly-Plug-S-Gen3) |
+| 32 | Shelly 1 Gen3 (230 V, BLE) | 18,45 € | je Stück, Herstellershop | Shelly | [shelly.com](https://shelly.com/de/products/shelly-1-gen3) |
+| 33 | Shelly 1 Gen3 | ca. 10–22 € | Spanne der Händler | Geizhals | [geizhals.de](https://geizhals.de/shelly-1-gen3-a3201743.html) |
+| 34 | Sonoff R2 Box, IP66, 152 × 100 × 48 mm | 6,90 € | je Stück | BerryBase | [berrybase.de](https://www.berrybase.de/sonoff-r2-box-wasserdichtes-ip66-gehaeuse-aus-pc-v0-transparent-152-x-100-x-48-mm) |
+| 35 | Olimex ESP32-POE-ISO | 24,95 € | je Stück, Herstellershop | Olimex | [olimex.com](https://www.olimex.com/Products/IoT/ESP32/ESP32-POE-ISO/) |
+| 36 | Olimex BOX-ESP32-POE-ISO (Kunststoff, ohne IP-Angabe) | 8,50 € | je Stück | Olimex | [olimex.com](https://olimex.com/Products/IoT/ESP32/BOX-ESP32-POE-ISO) |
+| 37 | GL.iNet GL-S10 BLE-Gateway (nur innen, PoE) | 59,90 € | netto | GL.iNet EU-Shop | [store-eu.gl-inet.com](https://store-eu.gl-inet.com/products/gl-s10-bluetooth-iot-gateway) |
+| **Fertiggeräte Solar** | | | | | |
+| 38 | SN1 Solar Node (ESP32-C3, IP67, ESPHome) | 49,99 US$ | je Stück, ohne Akkus, über Tindie | CNX Software (Bericht) | [cnx-software.com](https://www.cnx-software.com/2026/04/07/sn1-solar-node-an-esp32-c3-based-board-with-ip67-enclosure-solar-charging-esphome-firmware/) |
+| 39 | Heltec Solar Kit 868 MHz (5-W-Panel, ohne Board/Akkus) | 108,90 € | je Stück | openelab (EU) | [openelab.io](https://openelab.io/de/products/heltec-waterproof-solar-kit-outdoor-meshtastic-meshcore-2-4g-lora) |
+| 40 | Heltec Solar Kit für Dev-Boards | 42,94–45,20 US$ | je Stück, Herstellershop | Heltec | [heltec.org](https://heltec.org/product-category/solar) |
+| 41 | LILYGO T-Solar Kit (spritzwassergeschützt) | 25,34 US$ | ausverkauft | LILYGO | [lilygo.cc](https://lilygo.cc/products/t-solar-kit) |
+| 42 | LILYGO T-Solar Kit | 61,55 € | inkl. MwSt. | openelab (EU) | [openelab.io](https://openelab.io/products/lilygo-t-solar-kit-charging-expansion-board) |
+| 43 | RAK WisMesh Unify Enclosure (IP65, Solar-Variante) | 29–52 US$ | je nach Variante | RAKwireless | [store.rakwireless.com](https://store.rakwireless.com/products/wismesh-unify-enclosure) |
+| 44 | DFRobot Outdoor Solar Power Kit 10 W (KIT0210) | 74,65 AU$ | inkl. GST | Core Electronics (AU) | [core-electronics.com.au](https://core-electronics.com.au/catalog/product/view/sku/KIT0210) |
 
 Bei [8]/[9] und [11]/[12] wurde nur die gemeinsame Preisspanne notiert, nicht
 der Einzelpreis je Händler.

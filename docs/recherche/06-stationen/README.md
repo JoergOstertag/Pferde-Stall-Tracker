@@ -17,6 +17,9 @@ genügen 5 Stationen an Gebäuden, alle mit Netzstrom:
 
 ![Phase 1 Bereiche](../img/phase1-bereiche.png)
 
+Fertige Geräte mit Gehäuse und Stromversorgung (230 V oder Solar mit Panel und Akku),
+mit Preisen und Bestelllinks: [Fertige ESP32-Stationen](fertiggeraete.md).
+
 ### Vorgeschlagene Stationen
 
 An **allen Gebäuden lässt sich leicht Netzstrom anschließen** (Angabe des Nutzers).

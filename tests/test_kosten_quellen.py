@@ -3,7 +3,7 @@
 Prüft, dass
 - jede Quelle 1..N genau einmal als Tabellenzeile vorkommt (keine Lücken/Doppelungen),
 - jede Zeile einen Link enthält,
-- jede Referenz [n] aus den Kosten- und Tag-Tabellen eine Quellenzeile hat.
+- jede Referenz [n] aus den Kosten-, Tag- und Fertiggeräte-Tabellen eine Quellenzeile hat.
 """
 import re, unittest
 from pathlib import Path
@@ -11,6 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 KOSTEN = ROOT / "docs/recherche/08-kosten/README.md"
 TAGS = ROOT / "docs/recherche/03-tags/README.md"
+FERTIG = ROOT / "docs/recherche/06-stationen/fertiggeraete.md"
 SECTION = "### Quellen zu den Preisen"
 
 
@@ -46,7 +47,8 @@ class TestKostenQuellen(unittest.TestCase):
 
     def test_referenzen_aufloesbar(self):
         rows = source_rows()
-        refs = references(KOSTEN, before_section=True) | references(TAGS)
+        refs = (references(KOSTEN, before_section=True) | references(TAGS)
+                | references(FERTIG))
         self.assertTrue(refs, "keine Referenzen gefunden")
         self.assertLessEqual(refs, set(rows), f"fehlend: {refs - set(rows)}")
 
