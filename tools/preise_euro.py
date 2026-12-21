@@ -15,6 +15,9 @@ import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import kosten_tabellen as kt   # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[1]
 FILES = [
     ROOT / "docs/recherche/08-kosten/README.md",
@@ -64,9 +67,14 @@ def missing(text):
 def main(neu=False):
     for f in FILES:
         t = f.read_text(encoding="utf-8")
+        # sortierte Dokumente enthalten geschützte Leerzeichen: erst normalisieren,
+        # danach wieder sortieren/schützen (tools/kosten_tabellen.py)
+        new = kt.normalize(t)
         if neu:
-            t = EURO_RE.sub("", t)
-        new = annotate(t)
+            new = EURO_RE.sub("", new)
+        new = annotate(new)
+        if f in kt.FILES:
+            new = kt.process(new)
         if new != t:
             f.write_text(new, encoding="utf-8")
             print(f"aktualisiert: {f.relative_to(ROOT)}")
