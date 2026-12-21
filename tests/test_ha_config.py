@@ -132,11 +132,36 @@ class TestAusgabe(unittest.TestCase):
     def test_wlan_scan_vorgabe_nicht_ueberschrieben(self):
         # Mit WLAN setzt ESPHome window = interval (Koexistenz). Ein festes
         # kleines window (früher 30 ms) würde nur ca. 9 % der Zeit hören.
-        for f in ("station-olimex-wifi.yaml", "station-esp32c6-wifi.yaml"):
+        for f in ("station-olimex-wifi.yaml", "station-esp32c6-wifi.yaml",
+                  "station-xiao-esp32c6-wifi.yaml"):
             cfg = yaml.load((hc.HA / "esphome/common" / f).read_text(encoding="utf-8"), Loader=_Loader)
             sp = cfg["esp32_ble_tracker"]["scan_parameters"]
             self.assertNotIn("window", sp, f); self.assertNotIn("interval", sp, f)
             self.assertFalse(sp["active"])
+
+    def test_koppel_board_auswahl(self):
+        # Standard bleibt Olimex; XIAO nur mit WLAN, alle Pakete existieren
+        self.assertEqual(hc.KOPPEL_BOARD, "olimex")
+        xiao = hc.station_hw("xiao", "wlan")
+        self.assertEqual(xiao["yagi"], "station-xiao-esp32c6-wifi.yaml")
+        self.assertEqual(xiao["intern"], "station-esp32c6-wifi.yaml")
+        with self.assertRaises(ValueError):
+            hc.station_hw("xiao", "lan")
+        for f in hc.KOPPEL_HW.values():
+            self.assertTrue((hc.HA / "esphome/common" / f).exists(), f)
+
+    def test_xiao_antennenumschaltung(self):
+        # GPIO3 LOW = HF-Umschalter ein, GPIO14 HIGH = u.FL (Seeed-Wiki).
+        # Ohne das bliebe die Keramikantenne aktiv und die Yagi wirkungslos.
+        cfg = yaml.load((hc.HA / "esphome/common/station-xiao-esp32c6-wifi.yaml")
+                        .read_text(encoding="utf-8"), Loader=_Loader)
+        sw = {s["id"]: s for s in cfg["switch"]}
+        self.assertEqual(sw["rf_umschalter_ein"]["pin"], {"number": "GPIO3", "inverted": True})
+        self.assertEqual(sw["rf_umschalter_ein"]["restore_mode"], "ALWAYS_ON")
+        self.assertEqual(sw["antenne_extern"]["pin"], "GPIO14")
+        self.assertEqual(cfg["substitutions"]["antenne_extern"], "ALWAYS_ON")
+        self.assertEqual(cfg["esp32"]["board"], "seeed_xiao_esp32c6")
+        self.assertEqual(cfg["esp32"]["framework"]["type"], "esp-idf")
 
 
 if __name__ == "__main__":

@@ -35,7 +35,7 @@ knapp, wenn WLAN und BLE-Scan gleichzeitig laufen.
 |---|---|---|---|---|---|---|
 | TinyS3 / FeatherS3 (ESP32-S3 mit u.FL) | ESP32-S3 | WLAN | 13–⁠15 € | 20–⁠23 € | netto | [26] |
 | ESP32-DevKitC mit WROOM-32U | ESP32 | WLAN | 3,98 € | 24 € | u.FL, Antenne nicht dabei; eBay, Versand vermutlich aus China; ESPHome `board: esp32dev` | [63] |
-| Seeed XIAO ESP32C6 | ESP32-C6 | WLAN | 5,20 US$ (≈ 4,50 €) | 24 € | Keramikantenne **und** u.FL, Umschalten per GPIO 14 (in ESPHome einstellen); Preis von 2024 | [62] |
+| Seeed XIAO ESP32C6 | ESP32-C6 | WLAN | 5,20 US$ (≈ 4,50 €) | 24 € | Keramikantenne **und** u.FL, Umschalten per GPIO 3/14, [ESPHome-Vorlage](../../../../ha/esphome/common/station-xiao-esp32c6-wifi.yaml) fertig; Preis von 2024 | [62] |
 | **Olimex ESP32-POE-ISO-EA** | ESP32 | **LAN/PoE oder WLAN** | 32,65 € | 41 € | **Empfehlung**: gleiche Platine für erste Versuche (WLAN) und später LAN/PoE; ESPHome-Konfiguration fertig | [49] |
 | ESP32-S3 PowerFeather | ESP32-S3 | WLAN | 30 US$ (≈ 26 €) | 64 € | mit Solar-/Akku-Laderegler, für Solarstationen | [7] |
 
@@ -46,10 +46,15 @@ knapp, wenn WLAN und BLE-Scan gleichzeitig laufen.
 | HO, HN, GS (Hof) | 3 × ESP32-C6-DevKitC-1 oder C6 SuperMini, eine Bestellung | ca. 29–⁠32 € |
 | N1, N2, OF, ON (Koppeln) | 4 × Olimex ESP32-POE-ISO-EA, eine Bestellung | ca. 140 € |
 
-**Sparvariante Koppeln:** 4 × ESP32-DevKitC mit WROOM-32U kosten in einer Bestellung
-aus China ca. 38 € inkl. Versand und Zoll (eine Antenne ist nicht dabei). Sie können aber nur WLAN, für LAN/PoE später braucht
-es dann neue Boards. Die ESPHome-Konfiguration müsste dafür angepasst werden
-(`board: esp32dev`, kein Ethernet).
+**Sparvarianten Koppeln** (nur WLAN, für LAN/PoE später braucht es neue Boards):
+
+- **Seeed XIAO ESP32C6** mit u.FL: ESPHome-Vorlage fertig
+  ([station-xiao-esp32c6-wifi.yaml](../../../../ha/esphome/common/station-xiao-esp32c6-wifi.yaml)),
+  in `tools/ha_config.py` `KOPPEL_BOARD = "xiao"` setzen. Die Vorlage schaltet
+  beim Start auf die externe Antenne.
+- **ESP32-DevKitC mit WROOM-32U:** 4 Stück in einer Bestellung aus China ca. 38 €
+  inkl. Versand und Zoll, ohne Antenne. Eine ESPHome-Vorlage gibt es dafür noch
+  nicht (`board: esp32dev`, kein Ethernet).
 
 Fertige Geräte mit Gehäuse und Stromversorgung (Shelly, Olimex-Box, Solar-Kits):
 [Fertige Stationen](fertiggeraete.md).

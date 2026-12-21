@@ -42,6 +42,7 @@ Logik in [`tools/phase1.py`](../tools/phase1.py).
 | [`dashboards/pferde.yaml`](dashboards/pferde.yaml) | Dashboard mit Liste, Lageplan und Karte (erzeugt) |
 | [`esphome/pferde-*.yaml`](esphome/) | je Station eine ESPHome-Datei (erzeugt) |
 | [`esphome/common/station-olimex-wifi.yaml`](esphome/common/station-olimex-wifi.yaml) | Koppel-Stationen, **erste Versuche**: Olimex ESP32-POE-ISO-EA über WLAN, USB-Netzteil |
+| [`esphome/common/station-xiao-esp32c6-wifi.yaml`](esphome/common/station-xiao-esp32c6-wifi.yaml) | Alternative für Koppel-Stationen: Seeed XIAO ESP32C6 mit u.FL, nur WLAN, schaltet beim Start auf die externe Antenne (GPIO3/GPIO14) |
 | [`esphome/common/station-olimex-poe.yaml`](esphome/common/station-olimex-poe.yaml) | Koppel-Stationen, später: gleiche Platine über LAN/PoE |
 | [`esphome/common/station-esp32c6-wifi.yaml`](esphome/common/station-esp32c6-wifi.yaml) | Hof-Stationen: ESP32-C6 mit Platinenantenne über WLAN |
 | [`esphome/secrets.yaml.example`](esphome/secrets.yaml.example) | Vorlage für die Schlüssel |
@@ -73,6 +74,15 @@ an einer 230-V-Steckdose, WLAN über Powerline-WLAN-Access-Points nahe der Stati
 [Stationen](../docs/recherche/06-stationen/README.md#netzwerk-für-die-ersten-versuche-powerline-wlan-statt-lan-kabel)).
 Später auf LAN/PoE umsteigen: in [`tools/ha_config.py`](../tools/ha_config.py)
 `NETZ = "lan"` setzen und neu erzeugen, die Hardware bleibt gleich.
+
+**Billigere Koppel-Stationen mit Seeed XIAO ESP32C6:** in `tools/ha_config.py`
+`KOPPEL_BOARD = "xiao"` setzen und neu erzeugen. Das Board hat eine
+Keramikantenne und einen u.FL-Anschluss. Die Vorlage schaltet beim Start den
+HF-Umschalter ein (GPIO3 LOW) und wählt die externe Antenne (GPIO14 HIGH). In HA
+erscheint der Schalter „Externe Antenne“ zum Vergleichen, nach einem Neustart
+gilt wieder die Vorgabe (Substitution `antenne_extern: ALWAYS_ON`). Das XIAO
+kann nur WLAN: `KOPPEL_BOARD = "xiao"` mit `NETZ = "lan"` bricht mit einer
+Fehlermeldung ab.
 
 
 | Station | HA-Bereich | Montageort | Antenne | Hardware |

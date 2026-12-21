@@ -1,0 +1,112 @@
+# Gemeinsame ESPHome-Konfiguration für Stationen mit Seeed XIAO ESP32C6.
+# Hardware: Seeed XIAO ESP32C6 (Preisquelle [62]), WLAN über einen
+# Powerline-WLAN-AP in der Nähe, Strom über USB-C-Netzteil an 230 V.
+# Das Board hat eine Keramikantenne auf der Platine UND einen u.FL-Anschluss.
+# Damit passt es als günstige Alternative zum Olimex ESP32-POE-ISO-EA für die
+# Koppel-Stationen mit Yagi/Panel (nur WLAN, kein LAN/PoE).
+#
+# Antennenumschaltung (Seeed-Wiki, XIAO ESP32C6 "Getting Started"):
+#   GPIO3  = Versorgung des HF-Umschalters, LOW = Umschalter EIN
+#   GPIO14 = Antennenwahl, LOW = Keramikantenne, HIGH = u.FL (externe Antenne)
+# Ohne diese Einstellung bleibt die Keramikantenne aktiv und die Yagi wäre
+# wirkungslos. ESP32-C6 hat nur EIN Funkteil: die gewählte Antenne gilt für
+# BLE UND WLAN. Der WLAN-AP muss also im Strahl der Yagi oder sehr nah sein
+# (tools/phase1.py prüft Abstand und Winkel, AP_MAX_M).
+#
+# Substitution:
+#   antenne_extern: ALWAYS_ON  -> u.FL (Standard, für Yagi/Panel)
+#                   ALWAYS_OFF -> Keramikantenne (z. B. Vergleichstest)
+# Der Schalter "Externe Antenne" erscheint in HA und kann zum Testen
+# umgeschaltet werden; nach einem Neustart gilt wieder die Substitution.
+#
+# STATUS: Entwurf, mit `esphome config` geprüft, noch nicht auf echter
+# Hardware getestet (vor allem: schaltet die Antenne wirklich um?).
+
+substitutions:
+  antenne_extern: ALWAYS_ON
+
+esphome:
+  name: ${name}
+  friendly_name: ${friendly_name}
+  # Bermuda nimmt den HA-Bereich des nächsten Proxys als Standort des Tags
+  area: ${bereich}
+  comment: "${ort} (Antenne: ${antenne}, XIAO ESP32C6)"
+  on_boot:
+    # Früh beim Start (vor WLAN, Priorität 800 = direkt nach den GPIOs):
+    # erst den HF-Umschalter einschalten, kurz warten, dann die Antennenwahl
+    # noch einmal ausgeben. Laut Seeed-Forum braucht der Umschalter nach dem
+    # Einschalten einen Moment, sonst wird die Wahl nicht übernommen.
+    priority: 800
+    then:
+      - switch.turn_on: rf_umschalter_ein
+      - delay: 100ms
+      - lambda: id(antenne_extern).write_state(id(antenne_extern).state);
+
+esp32:
+  board: seeed_xiao_esp32c6
+  framework:
+    # esp-idf ist für den ESP32-C6 nötig und für den Bluetooth-Proxy empfohlen
+    type: esp-idf
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  # Stromsparen aus: sonst verpasst der Scanner Werbepakete
+  power_save_mode: none
+
+logger:
+  level: INFO
+
+api:
+  encryption:
+    key: !secret pferde_api_key
+
+# OTA-Updates verwenden automatisch den API-Schlüssel
+ota:
+  - platform: esphome
+
+switch:
+  # HF-Umschalter versorgen. "ein" heißt Pin LOW, daher inverted.
+  # Intern: soll immer an bleiben (laut Seeed-Forum auch mit Keramikantenne
+  # besserer Empfang, wenn der Umschalter versorgt ist).
+  - platform: gpio
+    id: rf_umschalter_ein
+    pin:
+      number: GPIO3
+      inverted: true
+    restore_mode: ALWAYS_ON
+    internal: true
+  # Antennenwahl: an = u.FL (externe Antenne), aus = Keramikantenne
+  - platform: gpio
+    id: antenne_extern
+    name: Externe Antenne
+    pin: GPIO14
+    restore_mode: ${antenne_extern}
+    entity_category: config
+
+esp32_ble_tracker:
+  scan_parameters:
+    # Passiv reicht: die Tags senden ihre Werbepakete von selbst.
+    active: false
+    # interval/window bewusst NICHT gesetzt: Mit WLAN setzt ESPHome window =
+    # interval, BLE hört dann immer, wenn WLAN gerade nicht sendet
+    # (Koexistenz). Feste Werte wie 320/30 ms würden nur ca. 9 % der Zeit hören.
+
+bluetooth_proxy:
+  active: false
+
+sensor:
+  - platform: uptime
+    name: Laufzeit
+  # Zeigt, ob der AP über die (vom AP weg zeigende) Richtantenne noch gut
+  # erreichbar ist; Ziel besser als -75 dBm (tools/phase1.py WIFI_MIN_DBM)
+  - platform: wifi_signal
+    name: WLAN-Signal
+    update_interval: 60s
+
+text_sensor:
+  - platform: version
+    name: ESPHome Version
+  - platform: wifi_info
+    ip_address:
+      name: IP-Adresse
