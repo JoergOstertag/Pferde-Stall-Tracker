@@ -1,6 +1,7 @@
 # CHANGES
 
 ## 2026-12-21
+- Home-Assistant-Konfiguration Phase 1 (ha/): Bermuda-Einrichtung, Package mit Zonen und Sensor je Pferd (Bereich, „nicht gehört“, zuletzt, Koordinaten), Dashboard mit Liste, Lageplan und OSM-Karte, ESPHome-Stationen (Olimex PoE, Bluetooth-Proxy); erzeugt mit tools/ha_config.py + Tests; mit check_config, esphome config und Live-Test in HA geprüft
 - Recherche fertige ESP32-Stationen mit Gehäuse: 230 V (Shelly, Olimex PoE) und Solar mit Panel/Akku (SN1, Heltec, LILYGO, RAK), mit Preisen und Bestelllinks (06-stationen/fertiggeraete.md, Preisquellen 29–44)
 - Nordwiese: 3 Nordkoppeln K1–K3 und Ecke K4 vom Nutzer bestätigt (tools/koppeln.py NORD_KOPPELN/CONFIRMED, Plan neu erzeugt, Tests); alte C/B-Nord/Süd-Teilung als veraltet markiert
 - Kosten: Quellen zu den Preisen als Tabelle (Produkt, Preis, Einheit, Händler, Link) + Konsistenztest tests/test_kosten_quellen.py

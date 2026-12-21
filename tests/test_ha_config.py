@@ -1,0 +1,119 @@
+"""Tests für tools/ha_config.py (Home-Assistant-/ESPHome-Konfiguration Phase 1)."""
+import math
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+import yaml
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+import ha_config as hc   # noqa: E402
+import koppeln as kp     # noqa: E402
+import phase1 as p1      # noqa: E402
+import zonenplan as zp   # noqa: E402
+
+# Mitte des Geländes (siehe docs/recherche/05-gelaende)
+SITE = (48.2218, 11.9590)
+
+
+def dist_m(a, b):
+    """Grober Abstand zweier WGS84-Punkte in Metern (für kurze Strecken)."""
+    dn = (a[0] - b[0]) * 111320
+    de = (a[1] - b[1]) * 111320 * math.cos(math.radians(a[0]))
+    return math.hypot(dn, de)
+
+
+class _Loader(yaml.SafeLoader):
+    """Lädt erzeugtes YAML inkl. ESPHome-Tag !include."""
+
+
+_Loader.add_constructor("!include", lambda l, n: ("include", l.construct_scalar(n)))
+
+
+class TestGeometrie(unittest.TestCase):
+    def test_umkehrung_pixel(self):
+        lat, lon = 48.2223, 11.9590
+        self.assertAlmostEqual(hc.px_to_latlon(*kp.to_px(lat, lon))[0], lat, places=7)
+        self.assertAlmostEqual(hc.px_to_latlon(*kp.to_px(lat, lon))[1], lon, places=7)
+
+    def test_schwerpunkt_quadrat(self):
+        (cx, cy), a = hc.polygon_centroid([(0, 0), (10, 0), (10, 10), (0, 10)])
+        self.assertAlmostEqual(cx, 5); self.assertAlmostEqual(cy, 5); self.assertAlmostEqual(a, 100)
+
+    def test_bereiche_auf_dem_gelaende(self):
+        geo = hc.area_geometry()
+        self.assertEqual(list(geo), list(p1.AREAS))
+        for a, g in geo.items():
+            self.assertLess(dist_m((g["lat"], g["lon"]), SITE), 500, a)
+            self.assertGreater(g["radius"], 10, a)
+
+    def test_lage_plausibel(self):
+        g = hc.area_geometry()
+        self.assertGreater(g["Nord"]["lat"], g["Stall"]["lat"])          # Nord liegt nördlich
+        self.assertGreater(g["Ost fern"]["lon"], g["Ost nah"]["lon"])    # fern liegt östlicher
+
+    def test_schwerpunkt_in_einer_koppel(self):
+        # Marker auf der Karte soll in einer Koppel des Bereichs liegen, nicht daneben
+        for a, g in hc.area_geometry().items():
+            self.assertTrue(any(zp.point_in_polygon(g["centre_px"], poly) for poly in g["polys"]), a)
+
+
+class TestEingaben(unittest.TestCase):
+    def test_slug(self):
+        self.assertEqual(hc.slug("Pferd Ölmühle 2"), "pferd_oelmuehle_2")
+
+    def test_ungueltige_id(self):
+        with tempfile.NamedTemporaryFile("w", suffix=".csv", delete=False, encoding="utf-8") as f:
+            f.write("id,name,bermuda_area_sensor\nPferd 1,Pferd 1,sensor.x_area\n")
+        with self.assertRaises(ValueError):
+            hc.load_horses(Path(f.name))
+
+    def test_stationen_passen_zu_phase1(self):
+        self.assertEqual(set(hc.STATION_AREA), set(p1.STATIONS))
+        for st, area in hc.STATION_AREA.items():
+            self.assertEqual(p1.guess_area([st]), area)
+
+
+class TestAusgabe(unittest.TestCase):
+    def setUp(self):
+        self.horses = hc.load_horses()
+        self.geo = hc.area_geometry()
+
+    def test_package(self):
+        pkg = hc.build_package(self.horses, self.geo)
+        self.assertEqual(len(pkg["zone"]), len(self.geo))
+        self.assertEqual(len(pkg["template"]), len(self.horses))
+        for h, t in zip(self.horses, pkg["template"]):
+            self.assertTrue(all(tr["entity_id"] == h["bermuda_area_sensor"] for tr in t["triggers"]))
+            self.assertIn("latitude", t["sensor"][0]["attributes"])
+
+    def test_dashboard(self):
+        dash = hc.build_dashboard(self.horses, self.geo)
+        cards = dash["views"][0]["cards"]
+        pic = next(c for c in cards if c["type"] == "picture-elements")
+        self.assertEqual(len(pic["elements"]), len(self.horses) * len(self.geo))
+        for e in pic["elements"]:
+            st = e["elements"][0]["style"]
+            for k in ("top", "left"):
+                self.assertTrue(0 <= float(st[k].rstrip("%")) <= 100, st)
+        karte = next(c for c in cards if c["type"] == "map")
+        # Zonen-IDs müssen zu den Zonennamen im Package passen
+        zone_ids = {f"zone.{hc.slug(z['name'])}" for z in hc.build_package(self.horses, self.geo)["zone"]}
+        self.assertLessEqual(zone_ids, {e["entity"] for e in karte["entities"]})
+
+    def test_dateien_aktuell(self):
+        # Die eingecheckten Dateien müssen dem Generator entsprechen
+        pkg = yaml.safe_load((hc.HA / "packages/pferde_tracker.yaml").read_text(encoding="utf-8"))
+        self.assertEqual(pkg, hc.build_package(self.horses, self.geo))
+        dash = yaml.safe_load((hc.HA / "dashboards/pferde.yaml").read_text(encoding="utf-8"))
+        self.assertEqual(dash, hc.build_dashboard(self.horses, self.geo))
+        for st in p1.STATIONS:
+            esp = yaml.load((hc.HA / f"esphome/pferde-{st.lower()}.yaml").read_text(encoding="utf-8"),
+                            Loader=_Loader)
+            self.assertEqual(esp["substitutions"]["bereich"], hc.STATION_AREA[st])
+            self.assertEqual(esp["packages"]["station"], ("include", "common/station-olimex-poe.yaml"))
+
+
+if __name__ == "__main__":
+    unittest.main()

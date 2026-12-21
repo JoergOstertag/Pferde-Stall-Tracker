@@ -9,6 +9,8 @@ Projekt ist in der **Recherchephase**.
 
 ## Später
 
+- [ ] Bermuda-Startwerte (Max. Radius, RSSI-Offsets der Yagi-Stationen) beim Ablauf-Test einstellen
+- [ ] Echte Pferde und Tag-Sensoren in ha/pferde.csv eintragen
 - [ ] Einzelpreise für Preisquellen [8]/[9] (Solarmodul) und [11]/[12] (LiFePO4) getrennt erfassen; Preise für Minew E7 und Lansitec B005 nachtragen
 - [ ] Zonengrenzen an Luftbild-Streifen/Zäune anpassen (Grenze C/B, Paddock östlich Hof, Gliederung Wiese A)
 - [ ] tools/geodaten_holen.py auf einem Rechner mit Internet ausführen und prüfen

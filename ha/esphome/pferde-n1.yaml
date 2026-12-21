@@ -1,0 +1,12 @@
+# AUTOMATISCH ERZEUGT mit tools/ha_config.py – nicht von Hand ändern.
+# Pferde in ha/pferde.csv pflegen, dann neu erzeugen.
+# STATUS: Entwurf für Phase 1, noch nicht mit echter Hardware getestet.
+
+substitutions:
+  name: pferde-n1
+  friendly_name: Pferde N1
+  bereich: Nord
+  ort: Gebäude West, Richtung Nordwiese West
+  antenne: yagi
+packages:
+  station: !include 'common/station-olimex-poe.yaml'
