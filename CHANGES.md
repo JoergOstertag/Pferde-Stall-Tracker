@@ -1,6 +1,7 @@
 # CHANGES
 
 ## 2026-12-21
+- 03-tags: Recherche, welche BLE-Tags mit ESPHome/Bermuda bekanntermaßen funktionieren (Holyiot nRF52810, Blue Charm BC04P/BC08, Feasycom, RuuviTag; ungeeignet: Nutale, AirTag/Tile/SmartTag) und worauf es ankommt (feste MAC oder iBeacon-Kennung)
 - Alle 63 Preisquellen nachgeprüft (nur Suchergebnisse, Shopseiten nicht erreichbar): neue Preise für [8], [9], [11], [12] (jetzt Einzelpreise statt gemeinsamer Spanne), [24], [26], [27], [28], [32] (Shelly 1 Gen3 13,99 €), [33], [45], [50], [59] (netto), [62] (Seeed-Shop), neu [64] XIAO ESP32C6 aus NL; ausverkauft [5], [21], [24]; Phase 1 jetzt ca. 555–660 € ohne Tags
 - Ursache veralteter Preise auf den Unterseiten behoben: tools/preise_gesamt.py übernimmt Preis und Gesamtpreis jetzt automatisch aus quellen.md in ESP-Boards und Zubehör (vorher von Hand abgeschrieben), Test
 - ESPHome-Vorlage für Seeed XIAO ESP32C6 als billigere Koppel-Station (ha/esphome/common/station-xiao-esp32c6-wifi.yaml): HF-Umschalter an (GPIO3 LOW), externe u.FL-Antenne (GPIO14 HIGH) beim Start, Schalter „Externe Antenne“ in HA; Auswahl in tools/ha_config.py mit KOPPEL_BOARD (Standard weiter Olimex), XIAO mit LAN wird abgelehnt; mit esphome config 2026.12 geprüft, Tests

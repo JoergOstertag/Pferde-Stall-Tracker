@@ -34,6 +34,7 @@ Projekt ist in der **Recherchephase**.
 - [ ] WLAN-Abdeckung an der Koppel prüfen
 - [ ] Entscheidung: Stationen im Intervallbetrieb oder Dauerbetrieb
 - [ ] Anzahl Pferde klären (Anzahl Tags)
+- [ ] Beim Praxistest prüfen, ob die gekauften Tags mit Bermuda stabil erkannt werden (feste MAC oder iBeacon-UUID? Sendeintervall 10 s einstellbar?), siehe 03-tags „Welche Tags funktionieren mit ESPHome und Bermuda?“
 - [ ] Praxistest-Hardware bestellen (2 Tags, 1–2 Stationen); Kandidaten: Olimex ESP32-POE-ISO-EA (Yagi-Stationen), ESP32-C6 mit Platinenantenne (Hof-Stationen)
 - [ ] Powerline vorab testen: ein Set an Router-Steckdose und an Gebäude West / Reithalle / Hof-Nord / Garage (gleiches Stromnetz? Zähler?)
 - [ ] Klären: Gibt es am Hof schon WLAN, das Futterstation F5 und den Liegebereich Garage erreicht? (dann AP-Hof-Nord/AP-Garage sparen)

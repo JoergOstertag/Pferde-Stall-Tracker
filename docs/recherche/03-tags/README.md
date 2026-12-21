@@ -68,3 +68,39 @@ wegen Selbstentladung höchstens 2 Jahre angesetzt):
   besser: mehrere Jahre ohne Eingriff, und der Batteriewechsel kostet ca. 1–2 €.
   Ein Akku-Tag lohnt sich nur, wenn man ihn ohnehin regelmäßig abnimmt,
   z. B. Halfter nur beim Weidegang.
+
+### Welche Tags funktionieren mit ESPHome und Bermuda?
+
+> Recherche 2026-12-21: Berichte aus dem Home-Assistant-Forum und Projektseiten,
+> **keine Herstellerfreigaben und nicht selbst getestet**.
+
+**Grundsätzlich:** Der ESPHome-`bluetooth_proxy` leitet jedes BLE-Werbepaket an
+Home Assistant weiter, egal von welchem Hersteller. Bermuda kann laut
+eigener Beschreibung jedes Gerät verfolgen, das Werbepakete sendet, nicht nur
+iBeacons ([Bermuda](https://github.com/agittins/bermuda)). Entscheidend ist
+deshalb nicht die Marke, sondern dass der Tag **wiedererkennbar** bleibt:
+
+- **feste MAC-Adresse** oder
+- **feste iBeacon-Kennung** (UUID + Major + Minor; Bermuda behandelt jede
+  Kombination als eigenen Tag) oder
+- bei Handys/Apple-Geräten ein **IRK** (Private BLE Device).
+
+Tags, deren Adresse sich ständig ändert und die keinen IRK herausgeben, lassen
+sich nicht zuverlässig verfolgen.
+
+| Tag | Bericht mit ESPHome / Bermuda | Bewertung für uns |
+|---|---|---|
+| **Holyiot nRF52810** (Knopf-Beacon) | ESPHome `ble_presence` mit iBeacon-UUID/Major/Minor, dazu Batterie und RSSI ([Forum](https://community.home-assistant.io/t/holyiot-nrf52810-with-push-button-question/765735)); UUID/Major/Minor per Holyiot-App änderbar ([Forum](https://community.home-assistant.io/t/holyiot-nrf52810/834609)) | **gut**: billig, gleiche Chip-Familie wie die CR2477-Holyiot-Tags der Marktübersicht |
+| **Blue Charm BC04P / BC08** (nRF52810) | Anwesenheit mit ESPHome in der Garage ([Forum](https://community.home-assistant.io/t/esphome-component-for-espresense-like-room-tracking/386678/39)); bei ESPresense „funktioniert einfach“ ([ESPresense](https://espresense.com/guides/enrolling-devices/), [Forum](https://community.home-assistant.io/t/espresense-and-motion-uuid-on-bluecharm-sensors/692941)) | **gut**, aber teuer (ca. 100 € für 3 Stück) |
+| **Feasycom** (Beacon von Amazon) | wird von ESPresense erkannt (Einzelbericht, [Forum](https://community.home-assistant.io/t/what-ble-beacons-can-android-app-detect/477732)) | **wahrscheinlich gut**, Bermuda nicht belegt |
+| **RuuviTag** | ESPHome hat eine eigene Sensor-Plattform `ruuvitag` (Temperatur, Batterie, RSSI); Werbepakete mit fester MAC | **funktioniert sicher**, aber teuer und sendet jede Sekunde |
+| Handy mit HA-Companion-App (iBeacon-Sender) oder IRK | funktioniert laut Bermuda-Beschreibung und Forum gut | nur zum **Testen** der Stationen, ohne Tag zu kaufen |
+| ⚠️ Nutale-Schlüsselfinder | erscheint nicht als iBeacon und verschwindet immer wieder aus dem Scan ([Forum](https://community.home-assistant.io/t/bermuda-bluetooth-ble-room-presence-and-tracking-custom-integration/625780?page=8)) | **ungeeignet** |
+| ⚠️ AirTag, Tile, Galaxy SmartTag | wechselnde Adressen, kein IRK für Fremdgeräte (für Bermuda nicht vorgesehen) | **ungeeignet** |
+
+**Folgerung:** Beim Kauf auf **iBeacon-Modus mit einstellbarer UUID/Major/Minor**
+oder feste MAC achten (bei Holyiot, Feasycom, Blue Charm, Minew, KKM per
+Hersteller-App einstellbar). Den Sendeintervall dort auf ca. 10 s stellen
+(Laufzeit, siehe oben). Für den Praxistest 2 billige Holyiot- oder
+Feasycom-Tags und als Referenz ein Blue Charm BC04P. Vor dem Kauf prüfen:
+Lässt sich der Intervall einstellen, und bleibt die MAC fest?
