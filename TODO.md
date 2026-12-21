@@ -3,14 +3,15 @@
 Projekt ist in der **Recherchephase**.
 
 ## Phase 1 (erster Versuch)
-- [ ] 7 Stationen (N1, N2, OF, ON an Gebäuden; HO, HN, GS an Futterautomaten/Unterstand) aufbauen und mit 1–2 Tags testen
+- [ ] 7 Stationen (N1, N2, OF, ON an Gebäuden; HO, HN an Futterstationen, GS im Liegebereich Garage) aufbauen und mit 1–2 Tags testen
 - [ ] Prüfen, ob die 5 Standorte zuverlässig erkannt werden, besonders K11 (HO) gegenüber Koppeln Ost (OF/ON)
-- [ ] Bestätigen: Sind F1–F6 aus dem Plan die Futterautomaten? Umriss „Garage Süd“ prüfen
-- [ ] OSM-Daten (Futterautomaten) direkt laden, sobald openstreetmap.org aus der Umgebung erreichbar ist
+- [x] Futterstationen und Hofgebäude aus OSM geladen (tools/osm_hof.py)
+- [ ] Hintergrundkarte durch aktuellen OSM-Ausschnitt ersetzen (altes Bild ca. 9 m versetzt); danach RASTER_DX entfernen
 - [ ] Nur falls nötig: Feldstation P1 am Koppelzaun ergänzen
 
 ## Später
 
+- [ ] Versandkosten der konkreten Shops bei Bestellung prüfen (bisher Schätzung je Herkunftsland); Höhe der EU-Bearbeitungsgebühr ab 11/2026 nachtragen
 - [ ] Optional: einen Akku-Tag (z. B. Minew MWC01/B8) neben CR2477-Tags testen
 - [ ] Bermuda-Startwerte (Max. Radius, RSSI-Offsets der Yagi-Stationen) beim Ablauf-Test einstellen
 - [ ] Echte Pferde und Tag-Sensoren in ha/pferde.csv eintragen

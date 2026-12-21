@@ -24,15 +24,15 @@ Keine feine Zonenauflösung.
 
 | Standort | Fläche |
 |---|---|
-| Garage Süd (Hauptgebäude Süd) | Unterstände im Südteil des Bewegungsstalls, westlich von K12 (Umriss geschätzt) |
-| Heubereich Nord | Hof-Nord, westlich der Reithalle |
-| Heubereich östlich der Halle | K11 |
+| Garage Süd (Hauptgebäude Süd) | OSM-Gebäude „Liegebereich Garage“, westlich von K12 |
+| Heubereich Nord | Hof-Nord, westlich der Reithalle (Futterstationen F5, F6) |
+| Heubereich östlich der Halle | K11 (Futterstationen F1–F3) |
 | Koppeln Nord | K1–K3 (die 3 Nordkoppeln) und Ecke K4 |
 | Koppeln Ost | K6–K10 |
 
   K5 und K12 haben keinen eigenen Standort. Die Koppeln sind unter
   [Gelände](../05-gelaende/README.md) beschrieben.
-- **Stationen nur an oder in Gebäuden bzw. an Futterautomaten** (dort ist Strom).
+- **Stationen nur an oder in Gebäuden bzw. an Futterstationen** (dort ist Strom).
   Alles andere ist aufwendig. Es gibt keine Feldstation, siehe
   [Stationen → Phase 1](../06-stationen/README.md#phase-1-nur-gebäude).
 - Logik: Die Station mit dem stärksten geglätteten Signal bestimmt den Standort
@@ -43,8 +43,8 @@ Keine feine Zonenauflösung.
 
 | Standort | Abdeckung |
 |---|---|
-| Koppeln Nord | 75 % |
-| Koppeln Ost | 77 % |
+| Koppeln Nord | 77 % |
+| Koppeln Ost | 78 % |
 | Heubereich östlich der Halle | 100 % |
 | Heubereich Nord | 100 % |
 | Garage Süd | 100 % |

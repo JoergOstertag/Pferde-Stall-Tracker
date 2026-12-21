@@ -3,15 +3,15 @@
 Vorgabe des Nutzers (2026-12-21): Für den Anfang interessiert, ob das Pferd an
 einem dieser 5 Standorte ist:
 
-- Garage Süd (Hauptgebäude Süd)    = Unterstände im Südteil des Bewegungsstalls
+- Garage Süd (Hauptgebäude Süd)    = OSM-Gebäude "Liegebereich Garage" (westlich K12)
 - Heubereich Nord                  = Hof-Nord (westlich der Reithalle)
 - Heubereich östlich der Halle     = Koppel K11
 - Koppeln Nord                     = K1–K4
 - Koppeln Ost                      = K6–K10
 (K5 und K12 haben keinen eigenen Standort.)
 
-Stationen nur dort, wo Strom ist: an Gebäuden und an den Futterautomaten
-(tools/hofplan.py). Berechnet die Abdeckung je Standort mit dem Antennenmodell
+Stationen nur dort, wo Strom ist: an Gebäuden und an den Futterstationen
+(aus OpenStreetMap, tools/hofplan.py). Berechnet die Abdeckung je Standort mit dem Antennenmodell
 aus tools/zonenplan.py (Richtung + Reichweite, Schätzung) und zeichnet den Plan.
 """
 import sys
@@ -28,9 +28,30 @@ import hofplan as hp      # noqa: E402
 ROOT = Path(__file__).resolve().parents[1]
 DST = ROOT / "docs/recherche/img/phase1-bereiche.png"
 
+# Das alte OSM-Kartenbild (koppel-karte-osm.png) zeigt die Gebäude ca. 27 px
+# (≈ 9 m) weiter westlich als die aktuellen OSM-Daten des Nutzers, die zu den
+# gemessenen Zaunpunkten passen. Aus dem Bild abgelesene Hof-Punkte werden
+# deshalb um diesen Betrag nach Osten korrigiert.
+RASTER_DX = 27
+
+
+def _shift(poly, dx=RASTER_DX):
+    return [(x + dx, y) for x, y in poly]
+
+
+def _wall(a, b, t):
+    """Punkt auf der Wand von a nach b (t = 0 … 1)."""
+    return (round(a[0] + (b[0] - a[0]) * t), round(a[1] + (b[1] - a[1]) * t))
+
+
+# Reithalle aus OSM: Ecken Nordost, Südost, …, Nordwest
+_halle = hp.building(hp.REITHALLE_ID)
+_halle_ne, _halle_se, _halle_nw = _halle[0], _halle[1], _halle[-1]
+
 # Flächen, die keine Koppel aus koppeln.py sind (Anzeige-Pixel)
 EXTRA_POLYGONS = {
-    "Hof-Nord": zp.ZONES["Hof-Nord"][0],
+    # Hof-Nord aus dem alten Kartenbild abgelesen, auf OSM-Lage korrigiert
+    "Hof-Nord": _shift(zp.ZONES["Hof-Nord"][0]),
     "Garage Süd": hp.GARAGE_SUED,
 }
 
@@ -60,16 +81,21 @@ AREA_COLORS = {"Koppeln Nord": (52, 120, 246), "Koppeln Ost": (168, 85, 247),
 # Hof-Standorten (wenige 10 m) genügt die Platinenantenne ("intern", ca. 50 m),
 # die kleine Reichweite trennt die nahen Standorte sogar besser.
 _f = hp.FEEDERS
+_gs = (sum(p[0] for p in hp.GARAGE_SUED) / 4, sum(p[1] for p in hp.GARAGE_SUED) / 4)
 STATIONS = {
-    "N1": (650, 975, "yagi", 355, "Gebäude West, Richtung Nordwiese West", "Koppeln Nord"),
-    "N2": (910, 935, "yagi", 5, "Reithalle Nordwand, Richtung Nordwiese Ost", "Koppeln Nord"),
-    "OF": (985, 980, "yagi", 85, "Reithalle Ostwand, Richtung Wiese A fern", "Koppeln Ost"),
-    "ON": (987, 1003, "panel", 125, "Reithalle Ostwand unten, Richtung Wiese A nah", "Koppeln Ost"),
-    "HO": (round(_f["F4"][0]), round(_f["F4"][1]), "intern", 0,
-           "Futterautomat F4 in K11", "Heubereich östlich der Halle"),
-    "HN": (round(_f["F1"][0]), round(_f["F1"][1]), "intern", 0,
-           "Futterautomat F1 nördlich vom Bewegungsstall", "Heubereich Nord"),
-    "GS": (785, 1140, "intern", 0, "Unterstand Bewegungsstall Süd", "Garage Süd"),
+    "N1": (650 + RASTER_DX, 975, "yagi", 355, "Gebäude West, Richtung Nordwiese West", "Koppeln Nord"),
+    "N2": (*_wall(_halle_nw, _halle_ne, 0.5), "yagi", 5,
+           "Reithalle Nordwand (Mitte), Richtung Nordwiese Ost", "Koppeln Nord"),
+    "OF": (*_wall(_halle_ne, _halle_se, 0.3), "yagi", 85,
+           "Reithalle Ostwand (oben), Richtung Wiese A fern", "Koppeln Ost"),
+    "ON": (*_wall(_halle_ne, _halle_se, 0.8), "panel", 125,
+           "Reithalle Ostwand (unten), Richtung Wiese A nah", "Koppeln Ost"),
+    "HO": (round(_f["F2"][0]), round(_f["F2"][1]), "intern", 0,
+           "Futterstation F2 in K11 (Mitte)", "Heubereich östlich der Halle"),
+    "HN": (round(_f["F5"][0]), round(_f["F5"][1]), "intern", 0,
+           "Futterstation F5 am Hof-Nord", "Heubereich Nord"),
+    "GS": (round(_gs[0]), round(_gs[1]), "intern", 0,
+           "Liegebereich Garage (innen)", "Garage Süd"),
 }
 # Station -> Standort (Grundlage für Bermuda: HA-Bereich des Proxys)
 STATION_AREA = {n: s[5] for n, s in STATIONS.items()}
@@ -109,8 +135,11 @@ def area_coverage(step=15):
         total = hit = 0
         for poly in area_polygons(area, pts):
             xs = [p[0] for p in poly]; ys = [p[1] for p in poly]
-            for x in range(int(min(xs)), int(max(xs)) + 1, step):
-                for y in range(int(min(ys)), int(max(ys)) + 1, step):
+            # Kleine Flächen (z. B. Garage 18 × 5 m) feiner abtasten, sonst fällt
+            # kein Rasterpunkt hinein und die Abdeckung wäre fälschlich 0 %
+            s = max(1, min(step, int(min(max(xs) - min(xs), max(ys) - min(ys)) / 3)))
+            for x in range(int(min(xs)), int(max(xs)) + 1, s):
+                for y in range(int(min(ys)), int(max(ys)) + 1, s):
                     if zp.point_in_polygon((x, y), poly):
                         total += 1
                         hit += bool(heard_by((x, y)))
@@ -149,7 +178,10 @@ def main():
             continue
         else:
             d.pieslice((cx-r, cy-r, cx+r, cy+r), centre-width/2-90, centre+width/2-90, outline=(0, 90, 220, 200), width=4)
-    # Vermutete Futterautomaten (Strom vorhanden)
+    # Hofgebäude aus OSM (grau) und Futterstationen (orange, Strom vorhanden)
+    for _, name, poly in hp.BUILDINGS:
+        if not name.startswith("Futterstation"):
+            d.polygon([(x*k, y*k) for x, y in poly], outline=(90, 90, 90, 255), width=2)
     for n, (x, y) in hp.FEEDERS.items():
         d.rectangle((x*k-9, y*k-9, x*k+9, y*k+9), fill=(255, 140, 0, 255), outline=(0, 0, 0, 255), width=2)
         d.text((x*k-8, y*k+12), n, font=fx, fill=(150, 70, 0, 255), stroke_width=3, stroke_fill=(255, 255, 255, 255))
@@ -161,8 +193,8 @@ def main():
         d.text((x*k+20, y*k-36), f"{n} ({typ})", font=fs, fill=(0, 60, 180, 255), stroke_width=3, stroke_fill=(255, 255, 255, 255))
     d.rectangle((1150, 20, 2420, 205), fill=(255, 255, 255, 225))
     d.text((1170, 35), "PHASE 1 (Entwurf): 5 Standorte, Stationen nur mit Strom", font=fs, fill=(180, 0, 0, 255))
-    d.text((1170, 80), "blau = Station (Gebäude/Futterautomat), orange = Futterautomat (vermutet)", font=fs, fill=(0, 0, 0, 255))
-    d.text((1170, 125), "K5 und K12 ohne eigenen Standort; Garage Süd geschätzt", font=fs, fill=(0, 0, 0, 255))
+    d.text((1170, 80), "blau = Station (Gebäude/Futterstation), orange = Futterstation (OSM)", font=fs, fill=(0, 0, 0, 255))
+    d.text((1170, 125), "K5 und K12 ohne eigenen Standort; Hofgebäude © OSM-Mitwirkende", font=fs, fill=(0, 0, 0, 255))
     Image.alpha_composite(im, ov).convert("RGB").save(DST)
 
 

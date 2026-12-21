@@ -48,12 +48,21 @@ class TestPhase1(unittest.TestCase):
                 d = min(dist_to_poly_m(s[:2], poly) for poly in p.area_polygons(s[5]))
                 self.assertLessEqual(d, 5.0, n)
 
-    def test_hofplan_verortung(self):
-        # Kontrollpunkte des Nutzer-Plans landen auf ca. 8 Pixel (≈ 2,5 m) genau
+    def test_osm_futterstationen_in_standorten(self):
+        # Laut OSM: 3 Futterstationen in K11, 2 am Hof-Nord, 7 insgesamt
         import hofplan as hp
-        for plan, soll in hp.CHECK_POINTS:
-            x, y = hp.plan_to_display(plan)
-            self.assertLess(abs(x - soll[0]) + abs(y - soll[1]), 8, plan)
+        import zonenplan as zp
+        k11 = p.area_polygons("Heubereich östlich der Halle")[0]
+        hof_nord = p.area_polygons("Heubereich Nord")[0]
+        self.assertEqual(len(hp.FEEDERS), 7)
+        self.assertEqual(sum(zp.point_in_polygon(f, k11) for f in hp.FEEDERS.values()), 3)
+        self.assertEqual(sum(zp.point_in_polygon(f, hof_nord) for f in hp.FEEDERS.values()), 2)
+
+    def test_garage_westlich_von_k12(self):
+        import hofplan as hp
+        import koppeln as kp
+        k12 = kp.enclosure_px("K12", kp.load_points())
+        self.assertLess(max(x for x, _ in hp.GARAGE_SUED), min(x for x, _ in k12))
 
 
 if __name__ == "__main__":

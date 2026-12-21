@@ -1,60 +1,48 @@
-"""Hofbereich aus dem Plan des Nutzers (docs/recherche/img/plan-nutzer-hof.png).
+"""Hofgebäude aus OpenStreetMap (Futterstationen, Liegebereiche, Unterstand …).
 
-Der Nutzer hat am 2026-12-21 einen Ausschnitt aus dem OSM-Editor geschickt. Darin
-sind neu eingetragene kleine Gebäude zu sehen, vermutlich die Futterautomaten.
-An Gebäuden und Futterstationen gibt es Strom, dort lassen sich Stationen
-einfach montieren.
+Der Nutzer hat die Gebäude am Hof in OSM eingetragen (Plan:
+docs/recherche/img/plan-nutzer-hof.png). tools/osm_hof.py lädt sie nach
+docs/recherche/05-gelaende/osm-hof.json, hier werden sie in die Anzeige-Pixel
+der OSM-Karte (siehe koppeln.py) umgerechnet.
 
-Da OpenStreetMap aus der Arbeitsumgebung nicht erreichbar war, wird der Plan
-über zwei Gebäude verortet, die in beiden Karten vorkommen (Reithalle,
-Bewegungsstall). Die Umrechnung ist eine Ähnlichkeitstransformation ohne
-Drehung (beide Karten genordet), Genauigkeit ca. ±5 Pixel ≈ ±2 m.
-
-Alle Punkte in PLAN-Pixeln (Bild 1131 × 574) werden in die Anzeige-Pixel der
-OSM-Karte (2444 px breit, siehe koppeln.py) umgerechnet.
+An Gebäuden und Futterstationen gibt es Strom. Dort lassen sich Stationen
+einfach montieren (Vorgabe Nutzer).
 """
+import sys
+from pathlib import Path
 
-# Passpunkte: (Plan-Pixel, Anzeige-Pixel der OSM-Karte)
-# Reithalle Nordwest-Ecke und Nordost-Ecke
-TIE_POINTS = [((561.7, 234.3), (841.0, 953.0)),
-              ((680.7, 216.0), (975.0, 933.0))]
-
-
-def _scale():
-    (p1, d1), (p2, d2) = TIE_POINTS
-    dp = ((p2[0] - p1[0]) ** 2 + (p2[1] - p1[1]) ** 2) ** 0.5
-    dd = ((d2[0] - d1[0]) ** 2 + (d2[1] - d1[1]) ** 2) ** 0.5
-    return dd / dp
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import koppeln as kp   # noqa: E402
+import osm_hof         # noqa: E402
 
 
-SCALE = _scale()
+def _centre(poly):
+    """Mittelwert der Eckpunkte (für kleine, fast rechteckige Gebäude ausreichend)."""
+    return (sum(p[0] for p in poly) / len(poly), sum(p[1] for p in poly) / len(poly))
 
 
-def plan_to_display(pt):
-    """Plan-Pixel -> Anzeige-Pixel der OSM-Karte."""
-    (p0, d0) = TIE_POINTS[0]
-    return (d0[0] + (pt[0] - p0[0]) * SCALE, d0[1] + (pt[1] - p0[1]) * SCALE)
+# Alle benannten Gebäude: Liste von (OSM-ID, Name, Umriss in Anzeige-Pixeln)
+BUILDINGS = [(b["id"], b["name"], [kp.to_px(lat, lon) for lat, lon in b["outline"]])
+             for b in osm_hof.load()]
 
 
-# Kleine Gebäude aus dem Plan (Mittelpunkt in Plan-Pixeln).
-# VERMUTUNG: Das sind die Futterautomaten. Bitte bestätigen.
-FEEDERS_PLAN = {
-    "F1": (508.5, 279.5),   # nördlich vom Bewegungsstall (Hof-Nord)
-    "F2": (469.0, 294.5),   # nordwestlich vom Bewegungsstall
-    "F3": (689.0, 290.5),   # Südostecke der Reithalle
-    "F4": (708.5, 327.0),   # östlich der Reithalle, in K11
-    "F5": (601.0, 366.0),   # Hof zwischen Bewegungsstall und K12
-    "F6": (557.5, 388.0),   # Hof östlich vom Bewegungsstall
-}
-FEEDERS = {k: plan_to_display(v) for k, v in FEEDERS_PLAN.items()}
+def building(osm_id):
+    """Umriss (Anzeige-Pixel) eines Gebäudes nach OSM-ID."""
+    for i, _, poly in BUILDINGS:
+        if i == osm_id:
+            return poly
+    raise KeyError(osm_id)
 
-# Südlicher Abschnitt des Bewegungsstalls (Unterstände westlich von K12),
-# vom Nutzer "Garage Süd (Hauptgebäude Süd)" genannt. Ecken in Plan-Pixeln.
-GARAGE_SUED_PLAN = [(481.7, 383.3), (535.0, 376.7), (540.7, 420.0), (489.3, 429.0)]
-GARAGE_SUED = [plan_to_display(p) for p in GARAGE_SUED_PLAN]
 
-# Kontrollpunkte zur Prüfung der Verortung (Plan -> erwartete Anzeige-Pixel)
-CHECK_POINTS = [
-    ((691.7, 281.7), (986.0, 1009.0)),   # Reithalle Südost-Ecke
-    ((469.3, 305.0), (740.0, 1033.0)),   # Bewegungsstall Nordwest-Ecke
-]
+# Futterstationen (Name "Futterstation…" in OSM): Kurzname -> Mittelpunkt
+# Nummerierung nach OSM-ID, damit sie stabil bleibt.
+FEEDERS = {f"F{n}": _centre(poly) for n, (_, _, poly) in enumerate(
+    [b for b in BUILDINGS if b[1].startswith("Futterstation")], start=1)}
+FEEDER_IDS = {f"F{n}": i for n, (i, _, _) in enumerate(
+    [b for b in BUILDINGS if b[1].startswith("Futterstation")], start=1)}
+
+REITHALLE_ID = 372614529
+
+# Standort "Garage Süd (Hauptgebäude Süd)" = OSM-Gebäude "Liegebereich Garage"
+GARAGE_SUED_ID = 1596046275
+GARAGE_SUED = building(GARAGE_SUED_ID)

@@ -23,14 +23,14 @@ zone:
   icon: mdi:fence
 - name: Pferde Heubereich Nord
   latitude: 48.221667
-  longitude: 11.957088
+  longitude: 11.957205
   radius: 16
   passive: true
   icon: mdi:fence
 - name: Pferde Garage Süd
-  latitude: 48.221218
-  longitude: 11.957085
-  radius: 10
+  latitude: 48.221182
+  longitude: 11.957224
+  radius: 5
   passive: true
   icon: mdi:fence
 template:
@@ -69,12 +69,12 @@ template:
       - 12
       Heubereich Nord:
       - 48.221667
-      - 11.957088
+      - 11.957205
       - 16
       Garage Süd:
-      - 48.221218
-      - 11.957085
-      - 10
+      - 48.221182
+      - 11.957224
+      - 5
     neu: '{{ trigger.to_state.state }}'
     gueltig: '{{ neu in bereiche }}'
   sensor:
@@ -124,12 +124,12 @@ template:
       - 12
       Heubereich Nord:
       - 48.221667
-      - 11.957088
+      - 11.957205
       - 16
       Garage Süd:
-      - 48.221218
-      - 11.957085
-      - 10
+      - 48.221182
+      - 11.957224
+      - 5
     neu: '{{ trigger.to_state.state }}'
     gueltig: '{{ neu in bereiche }}'
   sensor:

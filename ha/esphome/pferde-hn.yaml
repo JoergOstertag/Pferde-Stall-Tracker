@@ -6,7 +6,7 @@ substitutions:
   name: pferde-hn
   friendly_name: Pferde HN
   bereich: Heubereich Nord
-  ort: Futterautomat F1 nördlich vom Bewegungsstall
+  ort: Futterstation F5 am Hof-Nord
   antenne: intern
 packages:
   station: !include 'common/station-esp32c6-wifi.yaml'

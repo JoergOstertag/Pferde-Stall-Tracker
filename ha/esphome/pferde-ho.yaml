@@ -6,7 +6,7 @@ substitutions:
   name: pferde-ho
   friendly_name: Pferde HO
   bereich: Heubereich östlich der Halle
-  ort: Futterautomat F4 in K11
+  ort: Futterstation F2 in K11 (Mitte)
   antenne: intern
 packages:
   station: !include 'common/station-esp32c6-wifi.yaml'

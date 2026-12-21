@@ -1,6 +1,8 @@
 # CHANGES
 
 ## 2026-12-21
+- Preisquellen: Spalte „Gesamt ca. inkl. Versand/Zoll“ (Versand je Herkunft, seit 1.7.2026 3 € Zoll je Warenart, 19 % EUSt, Bearbeitungsgebühr), berechnet mit tools/preise_gesamt.py + Tests
+- Futterstationen und Hofgebäude aus OpenStreetMap geladen (tools/osm_hof.py, osm-hof.json); Stationen HO/HN an echten Futterstationen, GS im „Liegebereich Garage“, Wandstationen an der OSM-Reithalle; Versatz des alten Kartenbilds (ca. 9 m) erkannt und korrigiert; Abdeckungsraster für kleine Flächen verfeinert
 - Recherche wiederaufladbare wasserdichte Tags mit Laufzeitschätzung und Bewertung (03-tags)
 - Phase 1 auf 5 Standorte des Nutzers umgestellt (Garage Süd, Heubereich Nord, Heubereich östlich der Halle, Koppeln Nord, Koppeln Ost); 7 Stationen nur an Gebäuden/Futterautomaten; Hof-Stationen mit ESP32-C6 und Platinenantenne, Koppeln mit Yagi/Panel; Plan des Nutzers verortet (tools/hofplan.py); HA-Sensoren heißen jetzt „… Standort“
 - Alle Fremdwährungspreise zusätzlich in Euro (tools/preise_euro.py, Test stellt das dauerhaft sicher)

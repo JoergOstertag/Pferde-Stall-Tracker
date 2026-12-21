@@ -13,8 +13,8 @@ ESP32 (oder vergleichbar) mit Gehäuse für draußen und eigener Stromversorgung
 **Wichtigste Einschränkung:** Fast alle Fertiggeräte haben nur eine **eingebaute
 Leiterplattenantenne**. Die Stationen N1, N2, OF und ON aus [Phase 1](README.md#phase-1-nur-gebäude)
 brauchen aber eine **externe Yagi- oder Panel-Antenne** für die großen Entfernungen.
-Fertiggeräte passen daher für die **Hof-Stationen HO, HN und GS** (Futterautomaten,
-Unterstand) und andere kurze Entfernungen. Die einzige Fertiglösung mit
+Fertiggeräte passen daher für die **Hof-Stationen HO, HN und GS** (Futterstationen,
+Liegebereich Garage) und andere kurze Entfernungen. Die einzige Fertiglösung mit
 Antennenanschluss in dieser Liste ist das Olimex ESP32-POE-ISO-**EA**.
 
 ## 1. Netzbetrieb 230 V
@@ -50,7 +50,7 @@ BLE Gateway V4** (nRF52, kein IP-Schutz, ca. 79 £ (≈ 91 €) netto).
   Kondensat führen. Besser ist eine Dose mit Druckausgleichselement.
 
 **Empfehlung Phase 1:**
-- HO, HN, GS (Hof, Futterautomaten/Unterstand): ESP32-C6 mit Platinenantenne und
+- HO, HN, GS (Hof, Futterstationen/Liegebereich Garage): ESP32-C6 mit Platinenantenne und
   USB-Netzteil (ESPHome-Konfiguration in [ha/](../../../ha/README.md)) oder ein Shelly
   mit eingebauter Antenne.
 - N1, N2, OF, ON (Yagi/Panel): Olimex ESP32-POE-ISO-EA mit PoE in einer

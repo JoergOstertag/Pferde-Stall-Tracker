@@ -6,7 +6,7 @@ substitutions:
   name: pferde-of
   friendly_name: Pferde OF
   bereich: Koppeln Ost
-  ort: Reithalle Ostwand, Richtung Wiese A fern
+  ort: Reithalle Ostwand (oben), Richtung Wiese A fern
   antenne: yagi
 packages:
   station: !include 'common/station-olimex-poe.yaml'

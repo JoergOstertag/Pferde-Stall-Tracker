@@ -6,7 +6,7 @@ substitutions:
   name: pferde-on
   friendly_name: Pferde ON
   bereich: Koppeln Ost
-  ort: Reithalle Ostwand unten, Richtung Wiese A nah
+  ort: Reithalle Ostwand (unten), Richtung Wiese A nah
   antenne: panel
 packages:
   station: !include 'common/station-olimex-poe.yaml'
