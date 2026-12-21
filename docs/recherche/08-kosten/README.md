@@ -25,10 +25,10 @@ Alle Tabellen sind nach Kosten aufsteigend sortiert, Preise brechen nicht um
 | Teil | Empfehlung | Preis ca. | Gesamt ca. inkl. Versand/Zoll | Details |
 |---|---|---|---|---|
 | Tag am Pferd | billiger CR2477-Tag (IP67) aus China, 10 Stück in einer Sendung | 4–⁠8 € | ca. 6–⁠10 € je Stück | [Tags](tags/README.md) |
-| USB-Netzteil 5 V | Markennetzteil | 7,50–⁠13 € | 12–⁠18 € | [Zubehör](zubehoer/README.md) |
+| USB-Netzteil 5 V | Markennetzteil | 7,50–⁠8,95 € | 12–⁠14 € | [Zubehör](zubehoer/README.md) |
 | Gehäuse IP66 | Sonoff R2 Box | 6,90 € | 12 € | [Zubehör](zubehoer/README.md) |
-| Hof-Station (Platinenantenne) | ESP32-C6-Board | 6,75–⁠8,90 € | 13–⁠15 € | [ESP-Boards](esp-boards/README.md) |
-| Richtantenne | Yagi 2,4 GHz, ca. 14 dBi | 30–⁠48 € | 35–⁠53 € | [Zubehör](zubehoer/README.md) |
+| Hof-Station (Platinenantenne) | ESP32-C6-Board | 6,75–⁠8,90 € | 14–⁠15 € | [ESP-Boards](esp-boards/README.md) |
+| Richtantenne | Yagi 2,4 GHz, ca. 14 dBi | 29,90–⁠47,61 € | 35–⁠53 € | [Zubehör](zubehoer/README.md) |
 | Koppel-Station (Antennenanschluss) | Olimex ESP32-POE-ISO-EA | 32,65 € | 41 € | [ESP-Boards](esp-boards/README.md) |
 | Netzwerk ohne Kabel | Powerline-Set mit 2 WLAN-APs | ab 79,99 € | 85 € | [Zubehör](zubehoer/README.md) |
 
@@ -43,11 +43,11 @@ inkl. Versand ([Preisquellen](quellen.md)), alles grob.
 |---|---|
 | 3 × ESP32-C6-Board (HO, HN, GS), eine Bestellung | ca. 28–⁠32 € [59][60][61] |
 | 7 × Gehäuse IP65/IP66 mit Kabelverschraubung | ca. 50–⁠60 € [34] |
-| 7 × USB-Netzteil 5 V | ca. 55–⁠95 € [50] |
+| 7 × USB-Netzteil 5 V | ca. 58–⁠68 € [50] |
 | 3 × Yagi + 1 × Panel-Antenne mit Adapterkabel | ca. 115–⁠185 € [27][28] |
 | 4 × Olimex ESP32-POE-ISO-EA (N1, N2, OF, ON), eine Bestellung | ca. 140 € [49] |
 | 2 × Powerline-Set mit 2 WLAN-APs (= 4 APs, 2 Basen, eine davon Reserve) | ca. 165–⁠175 € [46] |
-| **Summe ohne Tags** | **ca. 555–690 €** |
+| **Summe ohne Tags** | **ca. 555–660 €** |
 
 Gibt es am Hof schon WLAN, das HN und GS erreicht, fallen AP-Hof-Nord und
 AP-Garage weg (dann reicht ein Set mit 2 APs, ca. 80–90 €). Für einen ersten
@@ -84,9 +84,9 @@ Wegen 1M-PHY am Tag ggf. 1–3 weitere Solarstationen (je ca. 60–120 €).
 |---|---|
 | **Einzelteile je Station** |  |
 | Panel-Antenne 9 dBi / Rundstrahler 5 dBi + Adapterkabel | ca. 10–⁠25 € (*Schätzung*) |
-| ESP32-S3 mit u.FL-Anschluss (z. B. TinyS3/FeatherS3) | 13–⁠15 € netto [26] |
+| ESP32-S3 mit u.FL-Anschluss (z. B. TinyS3/FeatherS3) | 13,22 € netto [26] |
 | Netzteil, Gehäuse, Halterung je Station | ca. 15 € (*Schätzung*) |
-| Yagi 2,4 GHz, ca. 14 dBi | ca. 30–⁠48 € [27][28] |
+| Yagi 2,4 GHz, ca. 14 dBi | ca. 29,90–⁠47,61 € [27][28] |
 | **Stationen gesamt** |  |
 | 1 × Solarstation am Koppelzaun (P1) | ca. 60–⁠120 € |
 | 2 × Rundstrahl-Station (G2, G8) | ca. 70–⁠90 € |

@@ -24,7 +24,7 @@ knapp, wenn WLAN und BLE-Scan gleichzeitig laufen.
 | Board | Chip | Netz | Preis ca. | Gesamt ca. inkl. Versand/Zoll | Bemerkung | Quelle |
 |---|---|---|---|---|---|---|
 | ESP32-C3 SuperMini | ESP32-C3 | WLAN | 2,50–⁠5 € | 7,50–⁠10 € | sehr billig, 1 Kern, kleine Antenne | [6] |
-| Espressif ESP32-C6-DevKitC-1-N8 | ESP32-C6 | WLAN | 7,89 € | 13 € | Referenzboard, passt genau zu `board: esp32-c6-devkitc-1` | [59] |
+| Espressif ESP32-C6-DevKitC-1-N8 | ESP32-C6 | WLAN | 7,53 € | 14 € | Referenzboard, passt genau zu `board: esp32-c6-devkitc-1` | [59] |
 | Waveshare ESP32-C6 Mini (mit Stiftleisten) | ESP32-C6 | WLAN | 8,90 € | 14 € | aus DE (BerryBase) | [60] |
 | ESP32-C6 SuperMini (mit Stiftleisten) | ESP32-C6 | WLAN | 6,75 € | 15 € | billigstes C6-Board aus der EU | [61] |
 | Olimex ESP32-POE-ISO (ohne EA) | ESP32 | LAN/PoE oder WLAN | 24,95 € | 33 € | Platinenantenne; für Hof mit LAN-Anschluss | [35] |
@@ -33,9 +33,10 @@ knapp, wenn WLAN und BLE-Scan gleichzeitig laufen.
 
 | Board | Chip | Netz | Preis ca. | Gesamt ca. inkl. Versand/Zoll | Bemerkung | Quelle |
 |---|---|---|---|---|---|---|
-| TinyS3 / FeatherS3 (ESP32-S3 mit u.FL) | ESP32-S3 | WLAN | 13–⁠15 € | 20–⁠23 € | netto | [26] |
+| Seeed XIAO ESP32C6 (aus NL) | ESP32-C6 | WLAN | 8,25 € | 16 € | wie oben, Tinytronics (NL): kein Zoll, schneller | [64] |
+| TinyS3 / FeatherS3 (ESP32-S3 mit u.FL) | ESP32-S3 | WLAN | 13,22 € | 21 € | netto | [26] |
 | ESP32-DevKitC mit WROOM-32U | ESP32 | WLAN | 3,98 € | 24 € | u.FL, Antenne nicht dabei; eBay, Versand vermutlich aus China; ESPHome `board: esp32dev` | [63] |
-| Seeed XIAO ESP32C6 | ESP32-C6 | WLAN | 5,20 US$ (≈ 4,50 €) | 24 € | Keramikantenne **und** u.FL, Umschalten per GPIO 3/14, [ESPHome-Vorlage](../../../../ha/esphome/common/station-xiao-esp32c6-wifi.yaml) fertig; Preis von 2024 | [62] |
+| Seeed XIAO ESP32C6 | ESP32-C6 | WLAN | 5,20 US$ (≈ 4,50 €) | 24 € | Keramikantenne **und** u.FL, Umschalten per GPIO 3/14, [ESPHome-Vorlage](../../../../ha/esphome/common/station-xiao-esp32c6-wifi.yaml) fertig; Herstellershop Seeed, Versand aus China | [62] |
 | **Olimex ESP32-POE-ISO-EA** | ESP32 | **LAN/PoE oder WLAN** | 32,65 € | 41 € | **Empfehlung**: gleiche Platine für erste Versuche (WLAN) und später LAN/PoE; ESPHome-Konfiguration fertig | [49] |
 | ESP32-S3 PowerFeather | ESP32-S3 | WLAN | 30 US$ (≈ 26 €) | 64 € | mit Solar-/Akku-Laderegler, für Solarstationen | [7] |
 
@@ -48,7 +49,7 @@ knapp, wenn WLAN und BLE-Scan gleichzeitig laufen.
 
 **Sparvarianten Koppeln** (nur WLAN, für LAN/PoE später braucht es neue Boards):
 
-- **Seeed XIAO ESP32C6** mit u.FL: ESPHome-Vorlage fertig
+- **Seeed XIAO ESP32C6** mit u.FL (ca. 16 € aus NL [64]): ESPHome-Vorlage fertig
   ([station-xiao-esp32c6-wifi.yaml](../../../../ha/esphome/common/station-xiao-esp32c6-wifi.yaml)),
   in `tools/ha_config.py` `KOPPEL_BOARD = "xiao"` setzen. Die Vorlage schaltet
   beim Start auf die externe Antenne.

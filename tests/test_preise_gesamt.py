@@ -37,6 +37,38 @@ class TestPreiseGesamt(unittest.TestCase):
                 if pg.euro_range(c[2]):
                     self.assertRegex(c[3], r"€ \((DE|EU|CN|US|UK|IN|AU)\)$", c[0])
 
+class TestUnterseiten(unittest.TestCase):
+    """Preis/Gesamt der Unterseiten kommen aus quellen.md (nur eine Stelle je Preis)."""
+    SRC = {1: ("10 €", "15 €"), 2: ("20,50 €", "26 €"), 3: ("–", "–")}
+    PAGE = ("| Teil | Preis ca. | Gesamt ca. inkl. Versand/Zoll | Quelle |\n"
+            "|---|---|---|---|\n"
+            "| A | 9 € | 14 € | [1] |\n"
+            "| B | x | y | [1][2] |\n"
+            "| C | ca. 5 € | ca. 8 € | – |\n"
+            "| D | 3 € | 4 € | [3] |\n")
+
+    def rows(self):
+        out = pg.sync_page(self.PAGE, self.SRC)
+        return {l.split("|")[1].strip(): [c.strip() for c in pg.kt.normalize(l).split("|")[2:4]]
+                for l in out.splitlines() if l.startswith("| ") and "Teil" not in l}
+
+    def test_eine_quelle_wird_uebernommen(self):
+        self.assertEqual(self.rows()["A"], ["10 €", "15 €"])
+
+    def test_mehrere_quellen_ergeben_spanne(self):
+        self.assertEqual(self.rows()["B"], ["ca. 10–20,50 €", "15–26 €"])
+
+    def test_schaetzung_und_unbekannter_preis_bleiben(self):
+        r = self.rows()
+        self.assertEqual(r["C"], ["ca. 5 €", "ca. 8 €"])
+        self.assertEqual(r["D"], ["3 €", "4 €"])
+
+    def test_echte_seiten_aktuell(self):
+        src = pg.source_table(pg.QUELLEN.read_text(encoding="utf-8"))
+        for page in pg.SUBSEITEN:
+            t = page.read_text(encoding="utf-8")
+            self.assertEqual(pg.sync_page(t, src), t, page.name)
+
 
 if __name__ == "__main__":
     unittest.main()

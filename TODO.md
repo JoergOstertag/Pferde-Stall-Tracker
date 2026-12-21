@@ -15,7 +15,7 @@ Projekt ist in der **Recherchephase**.
 - [ ] Optional: einen Akku-Tag (z. B. Minew MWC01/B8) neben CR2477-Tags testen
 - [ ] Bermuda-Startwerte (Max. Radius, RSSI-Offsets der Yagi-Stationen) beim Ablauf-Test einstellen
 - [ ] Echte Pferde und Tag-Sensoren in ha/pferde.csv eintragen
-- [ ] Einzelpreise für Preisquellen [8]/[9] (Solarmodul) und [11]/[12] (LiFePO4) getrennt erfassen; Preise für Minew E7 und Lansitec B005 nachtragen
+- [ ] Preis für Minew E7 nachtragen (Galaxus BE: ca. 26 € nach Rabatt, nicht bestätigt)
 - [ ] Zonengrenzen an Luftbild-Streifen/Zäune anpassen (Grenze C/B, Paddock östlich Hof, Gliederung Wiese A)
 - [ ] tools/geodaten_holen.py auf einem Rechner mit Internet ausführen und prüfen
 - [ ] Zonenplan-Entwurf prüfen: Welche Flächen sind wirklich Koppeln? Zäune/Tore?
@@ -44,7 +44,7 @@ Projekt ist in der **Recherchephase**.
 - [ ] Stromverbrauch ESP32 (WLAN + BLE-Scan) real messen
 - [ ] Energiebilanz Winter berechnen (Panelgröße, Akkukapazität)
 - [ ] Testkauf: 2–3 MOKOSmart M2 + einige Billig-Tags (AblueTech/Holyiot CR2477)
-- [ ] ESP32-C6- und XIAO-Preise (Quellen 59–63) vor dem Kauf prüfen; Mouser-Preis netto oder brutto? XIAO-Preis ist von 2024
+- [ ] Preise vor dem Kauf im Shop prüfen: Nachprüfung 2026-12-21 nur über Suchergebnisse (Shopseiten von hier nicht erreichbar); offen u. a. Mouser netto/brutto [59], Anvolan-10-Ah-Variante [12], Walmart MBM01 [2] nicht mehr gefunden
 - [ ] Seeed XIAO ESP32C6 (u.FL, ca. 24 € inkl. Versand) oder ESP32-DevKitC WROOM-32U als billigere Koppel-Station statt Olimex EA? Nur WLAN; XIAO-Vorlage fertig (ha/esphome/common/station-xiao-esp32c6-wifi.yaml, KOPPEL_BOARD = "xiao"), auf Hardware testen: schaltet die Antenne um (WLAN-Signal und Bermuda-RSSI mit Schalter „Externe Antenne“ an/aus vergleichen)?
 - [ ] AliExpress/Amazon-Preise vor dem Kauf prüfen (Quellen 51–58 aus Suchergebnissen, Shopseiten hier nicht erreichbar); Batterietyp der Holyiot-Tags (CR2032 vs. CR2477) und von Feasycom FSC-BP108B klären
 - [ ] Günstigen Beacon (CR2477, Intervall einstellbar) beschaffen und Reichweite mit 1M-PHY am Pferd testen

@@ -27,14 +27,14 @@ Sortiert nach dem günstigsten Euro-Preis (ohne Versand/Zoll; Gesamtpreise in de
 | Feasycom FSC-BP108B (DA14531, BLE 5.1) | wechselbar | bis 6 Jahre | IP67 | 8,50 US$ (≈ 7,30 €) | AliExpress [54], Amazon.de [55] |
 | MOKOSmart H2A | CR2477 (1100 mAh) | bis 5 Jahre | nur IP65 | ca. 14 US$ (≈ 12 €) | ozrobotics.com [19] |
 | MOKOSmart M2 Asset Beacon (nRF52811, Beschleunigungs- und Hallsensor) | CR2477 | > 3 Jahre | IP67 | ca. 15 US$ (≈ 13 €) | ozrobotics.com (Versand aus China) [18] |
+| Lansitec B005 | 2 × CR2477 (2000 mAh) | 5 Jahre (bei 0 dBm, 0,5 s) | IP68 | 14,16 € | iot-shop.de (am 2026-12-21 nicht bestellbar) [24] |
 | ⚠️ Holyiot 21011 | CR2032 | nur ca. 180 Tage | IP67 | ca. 15–⁠20 € | div. Händler – **zu kurze Laufzeit** [17] |
 | Confidex Viking Slim (BLE 5.1, NFC) | CR2477 (1000 mAh) | – | IP67 | 25,90 € | shopnfc.com (EU, ca. 3 Wochen Lieferzeit) [22] |
 | KKM K5 | CR2477 | 4 Jahre | IP67 | 23,32 £ (≈ 27 €) | BeaconZone (nur Firmenkunden) [20] |
-| Wellcore W908 | CR2477 | – | wasserdicht | 25,18 £ (≈ 29 €) | BeaconZone (nur Firmenkunden) [21] |
+| Wellcore W908 | CR2477 | – | wasserdicht | 25,18 £ (≈ 29 €) | BeaconZone (nur Firmenkunden, am 2026-12-21 ausverkauft) [21] |
 | RuuviTag Pro | CR2477T | 12–24 Monate (sendet jede Sekunde) | IP67 | 49,90 € | ruuvi.com, Galaxus [25] |
 | Blue Charm BC04P (Coded PHY, Bewegungssensor) | CR2477 | 4 Jahre | IP67 | 114,99 US$ (≈ 100 €) / 3 Stück; Amazon.de ca. 59–⁠63 € je Stück | Newegg [4], Amazon.de [56]; BC05 [57] |
 | Minew E7 | – | – | IP67 | – | Galaxus (DE/CH) [23] |
-| Lansitec B005 | 2 × CR2477 (2000 mAh) | 5 Jahre (bei 0 dBm, 0,5 s) | IP68 | – | iot-shop.de [24] |
 | Minew E9 Dear Beacon | 1000-mAh-Knopfzelle | – | IP67 | – | Amazon.de [58] |
 
 ## Wiederaufladbare wasserdichte Tags
