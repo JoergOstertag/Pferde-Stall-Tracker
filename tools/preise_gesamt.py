@@ -40,7 +40,8 @@ HERKUNFT = {
     18: "CN", 19: "CN", 20: "UK", 21: "UK", 22: "EU", 23: "DE", 24: "DE", 25: "EU",
     26: "DE", 27: "DE", 28: "DE", 29: "EU", 30: "DE", 31: "DE", 32: "EU", 33: "DE",
     34: "DE", 35: "EU", 36: "EU", 37: "EU", 38: "US", 39: "EU", 40: "CN", 41: "CN",
-    42: "EU", 43: "CN", 44: "AU",
+    42: "EU", 43: "CN", 44: "AU", 45: "DE", 46: "DE", 47: "DE", 48: "DE", 49: "EU",
+    50: "DE",
 }
 # Quellen mit Nettopreis (ohne MwSt.)
 NETTO = {26, 37}

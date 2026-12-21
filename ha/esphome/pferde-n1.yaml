@@ -9,4 +9,4 @@ substitutions:
   ort: Gebäude West, Richtung Nordwiese West
   antenne: yagi
 packages:
-  station: !include 'common/station-olimex-poe.yaml'
+  station: !include 'common/station-olimex-wifi.yaml'

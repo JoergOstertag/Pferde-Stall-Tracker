@@ -1,6 +1,10 @@
 # CHANGES
 
 ## 2026-12-21
+- Erste Versuche ohne LAN-Kabel: Koppel-Stationen (N1, N2, OF, ON) über WLAN mit USB-Netzteil an 230 V (neues ESPHome-Paket station-olimex-wifi.yaml, gleiche Olimex-Platine, LAN/PoE später über NETZ in tools/ha_config.py); 4 Powerline-WLAN-APs (AP-West, AP-Halle, AP-Hof-Nord, AP-Garage) in tools/phase1.py mit Abstand, Winkel zur Richtantenne und geschätztem WLAN-Pegel, im Plan eingezeichnet, Tests
+- Fehler behoben: Die WLAN-Stationen hatten scan window 30 ms von 320 ms fest eingestellt und hörten damit nur ca. 9 % der Zeit. Jetzt gilt die ESPHome-Vorgabe (window = interval mit WLAN-Koexistenz), mit esphome config 2026.12 geprüft, Test verhindert Rückfall
+- Kosten: Phase 1 ohne LAN-Kabel (ca. 550–695 € ohne Tags), Preisquellen 45–50 (Powerline-Sets, Olimex EA, USB-Netzteil)
+- ha/README.md: veraltete Angaben korrigiert (7 statt 5 Stationen, Sensor „… Standort“)
 - Nordkoppeln sind jetzt K1–K4: K4 gehört laut Nutzer zu den Nordkoppeln (tools/koppeln.py NORD_KOPPELN = 3 Streifen NORD_STREIFEN + K4), Plan und HA-Config neu erzeugt, Doku und Tests angepasst
 - Preisquellen: Spalte „Gesamt ca. inkl. Versand/Zoll“ (Versand je Herkunft, seit 1.7.2026 3 € Zoll je Warenart, 19 % EUSt, Bearbeitungsgebühr), berechnet mit tools/preise_gesamt.py + Tests
 - Futterstationen und Hofgebäude aus OpenStreetMap geladen (tools/osm_hof.py, osm-hof.json); Stationen HO/HN an echten Futterstationen, GS im „Liegebereich Garage“, Wandstationen an der OSM-Reithalle; Versatz des alten Kartenbilds (ca. 9 m) erkannt und korrigiert; Abdeckungsraster für kleine Flächen verfeinert

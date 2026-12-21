@@ -1,4 +1,6 @@
-# Gemeinsame ESPHome-Konfiguration aller Phase-1-Stationen.
+# ESPHome-Konfiguration der Koppel-Stationen für den DAUERBETRIEB mit LAN/PoE
+# (für die ersten Versuche: station-olimex-wifi.yaml, ohne LAN-Kabel).
+# LAN kann auch über einen Powerline-Adapter mit LAN-Buchse kommen.
 # Hardware: Olimex ESP32-POE-ISO-EA (Ethernet + PoE, externer Antennenanschluss
 # für Yagi/Panel/Rundstrahler), siehe docs/recherche/06-stationen/fertiggeraete.md.
 # Die Station ist nur Empfänger: sie hört die BLE-Werbepakete der Tags und gibt
@@ -49,7 +51,7 @@ esp32_ble_tracker:
   scan_parameters:
     # Passiv reicht: die Tags senden ihre Werbepakete von selbst.
     active: false
-    # Fast durchgehend scannen (nur mit Ethernet sinnvoll, mit WLAN z. B. 320/30 ms)
+    # Fast durchgehend scannen (nur mit Ethernet sinnvoll; mit WLAN die ESPHome-Vorgabe lassen)
     interval: 1000ms
     window: 900ms
 

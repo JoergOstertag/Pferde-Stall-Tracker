@@ -31,7 +31,54 @@ dort ist Strom vorhanden (Vorgabe Nutzer: nichts frei im Feld):
 Für die **Hof-Standorte** reicht also ein einfacher ESP32-C6 mit Platinenantenne.
 Die kleine Reichweite ist dort sogar ein Vorteil, weil die Standorte nur wenige
 10 m auseinander liegen. Für die **Koppeln** braucht es Richtantennen, also ein
-Board mit Antennenanschluss (z. B. Olimex ESP32-POE-ISO-EA).
+Board mit Antennenanschluss (z. B. Olimex ESP32-POE-ISO-EA [49]).
+
+### Netzwerk für die ersten Versuche: Powerline-WLAN statt LAN-Kabel
+
+LAN-Kabel zu verlegen ist für die ersten Versuche zu aufwendig, 230 V gibt es
+aber an vielen Stellen an den Gebäuden (Angabe Nutzer). Daher:
+
+- **Strom:** USB-Netzteil 5 V in einer vorhandenen Steckdose, USB-Kabel durch
+  eine Kabelverschraubung in das Stationsgehäuse. Keine 230-V-Installation nötig.
+- **Netzwerk:** Powerline-WLAN-Access-Points (Netzwerk über die Stromleitung,
+  WLAN am Adapter) in einer Steckdose nahe der Station. Die Basis ohne WLAN
+  steckt am Router. Die Stationen verbinden sich per WLAN.
+- **Gleiche Hardware wie später:** Die Koppel-Stationen bleiben Olimex
+  ESP32-POE-ISO-EA. Für den Dauerbetrieb mit LAN/PoE wird nur das ESPHome-Paket
+  umgestellt (`NETZ` in [`tools/ha_config.py`](../../../tools/ha_config.py)).
+
+**Wichtig: eine Antenne für BLE und WLAN.** Ein ESP32 hat nur ein Funkmodul. An
+den Koppel-Stationen ist die Yagi/Panel auch die WLAN-Antenne, und sie zeigt vom
+AP weg auf die Koppel. Der AP liegt dann hinter der Antenne (ca. 15–20 dB
+schwächer, *Schätzung*) und oft hinter einer Wand. Deshalb steckt der AP höchstens
+ca. 20 m von der Station entfernt. Abgeschätzt mit
+[`tools/phase1.py`](../../../tools/phase1.py) (AP 20 dBm, Wand 10 dB, Freiraumdämpfung):
+
+| AP | Montageort | Stationen | Abstand | WLAN-Pegel ca. |
+|---|---|---|---|---|
+| AP-West | Gebäude West, innen hinter N1 | N1 | 5 m | −48 dBm |
+| AP-Halle | Reithalle innen, Nordost-Viertel | N2, OF, ON, HO | 11–30 m | −55 bis −61 dBm |
+| AP-Hof-Nord | Steckdose an Futterstation F5 | HN | direkt daneben | sehr gut |
+| AP-Garage | Liegebereich Garage, innen | GS | direkt daneben | sehr gut |
+
+Ziel ist besser als −75 dBm. Jede Station meldet ihren Pegel als Sensor
+„WLAN-Signal“ an Home Assistant, damit lässt sich das vor Ort prüfen.
+
+Hinweise:
+- **Powerline geht nur im selben Stromnetz.** Hängen Gebäude an einem anderen
+  Zähler oder einem eigenen Trafo, kommt keine Verbindung zustande. Vorher mit
+  einem Set an den geplanten Steckdosen testen. FI-Schalter und Mehrfachstecker
+  mit Überspannungsschutz schwächen das Signal.
+- **Hallenwand aus Blech** (Trapezblech) dämpft viel mehr als 10 dB. Dann den
+  AP außen unter das Vordach hängen.
+- **Adapter sind nicht wetterfest** (meist IP20): innen oder in einer Steckdose
+  mit Schutzdeckel unter Dach, vor Staub und Pferden geschützt.
+- **Scan-Einstellung:** Mit WLAN lässt die Konfiguration interval/window auf der
+  ESPHome-Vorgabe. ESPHome setzt dann window = interval: BLE hört immer, wenn
+  WLAN gerade nicht sendet. Die früher eingetragenen 320/30 ms hätten nur ca. 9 %
+  der Zeit gehört (geprüft mit `esphome config`, ESPHome 2026.12).
+- Gibt es am Hof schon WLAN, das HN und GS erreicht, fallen dort die APs weg.
+- Kosten: [Phase 1 ohne LAN-Kabel](../08-kosten/README.md#phase-1-für-die-ersten-versuche-ohne-lan-kabel-schätzung).
 
 **Futterstationen und Hofgebäude** kommen aus OpenStreetMap. Der Nutzer hat sie
 dort eingetragen ([Plan](../img/plan-nutzer-hof.png)), geladen werden sie mit

@@ -28,12 +28,15 @@
 | **Fertige Netzstation:** Shelly Outdoor Plug S Gen3 (IP44, 230 V) | ca. 15–31 € | interne Antenne → nur Stall/kurze Wege | [29][30] |
 | **Fertige Netzstation:** Shelly 1 Gen3 + Sonoff-IP66-Box | ca. 17–29 € | 230 V-Anschluss durch Elektrofachkraft | [32][33][34] |
 | **Fertige Netzstation:** Olimex ESP32-POE-ISO(-EA) + Box | ca. 33 € | PoE, ESPHome, EA-Variante mit Antennenanschluss | [35][36] |
+| USB-Netzteil 5 V (Markenware) | ca. 7,50–13 € | Strom für eine Station an 230 V, ohne Elektroinstallation | [50] |
 | Solarmodul 30 W, 12 V | 23–116 € | günstiger Einzelhandel bis Markenware | [8][9] |
 | Solarset 30 W mit Laderegler | 245 € (Baumarkt) | auch deutlich günstigere Sets erhältlich | [10] |
 | LiFePO4 12 V 12 Ah | ca. 35–56 € | | [11][12] |
 | Gehäuse IP65, 12→5-V-Wandler, Kabel, Halterung | 20–30 € | *Schätzung* | – |
 | **Rückkanal** | | | |
 | TP-Link CPE210 (Outdoor-AP 2,4 GHz, 9 dBi, PoE) | ca. 39–45 € | für Richtfunk vom Hof entlang des Feldwegs | [13] |
+| Powerline-Set mit WLAN-AP (Basis am Router + AP an der Steckdose nahe der Station) | ca. 50–97 € je Set mit 1 AP, ab 80 € mit 2 APs | **erste Versuche ohne LAN-Kabel**; Stationen per WLAN | [45][46][47] |
+| Powerline-Set nur LAN | ab ca. 36 € | Alternative: Olimex per LAN am Adapter, WLAN entfällt | [48] |
 | **Geodaten** | | | |
 | Luftbild, Flurstücke, Relief (Bayern OpenData) | 0 € | CC BY 4.0 | [Geodaten](../05-gelaende/geodaten.md) |
 
@@ -71,6 +74,28 @@ Wegen 1M-PHY am Tag ggf. 1–3 weitere Solarstationen (je ca. 60–120 €).
 
 Am meisten sparen lässt sich bei der Stromversorgung der Stationen. Ein
 Praxistest mit 1–2 Stationen (ca. 50–150 €) klärt, ob der Intervallbetrieb reicht.
+
+### Phase 1 für die ersten Versuche: ohne LAN-Kabel (Schätzung)
+
+Annahme: die 7 Phase-1-Stationen ([Stationen](../06-stationen/README.md)) mit
+Strom aus vorhandenen 230-V-Steckdosen an den Gebäuden und WLAN über
+**4 Powerline-WLAN-APs** (AP-West, AP-Halle, AP-Hof-Nord, AP-Garage). Preise
+inkl. Versand (Spalte „Gesamt ca.“ der Quellen), alles grob.
+
+| Posten | Preis ca. |
+|---|---|
+| 4 × Olimex ESP32-POE-ISO-EA (N1, N2, OF, ON), eine Bestellung | ca. 140 € [49] |
+| 3 × Yagi + 1 × Panel-Antenne mit Adapterkabel | ca. 115–185 € [27][28] |
+| 3 × ESP32-C6-Board (HO, HN, GS) | ca. 25–40 € (*Schätzung*) |
+| 7 × USB-Netzteil 5 V | ca. 55–95 € [50] |
+| 7 × Gehäuse IP65/IP66 mit Kabelverschraubung | ca. 50–60 € [34] |
+| 2 × Powerline-Set mit 2 WLAN-APs (= 4 APs, 2 Basen, eine davon Reserve) | ca. 165–175 € [46] |
+| **Summe ohne Tags** | **ca. 550–695 €** |
+
+Gibt es am Hof schon WLAN, das HN und GS erreicht, fallen AP-Hof-Nord und
+AP-Garage weg (dann reicht ein Set mit 2 APs, ca. 80–90 €). Für einen ersten
+Versuch mit **einer** Koppel-Station und **einer** Hof-Station genügt ein Set
+mit einem AP: zusammen ca. 150–200 €.
 
 ### Quellen zu den Preisen
 
@@ -148,6 +173,13 @@ der angegebenen Menge nach Deutschland. In Klammern steht die Herkunft des Händ
 | 42 | LILYGO T-Solar Kit | 61,55 € | 70 € (EU) | inkl. MwSt. | openelab (EU) | [openelab.io](https://openelab.io/products/lilygo-t-solar-kit-charging-expansion-board) |
 | 43 | RAK WisMesh Unify Enclosure (IP65, Solar-Variante) | 29–52 US$ (≈ 25–45 €) | 49–73 € (CN) | je nach Variante | RAKwireless | [store.rakwireless.com](https://store.rakwireless.com/products/wismesh-unify-enclosure) |
 | 44 | DFRobot Outdoor Solar Power Kit 10 W (KIT0210) | 74,65 AU$ (≈ 43 €) | 90 € (AU) | inkl. GST | Core Electronics (AU) | [core-electronics.com.au](https://core-electronics.com.au/catalog/product/view/sku/KIT0210) |
+| **Netzwerk ohne LAN-Kabel (erste Versuche)** |  |  |  |  |  |  |
+| 45 | TP-Link TL-WPA4220 KIT (Powerline-Set: Basis am Router + 1 WLAN-AP 2,4 GHz) | 49,99–69,95 € | 55–75 € (DE) | Set, Preisvergleich; Modell von 2013 | heise Preisvergleich | [preisvergleich.heise.de](https://preisvergleich.heise.de/tp-link-av500-powerline-extender-starter-kit-tl-wpa4220kit-a952791.html) |
+| 46 | TP-Link TL-WPA4220T KIT (Basis + 2 WLAN-APs) | ab 79,99 € | 85 € (DE) | Set, Preisvergleich | testberichte.de | [testberichte.de](https://www.testberichte.de/elektronik/tp-link-tl-wpa4220t-kit-netzwerk-adapter.html) |
+| 47 | devolo Magic 1 WiFi mini Starter Kit (Basis + 1 WLAN-AP) | ab 96,90 € | 102 € (DE) | Set, Preisvergleich | heise Preisvergleich | [preisvergleich.heise.de](https://preisvergleich.heise.de/devolo-magic-1-wifi-mini-starter-kit-8561-8568-a2154711.html) |
+| 48 | TP-Link TL-PA4010 KIT (Powerline nur LAN, 2 Adapter) | ab 36,21 € | 41 € (DE) | Set, für LAN statt WLAN an der Station | guenstiger.de | [guenstiger.de](https://www.guenstiger.de/Produkt/TP_Link/TL_PA4010KIT.html) |
+| 49 | Olimex ESP32-POE-ISO-EA (u.FL-Antennenanschluss) | 32,65 € | 41 € (EU) | je Stück, inkl. MwSt. | Tinytronics (NL) | [tinytronics.nl](https://www.tinytronics.nl/nl/development-boards/microcontroller-boards/met-wi-fi/olimex-esp32-poe-iso-ea) |
+| 50 | Raspberry Pi 15W USB-C Netzteil (Markennetzteil 5 V) | 7,50–12,99 € | 12–18 € (DE) | je Stück, Preisvergleich | Geizhals | [geizhals.de](https://geizhals.de/2081988) |
 
 Bei [8]/[9] und [11]/[12] wurde nur die gemeinsame Preisspanne notiert, nicht
 der Einzelpreis je Händler.

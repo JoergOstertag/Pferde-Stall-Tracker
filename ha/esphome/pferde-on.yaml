@@ -9,4 +9,4 @@ substitutions:
   ort: Reithalle Ostwand (unten), Richtung Wiese A nah
   antenne: panel
 packages:
-  station: !include 'common/station-olimex-poe.yaml'
+  station: !include 'common/station-olimex-wifi.yaml'
