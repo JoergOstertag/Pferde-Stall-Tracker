@@ -1,0 +1,12 @@
+# Ausnahmen fuer git-push-check.py (~/bin/git-push-check.py --man, Abschnitt
+# AUSNAHMEN). Je Zeile ein Regex gegen "<pfad>:<art>:<fund>"; "#" ist ein
+# Kommentar. Jede Zeile ist ein einzeln gepruefter Fehlalarm.
+
+# Das Wort "IoT" in Rechercheseiten: Shopnamen (iot-shop.de), Herstellerpfade
+# (olimex.com/Products/IoT/...), Funkstandard NB-IoT. Kein Netzname.
+^docs/recherche/02-ortungstechnik/README\.md:name:(?i:iot)$
+^docs/recherche/06-stationen/fertiggeraete\.md:name:(?i:iot)$
+^docs/recherche/08-kosten/README\.md:name:(?i:iot)$
+^docs/recherche/08-kosten/esp-boards/fertiggeraete\.md:name:(?i:iot)$
+^docs/recherche/08-kosten/quellen\.md:name:(?i:iot)$
+^docs/recherche/08-kosten/tags/README\.md:name:(?i:iot)$
