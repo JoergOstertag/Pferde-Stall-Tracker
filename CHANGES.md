@@ -1,5 +1,8 @@
 # CHANGES
 
+## 2026-12-24 13:24
+- Komplett-Check eingerichtet: `docs/komplett-check.md` (allgemeiner Kern Teile 0-7, Teil 8 für dieses Projekt: Tests, HA/ESPHome-Prüfung, Pläne, gleiche Zahlen an allen Stellen, Nachbau-Ablauf) und Skill `.claude/skills/komplett-check`; Abschnitt in README.md; Bericht künftig nach `docs/komplett-check/`. Prompt: "übernehme die infos zum Komplett check in das Projekt. Mache das für alle meine eigenen Projekte auf GitHub"
+
 ## 2026-12-21
 - 03-tags: Recherche, welche BLE-Tags mit ESPHome/Bermuda bekanntermaßen funktionieren (Holyiot nRF52810, Blue Charm BC04P/BC08, Feasycom, RuuviTag; ungeeignet: Nutale, AirTag/Tile/SmartTag) und worauf es ankommt (feste MAC oder iBeacon-Kennung)
 - Alle 63 Preisquellen nachgeprüft (nur Suchergebnisse, Shopseiten nicht erreichbar): neue Preise für [8], [9], [11], [12] (jetzt Einzelpreise statt gemeinsamer Spanne), [24], [26], [27], [28], [32] (Shelly 1 Gen3 13,99 €), [33], [45], [50], [59] (netto), [62] (Seeed-Shop), neu [64] XIAO ESP32C6 aus NL; ausverkauft [5], [21], [24]; Phase 1 jetzt ca. 555–660 € ohne Tags

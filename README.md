@@ -35,4 +35,10 @@ Die Recherche ist nach Themen gegliedert, Übersicht: [`docs/recherche/README.md
 
 Werkzeuge: `tools/zonenplan.py` (Zonenplan zeichnen), `tools/koppeln.py` (Koppeln aus Zaun-Eckpunkten), `tools/phase1.py` (Phase-1-Bereiche, Stationen, Powerline-WLAN-APs), `tools/geodaten_holen.py` (amtliche Geodaten laden), `tools/tag_laufzeit.py` (Batterielaufzeit Tag schätzen). Hofgebäude/Futterstationen aus OSM: `tools/osm_hof.py`. Home Assistant + Bermuda: [`ha/`](ha/README.md), erzeugt mit `tools/ha_config.py`. Preise: `tools/preise_euro.py` (Euro), `tools/preise_gesamt.py` (inkl. Versand/Zoll, überträgt die Preise in die Kosten-Unterseiten, sortiert danach mit `tools/kosten_tabellen.py`). Tests: `python3 -m unittest discover -s tests` (u. a. Konsistenz der Preisquellen-Tabelle, tote Links und Anker).
 
+## Komplett-Check
+
+**"Mach einen Komplett-Check"** (Nutzer, 2026-12-24): Ablauf und Umfang
+stehen in `docs/komplett-check.md` (Skill `.claude/skills/komplett-check`) - zuerst
+lesen, alle Teile 0-8 abarbeiten, Bericht nach `docs/komplett-check/`.
+
 Siehe auch [TODO.md](TODO.md) und [CHANGES.md](CHANGES.md).
