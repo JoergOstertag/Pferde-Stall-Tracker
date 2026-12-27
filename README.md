@@ -41,4 +41,16 @@ Werkzeuge: `tools/zonenplan.py` (Zonenplan zeichnen), `tools/koppeln.py` (Koppel
 stehen in `docs/komplett-check.md` (Skill `.claude/skills/komplett-check`) - zuerst
 lesen, alle Teile 0-8 abarbeiten, Bericht nach `docs/komplett-check/`.
 
+## KI-Statistik (Stop-Hook)
+
+Nach jedem Auftrag an Claude Code läuft der Stop-Hook
+[`.claude/hooks/ai-statistik.sh`](.claude/hooks/ai-statistik.sh) (eingetragen in
+[`.claude/settings.json`](.claude/settings.json)). Er gibt das Sitzungsprotokoll an
+`tools/aktualisieren.sh` im privaten Repository **AI-Statistiken** weiter. Das Skript
+wertet Arbeitszeiten, Dauern, Werkzeugaufrufe und Kosten je Auftrag aus, committet sie
+und pusht sie. Der Hook startet das im Hintergrund und kehrt sofort zurück (ca. 10 ms).
+Fehlt der Klon von AI-Statistiken (gesucht in `$AI_STATISTIK_DIR`, `../ai-statistiken`,
+`/home/user/ai-statistiken`), wird er geklont; ohne Zugriff passiert still nichts.
+Abschalten: Eintrag `Stop` aus `.claude/settings.json` entfernen oder in Claude Code `/hooks`.
+
 Siehe auch [TODO.md](TODO.md) und [CHANGES.md](CHANGES.md).

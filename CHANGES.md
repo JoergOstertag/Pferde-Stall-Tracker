@@ -1,5 +1,8 @@
 # CHANGES
 
+## 2026-12-27
+- Stop-Hook `.claude/hooks/ai-statistik.sh` (in `.claude/settings.json`): aktualisiert nach jedem Auftrag die KI-Statistik (Zeiten, Dauern, Werkzeuge, Kosten) im privaten Repository AI-Statistiken über dessen `tools/aktualisieren.sh`; läuft losgelöst im Hintergrund, kehrt nach ca. 10 ms zurück, Exit-Code immer 0; Test `tests/test_ai_statistik_hook.py`
+
 ## 2026-12-24 13:24
 - Komplett-Check eingerichtet: `docs/komplett-check.md` (allgemeiner Kern Teile 0-7, Teil 8 für dieses Projekt: Tests, HA/ESPHome-Prüfung, Pläne, gleiche Zahlen an allen Stellen, Nachbau-Ablauf) und Skill `.claude/skills/komplett-check`; Abschnitt in README.md; Bericht künftig nach `docs/komplett-check/`. Prompt: "übernehme die infos zum Komplett check in das Projekt. Mache das für alle meine eigenen Projekte auf GitHub"
 

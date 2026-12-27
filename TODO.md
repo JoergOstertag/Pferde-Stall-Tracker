@@ -11,6 +11,8 @@ Projekt ist in der **Recherchephase**.
 
 ## Später
 
+- [ ] KI-Statistik-Hook: in Cloud-Sitzungen fehlt `~/bin/git-push-check.py`, die Auftragstexte stehen deshalb nur als „(geschwaerzt)“ in AI-Statistiken (Zahlen vollständig); siehe TODO dort
+
 - [ ] Versandkosten der konkreten Shops bei Bestellung prüfen (bisher Schätzung je Herkunftsland); Höhe der EU-Bearbeitungsgebühr ab 11/2026 nachtragen
 - [ ] Optional: einen Akku-Tag (z. B. Minew MWC01/B8) neben CR2477-Tags testen
 - [ ] Bermuda-Startwerte (Max. Radius, RSSI-Offsets der Yagi-Stationen) beim Ablauf-Test einstellen
