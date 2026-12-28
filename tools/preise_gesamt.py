@@ -53,6 +53,7 @@ HERKUNFT = {
     50: "DE", 51: "CN", 52: "CN", 53: "CN", 54: "CN", 55: "DE", 56: "DE", 57: "DE",
     58: "DE", 59: "DE", 60: "DE", 61: "EU", 62: "CN", 63: "CN", 64: "EU",
     65: "DE", 66: "EU", 67: "DE", 68: "DE", 69: "DE", 70: "DE", 71: "DE", 72: "DE",
+    73: "CN", 74: "CN", 75: "US",
 }
 # Quellen mit Nettopreis (ohne MwSt.)
 NETTO = {26, 37, 59}

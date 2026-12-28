@@ -1,0 +1,71 @@
+# ESPHome-Konfiguration für eine Station mit einem vorhandenen WT32-ETH01
+# (ESP32 + LAN8720-Ethernet) über LAN-Kabel.
+# Gedacht für den ersten Testaufbau mit vorhandenen Teilen
+# (docs/recherche/09-testaufbau/README.md): LAN-Kabel zum Router oder zu einem
+# (alten) Powerline-Adapter mit LAN-Buchse in der Steckdose daneben.
+# Vorteil: kein WLAN auf dem ESP, das Funkmodul hört fast nur BLE.
+# Hardware-Hinweise:
+#  - Versorgung 5 V am 5V-Pin (nicht über USB, das Board hat keine USB-Buchse).
+#  - Erstes Flashen über einen USB-Seriell-Adapter (3,3 V): TX0/RX0, IO0 beim
+#    Start auf GND. Danach Updates über das Netz (OTA).
+#  - Antenne auf der Platine (WT32-S1-Modul), ESP32 mit BLE 4.2: hört die
+#    normalen Werbepakete (1M PHY) der Tags, aber kein Coded PHY.
+# STATUS: Entwurf, mit `esphome config` geprüft, noch nicht auf echter Hardware getestet.
+
+esphome:
+  name: ${name}
+  friendly_name: ${friendly_name}
+  area: ${bereich}
+  comment: "${ort} (Antenne: ${antenne}, WT32-ETH01)"
+
+esp32:
+  board: wt32-eth01
+  framework:
+    type: esp-idf
+
+# Pinbelegung des WT32-ETH01 (Datenblatt Wireless-Tag, ESPHome-Gerätedatenbank):
+# Takt 50 MHz vom Quarz des PHY an GPIO0, PHY-Adresse 1, Versorgung des
+# Quarzes über GPIO16. ESPHome warnt, dass GPIO0 ein Strapping-Pin ist: hier
+# gewollt, so ist das Board verdrahtet.
+ethernet:
+  type: LAN8720
+  mdc_pin: GPIO23
+  mdio_pin: GPIO18
+  clk:
+    pin: GPIO0
+    mode: CLK_EXT_IN
+  phy_addr: 1
+  power_pin: GPIO16
+
+logger:
+  level: INFO
+
+api:
+  encryption:
+    key: !secret pferde_api_key
+
+ota:
+  - platform: esphome
+
+esp32_ble_tracker:
+  scan_parameters:
+    active: false
+    # Ohne WLAN fast durchgehend scannen (wie station-olimex-poe.yaml)
+    interval: 1000ms
+    window: 900ms
+
+bluetooth_proxy:
+  active: false
+
+sensor:
+  - platform: uptime
+    name: Laufzeit
+  - platform: internal_temperature
+    name: Temperatur intern
+
+text_sensor:
+  - platform: version
+    name: ESPHome Version
+  - platform: ethernet_info
+    ip_address:
+      name: IP-Adresse

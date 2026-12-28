@@ -133,7 +133,7 @@ class TestAusgabe(unittest.TestCase):
         # Mit WLAN setzt ESPHome window = interval (Koexistenz). Ein festes
         # kleines window (früher 30 ms) würde nur ca. 9 % der Zeit hören.
         for f in ("station-olimex-wifi.yaml", "station-esp32c6-wifi.yaml",
-                  "station-xiao-esp32c6-wifi.yaml"):
+                  "station-xiao-esp32c6-wifi.yaml", "station-esp32c3-wifi.yaml"):
             cfg = yaml.load((hc.HA / "esphome/common" / f).read_text(encoding="utf-8"), Loader=_Loader)
             sp = cfg["esp32_ble_tracker"]["scan_parameters"]
             self.assertNotIn("window", sp, f); self.assertNotIn("interval", sp, f)
@@ -162,6 +162,44 @@ class TestAusgabe(unittest.TestCase):
         self.assertEqual(cfg["substitutions"]["antenne_extern"], "ALWAYS_ON")
         self.assertEqual(cfg["esp32"]["board"], "seeed_xiao_esp32c6")
         self.assertEqual(cfg["esp32"]["framework"]["type"], "esp-idf")
+
+    def test_testaufbau_vorgabe_leer(self):
+        # Eingecheckt ist die Vorgabe; der Testaufbau wird nur lokal eingetragen
+        self.assertEqual(hc.TESTAUFBAU, {})
+        for st in p1.STATIONS:
+            self.assertEqual(hc.station_paket(st), hc.STATION_HW[p1.STATIONS[st][2]])
+
+    def test_testaufbau_je_station(self):
+        t = {"HO": ("wt32", "lan"), "HN": ("c3", "wlan")}
+        self.assertEqual(hc.station_paket("HO", t), "station-wt32-eth01-lan.yaml")
+        self.assertEqual(hc.station_paket("HN", t), "station-esp32c3-wifi.yaml")
+        self.assertEqual(hc.station_paket("GS", t), "station-esp32c6-wifi.yaml")
+        with self.assertRaises(ValueError):          # WT32 hat kein Paket für WLAN
+            hc.station_paket("HO", {"HO": ("wt32", "wlan")})
+
+    def test_externe_antenne_nur_mit_anschluss(self):
+        # Nur Boards mit Antennenanschluss taugen für die Yagi/Panel
+        self.assertEqual(hc.EXTERNE_ANTENNE, {"olimex", "xiao"})
+        self.assertIn(hc.KOPPEL_BOARD, hc.EXTERNE_ANTENNE)
+
+    def test_wt32_eth01(self):
+        # LAN8720 am WT32-ETH01: Takt an GPIO0, PHY-Adresse 1, Versorgung GPIO16.
+        # Falsche Werte -> Ethernet startet nicht (häufigster Fehler im HA-Forum).
+        cfg = yaml.load((hc.HA / "esphome/common/station-wt32-eth01-lan.yaml")
+                        .read_text(encoding="utf-8"), Loader=_Loader)
+        eth = cfg["ethernet"]
+        self.assertEqual((eth["type"], eth["mdc_pin"], eth["mdio_pin"]), ("LAN8720", "GPIO23", "GPIO18"))
+        self.assertEqual(eth["clk"], {"pin": "GPIO0", "mode": "CLK_EXT_IN"})
+        self.assertEqual((eth["phy_addr"], eth["power_pin"]), (1, "GPIO16"))
+        self.assertNotIn("wifi", cfg)
+        self.assertEqual(cfg["esp32"]["board"], "wt32-eth01")
+
+    def test_c3_wlan(self):
+        cfg = yaml.load((hc.HA / "esphome/common/station-esp32c3-wifi.yaml")
+                        .read_text(encoding="utf-8"), Loader=_Loader)
+        self.assertEqual(cfg["esp32"]["framework"]["type"], "esp-idf")
+        self.assertEqual(cfg["wifi"]["power_save_mode"], "none")
+        self.assertEqual(cfg["wifi"]["output_power"], "${wlan_sendeleistung}")
 
 
 if __name__ == "__main__":

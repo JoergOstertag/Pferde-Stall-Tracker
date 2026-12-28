@@ -52,12 +52,24 @@ NETZ = "wlan"
 #   "olimex": Olimex ESP32-POE-ISO-EA, WLAN oder LAN/PoE (Empfehlung)
 #   "xiao":   Seeed XIAO ESP32C6 mit u.FL, deutlich billiger, aber nur WLAN
 KOPPEL_BOARD = "olimex"
-# (Board, Netz) -> gemeinsame ESPHome-Hardware-Konfiguration in ha/esphome/common
+# (Board, Netz) -> gemeinsame ESPHome-Hardware-Konfiguration in ha/esphome/common.
+# "c6", "c3" und "wt32" haben nur eine Antenne auf der Platine: richtig für die
+# Hof-Stationen, an einer Koppel-Station nur als Notbehelf (kurze Reichweite).
 KOPPEL_HW = {
     ("olimex", "wlan"): "station-olimex-wifi.yaml",
     ("olimex", "lan"): "station-olimex-poe.yaml",
     ("xiao", "wlan"): "station-xiao-esp32c6-wifi.yaml",
+    ("c6", "wlan"): "station-esp32c6-wifi.yaml",
+    ("c3", "wlan"): "station-esp32c3-wifi.yaml",
+    ("wt32", "lan"): "station-wt32-eth01-lan.yaml",
 }
+# Boards mit Anschluss für eine externe Antenne (Yagi/Panel)
+EXTERNE_ANTENNE = {"olimex", "xiao"}
+# Erster Testaufbau mit vorhandenen Teilen (docs/recherche/09-testaufbau):
+# Station -> (Board, Netz), überschreibt die Vorgabe oben für diese Station.
+# Leer = Vorgabe (Hof-Stationen ESP32-C6 über WLAN). Beispiel:
+#   TESTAUFBAU = {"HO": ("wt32", "lan"), "HN": ("c3", "wlan"), "GS": ("c6", "wlan")}
+TESTAUFBAU = {}
 
 
 def station_hw(board=None, netz=None):
@@ -69,11 +81,24 @@ def station_hw(board=None, netz=None):
     sofort beim Erzeugen auffallen soll statt erst auf dem Gerät.
     """
     board, netz = board or KOPPEL_BOARD, netz or NETZ
-    if (board, netz) not in KOPPEL_HW:
-        raise ValueError(f"kein ESPHome-Paket für Board {board!r} mit Netz {netz!r}")
-    richt = KOPPEL_HW[(board, netz)]
+    richt = paket(board, netz)
     return {"yagi": richt, "panel": richt, "rund": richt,
             "intern": "station-esp32c6-wifi.yaml"}
+
+
+def paket(board, netz):
+    """ESPHome-Paket für (Board, Netz); unbekannte Kombination -> ValueError."""
+    if (board, netz) not in KOPPEL_HW:
+        raise ValueError(f"kein ESPHome-Paket für Board {board!r} mit Netz {netz!r}")
+    return KOPPEL_HW[(board, netz)]
+
+
+def station_paket(station, testaufbau=None):
+    """ESPHome-Paket einer Station: Eintrag in TESTAUFBAU, sonst nach Antennentyp."""
+    testaufbau = TESTAUFBAU if testaufbau is None else testaufbau
+    if station in testaufbau:
+        return paket(*testaufbau[station])
+    return STATION_HW[p1.STATIONS[station][2]]
 
 
 STATION_HW = station_hw()
@@ -285,7 +310,7 @@ def build_esphome(station):
             "ort": ort,
             "antenne": typ,
         },
-        "packages": {"station": "!include common/" + STATION_HW[typ]},
+        "packages": {"station": "!include common/" + station_paket(station)},
     }
 
 

@@ -1,6 +1,10 @@
 # CHANGES
 
 ## 2026-12-28
+- Testaufbau mit vorhandenen Teilen (docs/recherche/09-testaufbau): Hof-Stationen zuerst (am Gebäude Strom und WLAN am einfachsten), Mini-PC mit Home Assistant/ESPHome/Bermuda, Boards ESP32-C3/C6/WT32-ETH01, Netz in der Reihenfolge vorhandenes WLAN → alte Powerline-Adapter → WLAN-Stick als AP (nicht mit Home Assistant OS), Hinweise zu Verteilerdosen.
+- Tag DX-CP27 bewertet: für den Test geeignet (IP67, ca. 2 €), für Dauerbetrieb zu kurze Laufzeit (CR2032, Intervall höchstens 1,5 s, Batterie vermutlich nicht wechselbar); Kaufvorschlag für den Test ca. 95–100 €. Preisquellen 73–75, Zeile in der Tag-Übersicht.
+- Neue ESPHome-Vorlagen station-esp32c3-wifi.yaml (Sendeleistung für schwache SuperMini-Antennen einstellbar) und station-wt32-eth01-lan.yaml (LAN8720, Takt GPIO0, PHY 1, Versorgung GPIO16), beide mit `esphome config` (ESPHome 2026.12.2) geprüft.
+- tools/ha_config.py: `TESTAUFBAU` legt Board und Netz je Station fest (Vorgabe leer = unverändert), `EXTERNE_ANTENNE` nennt die Boards für Yagi/Panel; Tests dazu.
 - Preisrahmen recherchiert: neue Seite docs/recherche/08-kosten/rahmen.md mit jedem Teil in vier Stufen (erster Test, Phase 1, Produktiv A mit Powerline, Produktiv B mit LAN/PoE), Tags je Pferd und Stromkosten, alles inkl. Versand/Zoll. Ergebnis ohne Tags: Test ca. 205–235 €, Phase 1 ca. 575–665 €, Produktiv A ca. 640–760 €, Produktiv B ca. 1035–1180 €, dazu Home Assistant 130–150 € (Raspberry Pi) bzw. 275 € (Green + USV).
 - Neue Preisquellen 65–72 (Home Assistant Green, Raspberry Pi 5, Mini-PC N100, PoE-Switch TL-SG1008P, Cat7-Außenkabel, Kabelschutzrohr, Überspannungsschutz ETH-SP-G2, USV APC BX750MI-GR).
 - Neues Werkzeug tools/preisrahmen.py rechnet die Tabellen aus den Stückpreisen der Preisquellen (Mengen je Stufe im Skript, Versand einmal je Bestellung); tools/preise_gesamt.py ruft es am Ende auf. Tests: tests/test_preisrahmen.py (Rechnung, Summen, Seite aktuell, Laufzeit).

@@ -10,7 +10,7 @@ die Shopseiten selbst ließen sich von hier nicht öffnen. Preise dort schwanken
 stark (Aktionen, Neukundenrabatt) und gelten oft ohne Batterie: vor dem Kauf prüfen.
 **Nachprüfung 2026-12-21:** alle Quellen erneut gesucht. Die Shopseiten ließen sich von
 hier nicht öffnen, die Preise stammen aus Suchergebnissen (Erfassungsdatum der
-Suchmaschine unbekannt). Neu am 2026-12-28 für den Produktivbetrieb: [65]–[72] (Home Assistant, USV, PoE-Switch, LAN-Kabel, Leerrohr, Überspannungsschutz). Geändert: [8], [9], [11], [12], [24], [26], [27], [28],
+Suchmaschine unbekannt). Neu am 2026-12-28 für den Produktivbetrieb: [65]–[72]; für den Testaufbau: DX-CP27 [73]–[75] (Home Assistant, USV, PoE-Switch, LAN-Kabel, Leerrohr, Überspannungsschutz). Geändert: [8], [9], [11], [12], [24], [26], [27], [28],
 [32], [33], [45], [50], [59], [62], neu [64]; ausverkauft: [5], [21], [24].
 „–“ = auf der Seite kein Preis gefunden. Euro-Werte in Klammern umgerechnet mit
 1 US$ ≈ 0,87 €, 1 £ ≈ 1,15 €, 1 AU$ ≈ 0,57 € (*Schätzung*, nicht tagesaktuell; `tools/preise_euro.py`). Die Nummern [n] in allen Kosten-Seiten verweisen hierher.
@@ -38,6 +38,7 @@ Sortierung: je Kategorie nach dem Gesamtpreis inkl. Versand und Zoll
 | --- | --- | --- | --- | --- | --- | --- |
 | **Tags** |  |  |  |  |  |  |
 | 24 | Lansitec B005 (2 × CR2477, IP68) | 14,16 € | 19 € (DE) | je Stück, inkl. MwSt.; am 2026-12-21 nicht bestellbar | iot-shop.de | [iot-shop.de](https://iot-shop.de/en/shop/la-100-02395-lansitec-100-02395-b005-bluetooth-beacon-7148) |
+| 73 | DX-SMART DX-CP27 (DA14531, CR2032, IP67, iBeacon/Eddystone) | 2,35–⁠2,51 US$ (≈ 2,00–⁠2,10 €) | 21 € (CN) | je Stück, zwei Händler (Streichpreis 18,70 US$ (≈ 16 €)) | AliExpress | [aliexpress.com](https://www.aliexpress.com/item/1005009840248231.html) |
 | 1 | Holyiot BLE-Beacon, wasserdicht, Long Range | 4–⁠8 US$ (≈ 3,40–⁠6,90 €) | 23–⁠27 € (CN) | je Stück, Alibaba-Staffelpreis | Alibaba (China) | [alibaba.com](https://www.alibaba.com/product-introduction/Holyiot-Location-Tracking-Waterproof-Long-Range_1600851889229.html) |
 | 14 | Wasserdichter nRF52810-Beacon (BLE 5.0) mit Beschleunigungssensor | ab 4,28 US$ (≈ 3,70 €) | 23 € (CN) | je Stück, ab 2 Stück | bestsuppliers (China) | [bestsuppliers.com](https://bestsuppliers.com/products/tngquwwfuhbr/waterproof-iot-programmable-bluetooth-beacon-accelerometer-indooroutdoor-nrf52810-ble-50-beacon) |
 | 51 | Holyiot NRF52810 Beacon Tag (iBeacon/Eddystone) | 3,52 US$ (≈ 3,00 €) | 23 € (CN) | je Stück, Aktionspreis (sonst 9,52 US$ (≈ 8,20 €)); Batterie und Schutzart laut Angebot prüfen | AliExpress (Holyiot) | [de.aliexpress.com](https://de.aliexpress.com/item/1005006640569689.html) |
@@ -61,6 +62,8 @@ Sortierung: je Kategorie nach dem Gesamtpreis inkl. Versand und Zoll
 | 55 | Feasycom FSC-BP108B | – | – | Preis auf amazon.de nicht gefunden (Amazon Australien 42,25 AU$ (≈ 24 €)) | Amazon.de | [amazon.de](https://www.amazon.de/dp/B0DXV4S68Z) |
 | 57 | Blue Charm BC05-MultiBeacon (CR2477, IP67, Bewegungssensor) | – | – | Preis nicht gefunden | Amazon.de | [amazon.de](https://www.amazon.de/dp/B0CLN34NHK) |
 | 58 | Minew E9 Dear Beacon (IP67, 1000-mAh-Knopfzelle) | – | – | Preis nicht gefunden (chin. Händler ca. 12 US$ (≈ 10 €)) | Amazon.de | [amazon.de](https://www.amazon.de/dp/B08L81MNKY) |
+| 74 | DX-CP27 Datenblatt V1.1 (Hersteller Shenzhen DX-Smart) | – | – | nur Info: CR2032 ca. 210 mAh, ca. 1 Jahr bei 500 ms, Intervall 100–1500 ms, −19,5 bis +2,5 dBm, IP67 | DX-Smart | [szdx-smart.com](http://en.szdx-smart.com/static/upload/2024/09/27/202409278359.pdf) |
+| 75 | PDDAXLQUE DX-CP27, 3er-Pack | – | – | Preis nicht gefunden; nur amazon.com, auf amazon.de nicht gefunden | Amazon.com | [amazon.com](https://www.amazon.com/PDDAXLQUE-DX-CP27-Management-Positioning-Waterproof/dp/B0DMN89YKN) |
 | **Eigenbau-Tag** |  |  |  |  |  |  |
 | 15 | Nordic nRF52840 BLE-Modul (MDBT50Q-1MV2) | 8,95 US$ (≈ 7,70 €) | 43 € (US) | je Stück | SparkFun (USA) | [sparkfun.com](https://www.sparkfun.com/products/21605) |
 | **ESP32-Boards für Stationen** |  |  |  |  |  |  |

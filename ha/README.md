@@ -45,6 +45,8 @@ Logik in [`tools/phase1.py`](../tools/phase1.py).
 | [`esphome/common/station-xiao-esp32c6-wifi.yaml`](esphome/common/station-xiao-esp32c6-wifi.yaml) | Alternative für Koppel-Stationen: Seeed XIAO ESP32C6 mit u.FL, nur WLAN, schaltet beim Start auf die externe Antenne (GPIO3/GPIO14) |
 | [`esphome/common/station-olimex-poe.yaml`](esphome/common/station-olimex-poe.yaml) | Koppel-Stationen, später: gleiche Platine über LAN/PoE |
 | [`esphome/common/station-esp32c6-wifi.yaml`](esphome/common/station-esp32c6-wifi.yaml) | Hof-Stationen: ESP32-C6 mit Platinenantenne über WLAN |
+| [`esphome/common/station-esp32c3-wifi.yaml`](esphome/common/station-esp32c3-wifi.yaml) | Testaufbau mit vorhandenen Teilen: ESP32-C3 über WLAN (Sendeleistung einstellbar für SuperMini) |
+| [`esphome/common/station-wt32-eth01-lan.yaml`](esphome/common/station-wt32-eth01-lan.yaml) | Testaufbau: WT32-ETH01 über LAN-Kabel (z. B. am Powerline-Adapter), 5 V am Pin |
 | [`esphome/secrets.yaml.example`](esphome/secrets.yaml.example) | Vorlage für die Schlüssel |
 | [`www/pferde/phase1-bereiche.png`](www/pferde/phase1-bereiche.png) | Lageplan für die Bildkarte |
 
@@ -63,6 +65,10 @@ python3 tools/ha_config.py
 1. `esphome/secrets.yaml.example` nach `esphome/secrets.yaml` kopieren und Schlüssel eintragen.
 2. Den Ordner `esphome/` in das ESPHome-Add-on (`/config/esphome/`) kopieren.
 3. Jede Station einmal per USB flashen, danach geht es über das Netz (OTA).
+   Der WT32-ETH01 hat kein USB: einmal über einen USB-Seriell-Adapter (3,3 V, IO0 beim Start auf GND).
+   **Testaufbau mit vorhandenen Boards** (ESP32-C3, ESP32-C6, WT32-ETH01): in
+   `tools/ha_config.py` unter `TESTAUFBAU` je Station Board und Netz eintragen und
+   neu erzeugen, siehe [Testaufbau](../docs/recherche/09-testaufbau/README.md).
 4. In HA unter *Einstellungen → Geräte & Dienste → ESPHome* übernehmen. Der Bereich wird
    über `area:` vorgeschlagen. **Prüfen**, ob jede Station im richtigen Bereich liegt.
 5. Den Sensor **„WLAN-Signal“** jeder Station ansehen: besser als −75 dBm. Die

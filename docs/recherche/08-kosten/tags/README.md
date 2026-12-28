@@ -22,6 +22,7 @@ Sortiert nach dem günstigsten Euro-Preis (ohne Versand/Zoll; Gesamtpreise in de
 
 | Tag | Batterie | Laufzeit (Hersteller) | Schutz | Preis ca. | Bezugsquelle |
 |---|---|---|---|---|---|
+| ⚠️ DX-SMART DX-CP27 (DA14531) | CR2032 (ca. 210 mAh) | ca. 1 Jahr (bei 500 ms) | IP67 | 2,35–⁠2,51 US$ (≈ 2,00–⁠2,10 €) | AliExpress [73], Datenblatt [74], Amazon.com [75] – **für den ersten Test gut**, für Dauerbetrieb Laufzeit zu kurz, Batterie vermutlich nicht wechselbar ([Testaufbau](../../09-testaufbau/README.md#tag-dx-cp27)) |
 | Holyiot nRF52810 wasserdicht (mit Beschleunigungssensor) | je nach Modell | je nach Modell | wasserdicht | 4–⁠9 US$ (≈ 3,40–⁠7,80 €); AliExpress 3,52–⁠7,42 US$ (≈ 3,00–⁠6,40 €) | Alibaba (China) [1][14], AliExpress [51][52][53] |
 | AblueTech nRF52 Silikon-Beacon | CR2477/CR2450 | – | IP67 | 4,69 US$ (≈ 4,00 €) (ab 5 Stück) | bestsuppliers.com (China) [16] |
 | Feasycom FSC-BP108B (DA14531, BLE 5.1) | wechselbar | bis 6 Jahre | IP67 | 8,50 US$ (≈ 7,30 €) | AliExpress [54], Amazon.de [55] |

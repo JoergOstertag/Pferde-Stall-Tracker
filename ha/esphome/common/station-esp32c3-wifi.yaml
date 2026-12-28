@@ -1,0 +1,71 @@
+# ESPHome-Konfiguration für eine Station mit einem vorhandenen ESP32-C3-Board
+# (z. B. ESP32-C3 SuperMini oder ESP32-C3-DevKitM-1) über WLAN.
+# Gedacht für den ersten Testaufbau mit vorhandenen Teilen an den Hof-Stationen
+# (docs/recherche/09-testaufbau/README.md): Antenne auf der Platine, Strom über
+# USB-Netzteil, WLAN zum Router, zu einem Powerline-WLAN-AP oder zum WLAN-Stick
+# des Home-Assistant-PCs.
+# STATUS: Entwurf, mit `esphome config` geprüft, noch nicht auf echter Hardware getestet.
+
+substitutions:
+  # Sendeleistung WLAN. Viele ESP32-C3 SuperMini haben eine schlecht
+  # abgestimmte Platinenantenne und verbinden sich mit voller Leistung schlecht
+  # oder gar nicht. Dann hier 8.5dB eintragen (bekannte Abhilfe, Erfahrungs-
+  # berichte im HA-Forum); bei gutem Board 20dB lassen.
+  wlan_sendeleistung: 20dB
+
+esphome:
+  name: ${name}
+  friendly_name: ${friendly_name}
+  # Bermuda nimmt den HA-Bereich des nächsten Proxys als Standort des Tags
+  area: ${bereich}
+  comment: "${ort} (Antenne: ${antenne}, ESP32-C3)"
+
+esp32:
+  # Passt für SuperMini und DevKitM-1 (gleicher Chip, 4 MB Flash)
+  board: esp32-c3-devkitm-1
+  framework:
+    # esp-idf: weniger Speicher als Arduino, für den Bluetooth-Proxy empfohlen
+    type: esp-idf
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  output_power: ${wlan_sendeleistung}
+  # Stromsparen aus: sonst verpasst der Scanner Werbepakete
+  power_save_mode: none
+
+logger:
+  level: INFO
+
+api:
+  encryption:
+    key: !secret pferde_api_key
+
+ota:
+  - platform: esphome
+
+esp32_ble_tracker:
+  scan_parameters:
+    # Passiv reicht: die Tags senden ihre Werbepakete von selbst.
+    active: false
+    # interval/window bewusst NICHT gesetzt: Mit WLAN setzt ESPHome window =
+    # interval (Koexistenz), BLE hört dann immer, wenn WLAN gerade nicht sendet.
+
+bluetooth_proxy:
+  active: false
+
+sensor:
+  - platform: uptime
+    name: Laufzeit
+  - platform: wifi_signal
+    name: WLAN-Signal
+    update_interval: 60s
+  - platform: internal_temperature
+    name: Temperatur intern
+
+text_sensor:
+  - platform: version
+    name: ESPHome Version
+  - platform: wifi_info
+    ip_address:
+      name: IP-Adresse

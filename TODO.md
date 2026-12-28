@@ -3,6 +3,10 @@
 Projekt ist in der **Recherchephase**.
 
 ## Phase 1 (erster Versuch)
+- [ ] Testaufbau mit vorhandenen Teilen ([09-testaufbau](docs/recherche/09-testaufbau/README.md)): Tags bestellen (5 × DX-CP27, 2 × Feasycom FSC-BP108B, 2 × Holyiot), Hof-Stationen HO/HN/GS aufbauen, `TESTAUFBAU` in tools/ha_config.py eintragen
+- [ ] DX-CP27 prüfen: bleibt die MAC fest? Kennwort geändert? Intervall 1500 ms einstellbar? Batterie doch wechselbar?
+- [ ] Alte TP-Link-Powerline-Adapter prüfen: Standard (HomePlug AV/AV2 oder älter), verbinden sie sich über die Gebäude hinweg?
+- [ ] Vorlagen station-esp32c3-wifi.yaml und station-wt32-eth01-lan.yaml auf echter Hardware testen
 - [ ] 7 Stationen (N1, N2, OF, ON an Gebäuden; HO, HN an Futterstationen, GS im Liegebereich Garage) aufbauen und mit 1–2 Tags testen
 - [ ] Prüfen, ob die 5 Standorte zuverlässig erkannt werden, besonders K11 (HO) gegenüber Koppeln Ost (OF/ON)
 - [x] Futterstationen und Hofgebäude aus OSM geladen (tools/osm_hof.py)
