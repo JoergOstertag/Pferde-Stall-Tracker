@@ -1,5 +1,11 @@
 # CHANGES
 
+## 2026-12-28
+- Preisrahmen recherchiert: neue Seite docs/recherche/08-kosten/rahmen.md mit jedem Teil in vier Stufen (erster Test, Phase 1, Produktiv A mit Powerline, Produktiv B mit LAN/PoE), Tags je Pferd und Stromkosten, alles inkl. Versand/Zoll. Ergebnis ohne Tags: Test ca. 205–235 €, Phase 1 ca. 575–665 €, Produktiv A ca. 640–760 €, Produktiv B ca. 1035–1180 €, dazu Home Assistant 130–150 € (Raspberry Pi) bzw. 275 € (Green + USV).
+- Neue Preisquellen 65–72 (Home Assistant Green, Raspberry Pi 5, Mini-PC N100, PoE-Switch TL-SG1008P, Cat7-Außenkabel, Kabelschutzrohr, Überspannungsschutz ETH-SP-G2, USV APC BX750MI-GR).
+- Neues Werkzeug tools/preisrahmen.py rechnet die Tabellen aus den Stückpreisen der Preisquellen (Mengen je Stufe im Skript, Versand einmal je Bestellung); tools/preise_gesamt.py ruft es am Ende auf. Tests: tests/test_preisrahmen.py (Rechnung, Summen, Seite aktuell, Laufzeit).
+- Korrektur 08-kosten/README: erster Versuch ca. 205–235 € statt 150–200 € (Yagi, Adapterkabel und Gehäuse fehlten).
+
 ## 2026-12-27
 - Stop-Hook `.claude/hooks/ai-statistik.sh` (in `.claude/settings.json`): aktualisiert nach jedem Auftrag die KI-Statistik (Zeiten, Dauern, Werkzeuge, Kosten) im privaten Repository AI-Statistiken über dessen `tools/aktualisieren.sh`; läuft losgelöst im Hintergrund, kehrt nach ca. 10 ms zurück, Exit-Code immer 0; Test `tests/test_ai_statistik_hook.py`
 

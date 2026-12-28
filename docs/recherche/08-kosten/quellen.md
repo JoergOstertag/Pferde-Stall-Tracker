@@ -10,7 +10,7 @@ die Shopseiten selbst ließen sich von hier nicht öffnen. Preise dort schwanken
 stark (Aktionen, Neukundenrabatt) und gelten oft ohne Batterie: vor dem Kauf prüfen.
 **Nachprüfung 2026-12-21:** alle Quellen erneut gesucht. Die Shopseiten ließen sich von
 hier nicht öffnen, die Preise stammen aus Suchergebnissen (Erfassungsdatum der
-Suchmaschine unbekannt). Geändert: [8], [9], [11], [12], [24], [26], [27], [28],
+Suchmaschine unbekannt). Neu am 2026-12-28 für den Produktivbetrieb: [65]–[72] (Home Assistant, USV, PoE-Switch, LAN-Kabel, Leerrohr, Überspannungsschutz). Geändert: [8], [9], [11], [12], [24], [26], [27], [28],
 [32], [33], [45], [50], [59], [62], neu [64]; ausverkauft: [5], [21], [24].
 „–“ = auf der Seite kein Preis gefunden. Euro-Werte in Klammern umgerechnet mit
 1 US$ ≈ 0,87 €, 1 £ ≈ 1,15 €, 1 AU$ ≈ 0,57 € (*Schätzung*, nicht tagesaktuell; `tools/preise_euro.py`). Die Nummern [n] in allen Kosten-Seiten verweisen hierher.
@@ -102,10 +102,18 @@ Sortierung: je Kategorie nach dem Gesamtpreis inkl. Versand und Zoll
 | 11 | Q-Batteries LiFePO4 12,8 V 12 Ah | 56,10 € | 61 € (DE) | je Stück | eBay | [ebay.de](https://www.ebay.de/itm/306398716624) |
 | 9 | Seeit Solarmodul 30 W | 110,58 € | 119 € (EU) | je Stück, inkl. MwSt. (89,90 € netto), Markenware | RS Online (IE) | [ie.rs-online.com](https://ie.rs-online.com/web/p/solar-panels/2864039) |
 | 10 | Sunset Solarmodul-Set PV30 (mit Laderegler) | 245 € | 250 € (DE) | Set | Bauhaus | [bauhaus.info](https://www.bauhaus.info/solarstrom-photovoltaik/sunset-solarmodul-set-pv10/p/21890707) |
-| **Netzwerk (Powerline, Outdoor-AP)** |  |  |  |  |  |  |
+| **Netzwerk (Powerline, Outdoor-AP, LAN/PoE)** |  |  |  |  |  |  |
+| 71 | Ubiquiti ETH-SP-G2 (Überspannungsschutz LAN/PoE, außen) | 12,39 € | 17 € (DE) | je Stück, Aktionspreis (sonst 14,88 €) | Alternate | [alternate.de](https://www.alternate.de/Ubiquiti/Ethernet-Surge-Protector-Gen-2-Überspannungsschutz/html/product/1417963) |
 | 48 | TP-Link TL-PA4010 KIT (Powerline nur LAN, 2 Adapter) | ab 36,21 € | 41 € (DE) | Set, für LAN statt WLAN an der Station | guenstiger.de | [guenstiger.de](https://www.guenstiger.de/Produkt/TP_Link/TL_PA4010KIT.html) |
 | 13 | TP-Link Pharos CPE210 (Outdoor-AP 2,4 GHz, 9 dBi, PoE) | ca. 39–⁠45 € | 44–⁠50 € (DE) | je Stück, Preisvergleich | heise Preisvergleich | [preisvergleich.heise.de](https://preisvergleich.heise.de/tp-link-pharos-cpe210-a1189570.html) |
+| 68 | TP-Link TL-SG1008P (8 Ports, davon 4 PoE+, 55 W) | 38,77–⁠45,90 € | 44–⁠51 € (DE) | je Stück, Preisvergleich; Produktivbetrieb mit LAN | heise Preisvergleich | [preisvergleich.heise.de](https://preisvergleich.heise.de/tp-link-tl-sg1000-desktop-gigabit-switch-tl-sg1008p-a903717.html) |
 | 45 | TP-Link TL-WPA4220 KIT (Powerline-Set: Basis am Router + 1 WLAN-AP 2,4 GHz) | 65,04–⁠68,99 € | 70–⁠74 € (DE) | Set; Modell von 2013 | eBay / Kaufland | [ebay.de](https://www.ebay.de/p/14068541790) |
+| 70 | Fränkische Kabuflex R plus 50 (Kabelschutzrohr Erdverlegung, 450 N), 50 m | 69,99 € | 75 € (DE) | Rolle mit Einzugsschnur; nur bei Erdverlegung | Büromarkt AG | [bueromarkt-ag.de](https://www.bueromarkt-ag.de/leerrohr,m-laenge:50_m.html) |
 | 46 | TP-Link TL-WPA4220T KIT (Basis + 2 WLAN-APs) | ab 79,99 € | 85 € (DE) | Set, Preisvergleich | testberichte.de | [testberichte.de](https://www.testberichte.de/elektronik/tp-link-tl-wpa4220t-kit-netzwerk-adapter.html) |
+| 69 | Cat7-Verlegekabel S/FTP outdoor, 100 m | 89,90 € | 95 € (DE) | Rolle, Kupfer; andere Angebote ca. 68–128 € | eBay (hb-digital) | [ebay.de](https://www.ebay.de/p/6045977854) |
 | 47 | devolo Magic 1 WiFi mini Starter Kit (Basis + 1 WLAN-AP) | ab 96,90 € | 102 € (DE) | Set, Preisvergleich | heise Preisvergleich | [preisvergleich.heise.de](https://preisvergleich.heise.de/devolo-magic-1-wifi-mini-starter-kit-8561-8568-a2154711.html) |
-
+| **Home Assistant und Absicherung** |  |  |  |  |  |  |
+| 72 | APC Back-UPS BX750MI-GR (USV 750 VA, Schuko) | ab 84,89 € | 90 € (DE) | je Stück, Preisvergleich, bis ca. 154 € | guenstiger.de | [guenstiger.de](https://www.guenstiger.de/Produkt/APC/Back_UPS_BX_750VA_BX750MI_GR.html) |
+| 66 | Raspberry Pi 5, 8 GB (nur Platine) | 85,00 € | 93 € (EU) | je Stück; dazu Netzteil, Gehäuse, SSD/SD-Karte | Olimex | [olimex.com](https://olimex.com/Products/RaspberryPi/RPi5-8GB) |
+| 65 | Home Assistant Green | 179,90 € | 185 € (DE) | je Stück, Herstellerpreis 179 €; zweimal verteuert (Start 2023: 99 US$ (≈ 86 €)) | Shelly-Shop | [shelly.com](https://www.shelly.com/de/products/home-assistant-green) |
+| 67 | Mini-PC Intel N100, 16 GB RAM, 512 GB SSD (AWOW AK10) | 254,15 € | 259 € (DE) | Angebot vom 2026-12-10 (UVP 299 €); andere N100-Mini-PCs ca. 340–455 € | Amazon.de (Bericht PC-Welt) | [pcwelt.de](https://www.pcwelt.de/article/3309749/mini-pc-awow-ak10-amazon-angebot-deal-rabatt.html) |

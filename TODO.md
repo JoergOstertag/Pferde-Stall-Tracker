@@ -10,6 +10,8 @@ Projekt ist in der **Recherchephase**.
 - [ ] Nur falls nötig: Feldstation P1 am Koppelzaun ergänzen
 
 ## Später
+- [ ] Preisrahmen (08-kosten/rahmen.md) schärfen: Kabelwege für Produktiv B vor Ort messen (bisher *Annahme* bis 200 m), Herdengröße für die Tag-Kosten, Schätzungen (Druckausgleich, RJ45-Stecker, Pi-Zubehör, Leistungsaufnahme) durch Angebote/Messungen ersetzen
+- [ ] Tag-Befestigung am Halfter finden (bisher nur Hunde-/AirTag-Halter gefunden): vernäht oder genietet, damit keine Knopfzelle herausfällt (giftig, Pferde kauen)
 
 - [ ] KI-Statistik-Hook: in Cloud-Sitzungen fehlt `~/bin/git-push-check.py`, die Auftragstexte stehen deshalb nur als „(geschwaerzt)“ in AI-Statistiken (Zahlen vollständig); siehe TODO dort
 

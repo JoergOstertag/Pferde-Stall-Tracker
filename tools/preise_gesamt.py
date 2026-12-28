@@ -9,7 +9,8 @@ Es ist idempotent (die Spalte wird bei jedem Lauf neu berechnet).
 Aufruf aus dem Repo-Hauptverzeichnis (nach tools/preise_euro.py):
     python3 tools/preise_gesamt.py
 Danach übernimmt es Preis und Gesamtpreis in die Unterseiten (SUBSEITEN:
-ESP-Boards, Zubehör). Am Ende werden alle Tabellen nach Kosten sortiert
+ESP-Boards, Zubehör) und rechnet den Preisrahmen je Ausbaustufe neu
+(tools/preisrahmen.py -> rahmen.md). Am Ende werden alle Tabellen nach Kosten sortiert
 (tools/kosten_tabellen.py).
 
 Rechenregeln (Stand 2026-12, Lieferung nach Deutschland, Privatkauf):
@@ -51,6 +52,7 @@ HERKUNFT = {
     42: "EU", 43: "CN", 44: "AU", 45: "DE", 46: "DE", 47: "DE", 48: "DE", 49: "EU",
     50: "DE", 51: "CN", 52: "CN", 53: "CN", 54: "CN", 55: "DE", 56: "DE", 57: "DE",
     58: "DE", 59: "DE", 60: "DE", 61: "EU", 62: "CN", 63: "CN", 64: "EU",
+    65: "DE", 66: "EU", 67: "DE", 68: "DE", 69: "DE", 70: "DE", 71: "DE", 72: "DE",
 }
 # Quellen mit Nettopreis (ohne MwSt.)
 NETTO = {26, 37, 59}
@@ -200,6 +202,9 @@ def main():
         if neu != old:
             page.write_text(neu, encoding="utf-8")
             print("aktualisiert:", page.relative_to(ROOT))
+    # Preisrahmen je Ausbaustufe (rahmen.md) aus den neuen Preisen neu rechnen
+    import preisrahmen
+    preisrahmen.main()
 
 
 if __name__ == "__main__":

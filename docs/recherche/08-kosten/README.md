@@ -14,6 +14,7 @@
 | [ESP-Boards](esp-boards/README.md) | ESP32-Boards für die Stationen, Auswahl nach Antenne und Netz |
 | [Fertige Stationen](esp-boards/fertiggeraete.md) | Geräte mit Gehäuse: 230 V (Shelly, Olimex) und Solar (SN1, Heltec …) |
 | [Zubehör](zubehoer/README.md) | Antennen, Strom (Netzteil, Solar, Akku), Gehäuse, Netzwerk (Powerline, Outdoor-AP) |
+| [Preisrahmen](rahmen.md) | jedes Teil je Stufe: erster Test, Phase 1, Produktivbetrieb (Powerline oder LAN/PoE), Tags je Pferd, Stromkosten |
 | [Preisquellen](quellen.md) | alle Quellen [n] mit Link, Gesamtpreis inkl. Versand und Zoll, Rechenregeln |
 
 Alle Tabellen sind nach Kosten aufsteigend sortiert, Preise brechen nicht um
@@ -52,7 +53,9 @@ inkl. Versand ([Preisquellen](quellen.md)), alles grob.
 Gibt es am Hof schon WLAN, das HN und GS erreicht, fallen AP-Hof-Nord und
 AP-Garage weg (dann reicht ein Set mit 2 APs, ca. 80–90 €). Für einen ersten
 Versuch mit **einer** Koppel-Station und **einer** Hof-Station genügt ein Set
-mit einem AP: zusammen ca. 150–200 €.
+mit einem AP: zusammen ca. 205–235 € ohne Tags und ohne Home-Assistant-Rechner
+(früher hier 150–200 €, da fehlten Yagi, Adapterkabel und Gehäuse). Jedes Teil
+je Stufe bis zum Produktivbetrieb: [Preisrahmen](rahmen.md).
 
 ## Ältere Varianten (Solarstationen, Zaunpfosten)
 
