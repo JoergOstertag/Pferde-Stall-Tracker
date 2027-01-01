@@ -1,5 +1,9 @@
 # CHANGES
 
+## 2027-01-01
+- Historie neu geschrieben (Nutzer: "Aus pferdestall Trecker bitte alle internas entfernen und Historie neu schreiben"): Autor und Committer aller 41 Commits auf die GitHub-noreply-Adresse, drei Claude-Session-Zeilen aus Commit-Meldungen entfernt. Dateiinhalte unverändert (Baum von main vorher = nachher); die Koordinaten bleiben, sie stammen aus OpenStreetMap und anderen öffentlichen Quellen (Nutzer 2027-01-01). Alle Commit-IDs sind neu.
+- .push-check-erlaubt: die Fehlalarme beim Netznamen (Shopnamen, Funkstandard) auch unter den früheren Pfaden docs/recherche-ortungstechnik.md und docs/recherche/03-tags/README.md.
+
 ## 2026-12-28
 - Testaufbau mit vorhandenen Teilen (docs/recherche/09-testaufbau): Hof-Stationen zuerst (am Gebäude Strom und WLAN am einfachsten), Mini-PC mit Home Assistant/ESPHome/Bermuda, Boards ESP32-C3/C6/WT32-ETH01, Netz in der Reihenfolge vorhandenes WLAN → alte Powerline-Adapter → WLAN-Stick als AP (nicht mit Home Assistant OS), Hinweise zu Verteilerdosen.
 - Tag DX-CP27 bewertet: für den Test geeignet (IP67, ca. 2 €), für Dauerbetrieb zu kurze Laufzeit (CR2032, Intervall höchstens 1,5 s, Batterie vermutlich nicht wechselbar); Kaufvorschlag für den Test ca. 95–100 €. Preisquellen 73–75, Zeile in der Tag-Übersicht.

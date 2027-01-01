@@ -10,3 +10,8 @@
 ^docs/recherche/08-kosten/esp-boards/fertiggeraete\.md:name:(?i:iot)$
 ^docs/recherche/08-kosten/quellen\.md:name:(?i:iot)$
 ^docs/recherche/08-kosten/tags/README\.md:name:(?i:iot)$
+
+# Dieselben Stellen unter ihren frueheren Pfaden in der Historie
+# (vor der Aufteilung von docs/recherche): Shopnamen und NB-IoT.
+^docs/recherche-ortungstechnik\.md:name:(?i:iot)$
+^docs/recherche/03-tags/README\.md:name:(?i:iot)$
